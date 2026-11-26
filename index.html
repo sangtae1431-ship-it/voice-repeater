@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121418">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="보이스리피터">
+<meta name="application-name" content="보이스 리피터">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="author" content="김도권 (KIM DO GWON, 金道卷)">
+<meta name="copyright" content="© 2026 김도권 (金道卷). All rights reserved.">
+<meta name="description" content="음성 녹음·반복 재생·소리 증폭·속도 조절·사진 글자 인식·AI 낭독 앱 | 제작: 김도권">
+<title>보이스 리피터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정확한 실무형 어학·녹음 도구
+   IDEA: 현장용 디지털 보이스 레코더 본체
+   PICTURE: 파형 디스플레이와 대형 녹음 버튼
+   COLOUR/TYPE: 그라파이트 본체, 시그널 오렌지(녹음), 민트(재생) / IBM Plex Sans KR, 맑은 고딕
+   LAYOUT: 상단 탭, 한 열 컨트롤 패널, 모바일 우선
+   작성·저작권: 김도권(金道卷) */
+:root{color-scheme:dark;--bg:#121418;--body:#1a1d22;--panel:#22262c;--line:#30353d;--ink:#eceae4;--mute:#9aa1aa;--rec:#ff5a1f;--play:#35d0a8;--warn:#ffcf4a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;overflow-x:clip}
+html,body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(3vw,12px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left))}
+header{padding:calc(16px + env(safe-area-inset-top)) 4px 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.install{background:var(--rec);border-color:var(--rec);color:#fff;font-weight:700}
+.install[hidden]{display:none}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h1 span{color:var(--rec)}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,20,24,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px max(10px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
+.tab{min-height:56px;border:0;background:none;color:var(--mute);border-radius:12px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;max-width:200px;justify-self:center;width:100%}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--ink);background:var(--panel)}
+.tab[aria-selected=true] svg{stroke:var(--play)}
+.tab[data-t=rec][aria-selected=true] svg{stroke:var(--rec)}
+.screen[hidden]{display:none}
+.card{background:var(--body);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.card h2{font-size:17px;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 160px}
+button,.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:#4a515b}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:2px solid var(--play);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--play);color:#08241d;border-color:var(--play);font-weight:700}
+.danger{color:#ff8a66}
+select,input[type=text],input[type=number],textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+textarea{width:100%;min-height:140px;resize:vertical;line-height:1.6}
+input[type=range]{width:100%;accent-color:var(--play);height:32px;margin:0}
+label.lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:10px 0 0}
+label.lbl b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{min-height:36px;padding:0 10px;font-size:14px;border-radius:10px}
+.seg button.on{background:var(--ink);color:#121418;border-color:var(--ink)}
+/* 녹음기 본체 */
+.deck{background:linear-gradient(180deg,#23272e,#1a1d22);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:4px;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.screenbox{position:relative;height:170px;border-radius:14px;background:#0b0d10;border:1px solid #2a2f36;overflow:hidden;cursor:pointer}
+.screenbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.empty[hidden]{display:none}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:16px;pointer-events:none}
+.lcd{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 0;font-variant-numeric:tabular-nums;gap:8px}
+.lcd .t{font-size:28px;font-weight:700;letter-spacing:.02em}
+.lcd .n{color:var(--mute);font-size:14px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recrow{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.recbtn{width:78px;height:78px;border-radius:50%;border:4px solid #3a3f47;background:radial-gradient(circle at 40% 35%,#ff8a55,var(--rec) 60%,#c23d0c);box-shadow:0 6px 16px rgba(255,90,31,.35);flex:none;padding:0}
+.recbtn.on{background:#2a2e35;border-color:var(--rec)}
+.recbtn.on::after{content:"";width:26px;height:26px;border-radius:6px;background:var(--rec);display:block}
+.rec-live{color:var(--rec);font-weight:700;display:none;align-items:center;gap:6px}
+.rec-live.on{display:inline-flex}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.transport{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.transport button{padding:0 4px;font-size:14px}
+.transport .play{background:var(--play);color:#08241d;border-color:var(--play);font-weight:700}
+.note{background:#2b2616;border:1px solid #5a4a1c;color:#f3e3b0;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.note[hidden]{display:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.list li:first-child{border-top:0}
+.list .nm{flex:1 1 180px;text-align:left;justify-content:flex-start;background:none;border:0;padding:0 4px;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.list .nm small{color:var(--mute);font-size:13px}
+.list li.sel .nm span{color:var(--play);font-weight:700}
+.list .act{display:flex;gap:6px}
+.list .act button{min-height:38px;font-size:13px;padding:0 10px}
+.preview{margin-top:10px;max-height:320px;width:100%;object-fit:contain;border-radius:12px;background:#0b0d10;display:block}
+.preview[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{min-height:38px;font-size:15px;border-radius:20px;padding:0 12px}
+.prog{height:6px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--play);transition:width .2s}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td button{min-height:36px;padding:0 10px}
+.read{margin-top:12px;line-height:1.9;font-size:17px}
+.read span{border-radius:6px;padding:1px 2px;transition:background .15s}
+.read span.hl{background:var(--play);color:#08241d}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#121418;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-height:1.7}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.transport button{font-size:13px}.lcd .t{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>보이스 <span>리피터</span></h1>
+    <p class="sub">녹음 · 반복 재생 · 소리 증폭 · 속도 조절 · 사진 글자 인식 · AI 낭독</p>
+  </div>
+  <button class="install" id="installBtn" hidden>앱 설치</button>
+</header>
+<p class="note" id="iosNote" hidden>아이폰: Safari 하단의 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 앱으로 설치됩니다.</p>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="rec"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>녹음 · 재생</button>
+  <button class="tab" role="tab" data-t="ocr"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 글자인식</button>
+  <button class="tab" role="tab" data-t="tts"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>AI 낭독</button>
+</nav>
+
+<!-- ===== 1. 녹음 · 재생 ===== -->
+<section class="screen" id="rec">
+  <div class="deck">
+    <div class="screenbox" id="waveBox" title="누르면 해당 위치로 이동">
+      <canvas id="wave"></canvas>
+      <div class="empty" id="waveEmpty">빨간 버튼을 눌러 녹음하거나<br>휴대폰 녹음앱·음성 파일을 불러오세요</div>
+    </div>
+    <div class="lcd"><span class="t" id="curTime">00:00.0</span><span class="n" id="clipName">선택된 녹음 없음</span></div>
+    <div class="recrow">
+      <button class="recbtn" id="recBtn" aria-label="녹음 시작"></button>
+      <div class="grow">
+        <div class="rec-live" id="recLive"><span class="dot"></span>녹음 중 <span id="recTime">00:00.0</span></div>
+        <div class="row" style="margin-top:6px">
+          <button id="recPause" hidden>일시정지</button>
+          <label class="btn" for="recFile">휴대폰 녹음앱 · 파일 불러오기</label>
+          <input class="vh" type="file" id="recFile" accept="audio/*,video/*" capture multiple>
+        </div>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="toA">처음/A</button>
+      <button id="back">−3초</button>
+      <button class="play" id="playBtn">재생</button>
+      <button id="fwd">+3초</button>
+      <button id="stopBtn">정지</button>
+    </div>
+    <div class="lcd" style="margin-top:8px"><span class="hint" id="loopInfo" style="margin:0">반복 대기</span><span class="n">길이 <b id="durTime">00:00.0</b></span></div>
+  </div>
+  <p class="note" id="micNote" hidden></p>
+
+  <div class="card">
+    <h2>구간 반복</h2>
+    <div class="row">
+      <button id="setA">A 지점</button><button id="setB">B 지점</button><button id="clrAB">구간 해제</button>
+      <span class="hint" id="abInfo" style="margin:0">전체 구간</span>
+    </div>
+    <div class="grid2">
+      <div><label class="lbl" for="repMode">반복 방식</label>
+        <select id="repMode" style="width:100%;margin-top:6px"><option value="off">반복 안 함</option><option value="cnt" selected>횟수 지정</option><option value="inf">무한 반복</option></select></div>
+      <div><label class="lbl" for="repCount">반복 횟수 <b id="repCountV">3회</b></label>
+        <input type="range" id="repCount" min="1" max="20" value="3"></div>
+    </div>
+    <label class="lbl" for="gap">반복 사이 쉬는 시간 <b id="gapV">1.0초</b></label>
+    <input type="range" id="gap" min="0" max="10" step="0.5" value="1">
+  </div>
+
+  <div class="card">
+    <h2>재생 속도 · 소리 증폭</h2>
+    <label class="lbl" for="speed">재생 속도 <b id="speedV">1.00배</b></label>
+    <input type="range" id="speed" min="0.5" max="2" step="0.05" value="1">
+    <div class="seg" id="speedSeg"></div>
+    <label class="lbl" for="amp">소리 증폭 <b id="ampVal">100%</b></label>
+    <input type="range" id="amp" min="0" max="600" step="10" value="100">
+    <div class="seg" id="ampSeg"></div>
+    <label class="row hint" style="margin-top:10px"><input type="checkbox" id="limit" checked style="width:20px;height:20px"> 찢어짐 방지(리미터) — 크게 증폭할 때 소리가 깨지지 않게 눌러 줍니다</label>
+  </div>
+
+  <div class="card">
+    <h2>녹음 보관함 <small class="hint" id="storeInfo"></small></h2>
+    <ul class="list" id="clipList"></ul>
+    <p class="hint" id="listEmpty">아직 녹음이 없습니다.</p>
+  </div>
+</section>
+
+<!-- ===== 2. 사진 글자인식 ===== -->
+<section class="screen" id="ocr" hidden>
+  <div class="card">
+    <h2>사진으로 단어 · 문장 인식</h2>
+    <div class="row">
+      <label class="btn pri" for="camFile">사진 촬영</label>
+      <input class="vh" type="file" id="camFile" accept="image/*" capture="environment">
+      <label class="btn" for="imgFile">앨범에서 선택</label>
+      <input class="vh" type="file" id="imgFile" accept="image/*">
+    </div>
+    <img class="preview" id="preview" alt="인식할 사진" hidden>
+    <div class="grid2" style="margin-top:6px">
+      <div><label class="lbl" for="engSel">인식 엔진</label>
+        <select id="engSel" style="width:100%;margin-top:6px">
+          <option value="ai" id="engAI" disabled>Claude AI 인식 (고정밀)</option>
+          <option value="tess" selected>기기 내 인식 (Tesseract)</option>
+        </select></div>
+      <div><label class="lbl" for="ocrLang">언어 (기기 내 인식)</label>
+        <select id="ocrLang" style="width:100%;margin-top:6px">
+          <option value="kor+eng">한국어 + 영어</option><option value="jpn+eng">일본어 + 영어</option><option value="kor+jpn+eng">한·일·영 모두</option><option value="eng">영어</option>
+        </select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="pri" id="ocrBtn">글자 인식 시작</button><span class="hint" id="ocrStat" style="margin:0"></span></div>
+    <div class="prog"><i id="ocrProg"></i></div>
+  </div>
+
+  <div class="card">
+    <h2>인식 결과</h2>
+    <textarea id="ocrText" placeholder="인식된 글자가 여기에 나타납니다. 직접 고쳐 쓸 수 있습니다."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="chipBtn">단어 카드 만들기</button>
+      <button id="vocabBtn" hidden>AI 단어장 (읽기·뜻)</button>
+      <button id="sendTts">낭독 탭으로 보내기</button>
+      <button id="copyOcr">복사</button>
+    </div>
+    <div class="row" style="margin-top:8px"><span class="hint" style="margin:0">단어를 누르면</span>
+      <select id="wordRep"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="5">5번</option></select><span class="hint" style="margin:0">읽어 줍니다 (낭독 탭의 목소리·속도 사용)</span></div>
+    <div class="chips" id="chips"></div>
+    <div id="vocab"></div>
+  </div>
+</section>
+
+<!-- ===== 3. AI 낭독 ===== -->
+<section class="screen" id="tts" hidden>
+  <div class="card">
+    <h2>텍스트 자동 낭독</h2>
+    <textarea id="ttsText" placeholder="읽을 텍스트를 입력하거나 붙여 넣으세요. 한국어 · 일본어 · 영어를 자동으로 구분해 읽습니다."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="pri" id="readBtn">읽기</button>
+      <button id="pauseBtn" disabled>일시정지</button>
+      <button id="stopRead" disabled>정지</button>
+      <button id="dictBtn" hidden>말해서 입력</button>
+      <select id="dictLang" hidden><option value="ko-KR">한국어</option><option value="ja-JP">日本語</option><option value="en-US">English</option></select>
+      <button id="clrText">지우기</button>
+    </div>
+    <div class="read" id="readView"></div>
+  </div>
+  <div class="card">
+    <h2>목소리 · 반복 설정</h2>
+    <div class="grid2">
+      <div><label class="lbl" for="ttsEngine">음성 엔진</label>
+        <select id="ttsEngine" style="width:100%;margin-top:6px"><option value="device">기기 음성 (한·일·영 선택)</option><option value="claude" disabled>Claude AI 음성</option></select></div>
+      <div id="voiceWrap"><label class="lbl" for="voiceSel">목소리</label>
+        <select id="voiceSel" style="width:100%;margin-top:6px"><option value="auto">자동 (언어 감지)</option></select></div>
+      <div id="cvoiceWrap" hidden><label class="lbl" for="cvoice">Claude 목소리</label>
+        <select id="cvoice" style="width:100%;margin-top:6px"><option value="buttery">부드러운</option><option value="airy">가벼운</option><option value="glassy">맑은</option><option value="rounded">둥근</option></select></div>
+      <div><label class="lbl" for="unitMode">읽기 단위</label>
+        <select id="unitMode" style="width:100%;margin-top:6px"><option value="all">전체를 반복</option><option value="sent" selected>문장마다 반복 (쉐도잉)</option><option value="word">단어마다 반복</option></select></div>
+      <div><label class="lbl" for="ttsRep">반복 횟수</label>
+        <select id="ttsRep" style="width:100%;margin-top:6px"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="5">5번</option><option value="10">10번</option><option value="9999">무한</option></select></div>
+    </div>
+    <label class="lbl" for="rate">읽기 속도 <b id="rateV">1.00배</b></label>
+    <input type="range" id="rate" min="0.5" max="2" step="0.05" value="1">
+    <div class="grid2">
+      <div><label class="lbl" for="pitch">음 높이 <b id="pitchV">1.0</b></label><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"></div>
+      <div><label class="lbl" for="vol">음량 <b id="volV">100%</b></label><input type="range" id="vol" min="0" max="1" step="0.05" value="1"></div>
+    </div>
+    <label class="lbl" for="ttsGap">반복 사이 쉬는 시간 <b id="ttsGapV">1.0초</b></label>
+    <input type="range" id="ttsGap" min="0" max="10" step="0.5" value="1">
+    <p class="hint" id="ttsNote">Claude AI 음성은 속도 0.7~1.5배 범위에서 적용되며, 음 높이·음량은 기기 음성에만 적용됩니다.</p>
+  </div>
+</section>
+
+<footer>
+  작성자 · 사용자 · 수정자: <b>김도권 (KIM DO GWON · 金道卷)</b><br>
+  에스에스엘엠(주) SSLM Co., Ltd. 인사총무파트 · © 2026 김도권. All rights reserved.<br>
+  녹음 파일은 이 휴대폰 안에만 보관되며 외부로 전송되지 않습니다.<br>
+  보이스 리피터 앱 v1.0 · 2026-11-26 작성
+</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{if(!isFinite(t)||t<0)t=0;const m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor((t%1)*10);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{const v=localStorage.getItem('vr-'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('vr-'+k,v)}catch(e){}}};
+let toastT;const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2800)};
+const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let canShare=false;try{canShare=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'t.m4a',{type:'audio/mp4'})]}))}catch(e){}
+const stamp=()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+/* ---------- 탭 ---------- */
+function showTab(n){$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===n)));$$('.screen').forEach(s=>s.hidden=s.id!==n);store.set('tab',n)}
+$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const st0=new URLSearchParams(location.search).get('tab')||store.get('tab','rec');showTab(['rec','ocr','tts'].includes(st0)?st0:'rec');
+
+/* ---------- Claude 기능 연결 (있을 때만) ---------- */
+const cap={};
+if(window.claude&&typeof claude.use==='function'){
+  ['sample','tts','dictation','downloads'].forEach(n=>claude.use(n).then(v=>{if(v){cap[n]=v;onCap(n)}}).catch(()=>{}));
+}
+function onCap(n){
+  if(n==='sample'){$('#engAI').disabled=false;$('#engSel').value='ai';$('#vocabBtn').hidden=false}
+  if(n==='tts'){$('#ttsEngine option[value=claude]').disabled=false;cap.tts.onState&&cap.tts.onState(({state})=>{if(state==='paused')$('#pauseBtn').textContent='계속'})}
+  if(n==='dictation'){$('#dictBtn').hidden=false;$('#dictLang').hidden=true;
+    cap.dictation.onFinal(({text})=>appendText(text));
+    cap.dictation.onState(({state})=>{dictOn=state==='listening';$('#dictBtn').textContent=dictOn?'입력 멈추기':'말해서 입력'})}
+}
+
+/* ---------- 오디오 엔진 (증폭) ---------- */
+const player=new Audio();player.preload='auto';
+let ac=null,srcNode,gain,comp;
+function ensureAC(){
+  if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();
+    srcNode=ac.createMediaElementSource(player);gain=ac.createGain();comp=ac.createDynamicsCompressor();
+    comp.threshold.value=-8;comp.knee.value=6;comp.ratio.value=12;comp.attack.value=0.003;comp.release.value=0.2;
+    route();applyAmp();
+  }catch(e){ac=null}
+  return ac;
+}
+function route(){if(!srcNode)return;srcNode.disconnect();gain.disconnect();comp.disconnect();srcNode.connect(gain);if($('#limit').checked){gain.connect(comp);comp.connect(ac.destination)}else gain.connect(ac.destination)}
+function applyAmp(){const v=+$('#amp').value;$('#ampVal').textContent=v+'%';if(gain)gain.gain.value=v/100;else player.volume=Math.min(1,v/100);markSeg('#ampSeg',v)}
+$('#amp').oninput=()=>{applyAmp();store.set('amp',$('#amp').value)};
+$('#limit').onchange=route;
+
+function applySpeed(){const v=+$('#speed').value;player.playbackRate=v;player.preservesPitch=true;player.webkitPreservesPitch=true;$('#speedV').textContent=v.toFixed(2)+'배';markSeg('#speedSeg',v)}
+$('#speed').oninput=()=>{applySpeed();store.set('speed',$('#speed').value)};
+function segs(sel,vals,input,lab){$(sel).innerHTML=vals.map(v=>`<button data-v="${v}">${lab(v)}</button>`).join('');$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(input).value=b.dataset.v;$(input).dispatchEvent(new Event('input'))}}
+function markSeg(sel,v){$$(sel+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v))}
+segs('#speedSeg',[0.5,0.75,1,1.25,1.5,2],'#speed',v=>v+'배');
+segs('#ampSeg',[100,150,200,300,400,600],'#amp',v=>v+'%');
+
+/* ---------- 보관함 (IndexedDB) ---------- */
+let db=null,clips=[],cur=null,curURL=null;
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('voice-repeater-kdg',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const dbDo=(mode,fn)=>new Promise(res=>{if(!db)return res(null);try{const tx=db.transaction('clips',mode),r=fn(tx.objectStore('clips'));tx.oncomplete=()=>res(r?r.result:null);tx.onerror=()=>res(null)}catch(e){res(null)}});
+const saveClip=c=>dbDo('readwrite',s=>s.put({id:c.id,name:c.name,created:c.created,duration:c.duration,peaks:c.peaks,type:c.type,blob:c.blob}));
+
+async function analyze(c){
+  const x=ensureAC();if(!x)return;
+  try{const buf=await x.decodeAudioData(await c.blob.arrayBuffer());c.duration=buf.duration;
+    const ch=buf.getChannelData(0),N=500,step=Math.max(1,Math.floor(ch.length/N)),p=[];
+    for(let i=0;i<N;i++){let m=0;for(let j=i*step,e=Math.min(ch.length,(i+1)*step);j<e;j+=4){const v=Math.abs(ch[j]);if(v>m)m=v}p.push(m)}
+    const mx=Math.max(0.01,...p);c.peaks=p.map(v=>v/mx);
+  }catch(e){c.peaks=null}
+}
+async function addClip(blob,name){
+  const c={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name,created:Date.now(),duration:0,peaks:null,type:blob.type||'audio/webm',blob};
+  await analyze(c);clips.unshift(c);await saveClip(c);renderList();selectClip(c);toast('보관함에 저장했습니다');
+}
+function selectClip(c){
+  cur=c;stopPlay();if(curURL)URL.revokeObjectURL(curURL);curURL=URL.createObjectURL(c.blob);player.src=curURL;applySpeed();
+  A=B=null;updAB();$('#clipName').textContent=c.name;renderList();
+  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:c.name,artist:'보이스 리피터',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
+  if(!c.peaks&&!c.tried){c.tried=1;analyze(c).then(()=>saveClip(c))}
+}
+function extOf(t){return /mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':'webm'}
+let delArm=null;
+function renderList(){
+  $('#listEmpty').hidden=clips.length>0;
+  $('#clipList').innerHTML=clips.map(c=>`<li class="${cur&&cur.id===c.id?'sel':''}" data-id="${esc(c.id)}">
+    <button class="nm" data-a="sel"><span>${esc(c.name)}</span><small>${fmt(c.duration)} · ${new Date(c.created).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></button>
+    <span class="act"><button data-a="ren">이름</button>${canShare?'<button data-a="sh">공유</button>':''}<button data-a="dl">저장</button><button data-a="del" class="danger">${delArm===c.id?'삭제 확인':'삭제'}</button></span></li>`).join('');
+}
+$('#clipList').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.closest('li').dataset.id,c=clips.find(x=>x.id===id);if(!c)return;const a=b.dataset.a;
+  if(a!=='del')delArm=null;
+  if(a==='sel'){selectClip(c);ensureAC()}
+  const fname=c.name.replace(/[\\/:*?"<>|]/g,'_')+'.'+extOf(c.type);
+  if(a==='dl')saveBlob(c.blob,fname);
+  if(a==='sh'){try{const f=new File([c.blob],fname,{type:c.type||'audio/webm'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:c.name});else saveBlob(c.blob,fname)}catch(err){if(err&&err.name!=='AbortError')toast('공유할 수 없습니다')}}
+  if(a==='ren'){const li=b.closest('li'),nm=li.querySelector('.nm');const inp=document.createElement('input');inp.type='text';inp.value=c.name;inp.className='grow';nm.replaceWith(inp);inp.focus();inp.select();
+    const done=async()=>{c.name=inp.value.trim()||c.name;await saveClip(c);if(cur&&cur.id===c.id)$('#clipName').textContent=c.name;renderList()};
+    inp.onblur=done;inp.onkeydown=ev=>{if(ev.key==='Enter')inp.blur()}}
+  if(a==='del'){if(delArm!==id){delArm=id;renderList();return}
+    delArm=null;clips=clips.filter(x=>x.id!==id);await dbDo('readwrite',s=>s.delete(id));
+    if(cur&&cur.id===id){stopPlay();cur=null;player.removeAttribute('src');$('#clipName').textContent='선택된 녹음 없음'}renderList();toast('삭제했습니다')}
+};
+async function saveBlob(blob,filename){
+  if(cap.downloads){try{await cap.downloads.save({filename,data:blob});toast('파일을 저장했습니다');return}catch(e){toast('저장이 취소되었거나 허용되지 않았습니다');return}}
+  try{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){toast('이 화면에서는 저장할 수 없습니다')}
+}
+
+/* ---------- 녹음 ---------- */
+let mrec=null,mstream=null,chunks=[],recOn=false,recPaused=false,recT0=0,recAcc=0,recPauseAt=0,recAn=null,recSrc=null,recTimer=null,levels=[];
+const recElapsed=()=>performance.now()-recT0-recAcc-(recPaused?performance.now()-recPauseAt:0);
+function micFail(msg){$('#micNote').hidden=false;$('#micNote').textContent=msg+(isApp||location.protocol==='https:'?' 휴대폰 설정 → 애플리케이션 → (크롬 또는 보이스 리피터) → 권한에서 마이크를 허용한 뒤 다시 눌러 주세요. 「휴대폰 녹음앱 · 파일 불러오기」로 녹음해도 반복·증폭·속도 조절을 똑같이 쓸 수 있습니다.':' 앱을 설치(https 주소)해서 실행하면 실시간 녹음을 쓸 수 있습니다. 지금은 「휴대폰 녹음앱 · 파일 불러오기」로 녹음해 주세요.')}
+async function startRec(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return micFail('이 화면에서는 마이크를 직접 사용할 수 없습니다.');
+  try{mstream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){return micFail('브라우저 보안 설정으로 마이크 접근이 차단되었습니다.')}
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  try{mrec=new MediaRecorder(mstream,mt?{mimeType:mt}:undefined)}catch(e){killStream();return micFail('이 브라우저는 녹음 기능을 지원하지 않습니다.')}
+  stopPlay();chunks=[];levels=[];
+  mrec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mrec.onstop=async()=>{const blob=new Blob(chunks,{type:mrec.mimeType||mt||'audio/webm'});killStream();if(blob.size)await addClip(blob,'녹음 '+stamp())};
+  mrec.start(250);recOn=true;recPaused=false;recT0=performance.now();recAcc=0;
+  const x=ensureAC();if(x){recSrc=x.createMediaStreamSource(mstream);recAn=x.createAnalyser();recAn.fftSize=1024;recSrc.connect(recAn)}
+  recTimer=setInterval(()=>$('#recTime').textContent=fmt(recElapsed()/1000),100);recUI();keepAwake(true);
+}
+let wake=null;
+async function keepAwake(on){try{if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}else if(!on&&wake){await wake.release();wake=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&recOn)keepAwake(true)});
+function killStream(){if(mstream)mstream.getTracks().forEach(t=>t.stop());mstream=null;if(recSrc){recSrc.disconnect();recSrc=null}recAn=null}
+function stopRec(){if(mrec&&mrec.state!=='inactive')mrec.stop();recOn=false;clearInterval(recTimer);recUI();keepAwake(false)}
+function recUI(){$('#recBtn').classList.toggle('on',recOn);$('#recBtn').setAttribute('aria-label',recOn?'녹음 종료':'녹음 시작');$('#recLive').classList.toggle('on',recOn);$('#recPause').hidden=!recOn;$('#recPause').textContent=recPaused?'이어서 녹음':'일시정지';$('#waveEmpty').hidden=recOn||!!cur}
+$('#recBtn').onclick=()=>recOn?stopRec():startRec();
+$('#recPause').onclick=()=>{if(!mrec)return;if(recPaused){mrec.resume();recAcc+=performance.now()-recPauseAt;recPaused=false}else{mrec.pause();recPauseAt=performance.now();recPaused=true}recUI()};
+$('#recFile').onchange=async e=>{for(const f of e.target.files){await addClip(f,f.name.replace(/\.[^.]+$/,''))}e.target.value=''};
+
+/* ---------- 재생 · 구간 반복 ---------- */
+let A=null,B=null,loops=0,waiting=false;
+const dur=()=>isFinite(player.duration)&&player.duration>0?player.duration:(cur&&cur.duration)||0;
+const target=()=>{const m=$('#repMode').value;return m==='inf'?Infinity:m==='off'?1:+$('#repCount').value};
+function loopInfo(){const t=target();$('#loopInfo').textContent=waiting?'잠시 쉬는 중…':(t===1?'반복 안 함':`반복 ${Math.min(loops+1,t===Infinity?loops+1:t)} / ${t===Infinity?'∞':t}`)}
+async function segEnd(){
+  if(waiting)return;loops++;
+  if(loops<target()){waiting=true;player.pause();loopInfo();await sleep(+$('#gap').value*1000);if(!waiting)return;waiting=false;player.currentTime=A??0;player.play().catch(()=>{})}
+  else{player.pause();loops=0;player.currentTime=A??0}
+  loopInfo();
+}
+player.addEventListener('ended',segEnd);
+player.addEventListener('play',()=>$('#playBtn').textContent='일시정지');
+player.addEventListener('pause',()=>{if(!waiting)$('#playBtn').textContent='재생'});
+player.addEventListener('error',()=>{if(cur)toast('이 형식은 이 브라우저에서 재생할 수 없습니다')});
+function stopPlay(){waiting=false;loops=0;player.pause();try{player.currentTime=A??0}catch(e){}loopInfo()}
+async function togglePlay(){
+  if(!cur)return toast('먼저 녹음하거나 파일을 불러오세요');
+  if(recOn)return toast('녹음을 먼저 끝내 주세요');
+  ensureAC();
+  if(waiting){stopPlay();return}
+  if(player.paused){if(A!=null&&(player.currentTime<A||(B!=null&&player.currentTime>=B-0.05)))player.currentTime=A;try{await player.play()}catch(e){toast('재생할 수 없습니다')}}
+  else player.pause();
+}
+const seek=t=>{if(!cur)return;player.currentTime=Math.max(0,Math.min(dur()||0,t))};
+$('#playBtn').onclick=togglePlay;$('#stopBtn').onclick=stopPlay;
+$('#back').onclick=()=>seek(player.currentTime-3);$('#fwd').onclick=()=>seek(player.currentTime+3);$('#toA').onclick=()=>seek(A??0);
+function updAB(){$('#abInfo').textContent=A==null?'전체 구간':`${fmt(A)} ~ ${B==null?'끝':fmt(B)}`;loops=0;loopInfo()}
+$('#setA').onclick=()=>{if(!cur)return;A=player.currentTime;if(B!=null&&B<=A)B=null;updAB()};
+$('#setB').onclick=()=>{if(!cur)return;if(A==null)A=0;const t=player.currentTime;if(t<=A+0.2)return toast('B 지점은 A 지점보다 뒤여야 합니다');B=t;updAB()};
+$('#clrAB').onclick=()=>{A=B=null;updAB()};
+$('#repCount').oninput=()=>{$('#repCountV').textContent=$('#repCount').value+'회';store.set('rep',$('#repCount').value);loopInfo()};
+$('#repMode').onchange=()=>{store.set('mode',$('#repMode').value);loops=0;loopInfo()};
+$('#gap').oninput=()=>{$('#gapV').textContent=(+$('#gap').value).toFixed(1)+'초';store.set('gap',$('#gap').value)};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('#rec').hidden&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();togglePlay()}});
+
+/* ---------- 파형 디스플레이 ---------- */
+const cv=$('#wave'),g=cv.getContext('2d');
+const fit=new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d});fit.observe(cv);
+$('#waveBox').onclick=e=>{if(!cur||recOn)return;const r=cv.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur())};
+function frame(){
+  const W=cv.width,H=cv.height,d=devicePixelRatio||1;g.clearRect(0,0,W,H);
+  if(recOn&&recAn){
+    const a=new Float32Array(recAn.fftSize);recAn.getFloatTimeDomainData(a);let s=0;for(const v of a)s+=v*v;
+    if(!recPaused)levels.push(Math.min(1,Math.sqrt(s/a.length)*5));
+    const bw=4*d,gp=2*d,n=Math.floor(W/(bw+gp));levels=levels.slice(-n);g.fillStyle='#ff5a1f';
+    levels.forEach((v,i)=>{const h=Math.max(2*d,v*H*0.9);g.fillRect(W-(levels.length-i)*(bw+gp),(H-h)/2,bw,h)});
+  }else if(cur){
+    const D=dur(),pr=D?player.currentTime/D:0,p=cur.peaks;
+    if(A!=null&&D){const x1=A/D*W,x2=(B??D)/D*W;g.fillStyle='rgba(53,208,168,.15)';g.fillRect(x1,0,x2-x1,H)}
+    if(p){const n=p.length,bw=W/n;for(let i=0;i<n;i++){const h=Math.max(1.5*d,p[i]*H*0.86);g.fillStyle=i/n<pr?'#35d0a8':'#4a4f57';g.fillRect(i*bw,(H-h)/2,Math.max(1,bw*0.66),h)}}
+    else{g.fillStyle='#4a4f57';g.fillRect(0,H/2-d,W,2*d);g.fillStyle='#35d0a8';g.fillRect(0,H/2-d,W*pr,2*d)}
+    g.font=`${12*d}px sans-serif`;
+    [[A,'A'],[B,'B']].forEach(([t,l])=>{if(t==null||!D)return;const x=t/D*W;g.fillStyle='#ffcf4a';g.fillRect(x-d,0,2*d,H);g.fillText(l,Math.min(x+4*d,W-12*d),14*d)});
+    g.fillStyle='#eceae4';g.fillRect(pr*W-d,0,2*d,H);
+    if(!player.paused&&B!=null&&player.currentTime>=B)segEnd();
+    $('#curTime').textContent=fmt(player.currentTime);$('#durTime').textContent=fmt(D);
+  }
+  $('#waveEmpty').hidden=recOn||!!cur;
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 사진 글자인식 ---------- */
+let imgBlob=null;
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file);const s=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.9))}catch(e){return file}
+}
+async function onImg(e){const f=e.target.files[0];e.target.value='';if(!f)return;imgBlob=await shrink(f);const pv=$('#preview');if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(imgBlob);pv.hidden=false;$('#ocrStat').textContent='사진 준비 완료'}
+$('#camFile').onchange=onImg;$('#imgFile').onchange=onImg;
+const prog=v=>$('#ocrProg').style.width=Math.round(v*100)+'%';
+let tessP=null;
+const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{tessP=null;rej()};document.head.appendChild(s)}));
+$('#ocrBtn').onclick=async()=>{
+  if(!imgBlob)return toast('먼저 사진을 찍거나 선택하세요');
+  const out=$('#ocrText'),btn=$('#ocrBtn');btn.disabled=true;prog(0.05);
+  try{
+    if($('#engSel').value==='ai'&&cap.sample){
+      $('#ocrStat').textContent='Claude AI가 읽는 중…';
+      const lim=cap.sample.limits?await cap.sample.limits():{images:true};
+      if(lim&&lim.images===false)throw {message:'이미지 인식을 사용할 수 없습니다'};
+      const r=await cap.sample('첨부한 사진 속 글자를 빠짐없이 그대로 옮겨 적어 주세요. 한국어·일본어·영어가 섞여 있으면 원래 언어 그대로 적습니다. 줄바꿈을 유지하고, 설명이나 머리말 없이 인식한 본문만 출력하세요. 글자가 없으면 "(글자 없음)"이라고만 적으세요.',{images:[imgBlob],onText:({text})=>{out.value=text;prog(0.6)}});
+      out.value=r.text.trim();
+    }else{
+      $('#ocrStat').textContent='인식 엔진 불러오는 중…';
+      const T=await loadTess();
+      const r=await T.recognize(imgBlob,$('#ocrLang').value,{logger:m=>{if(m.status==='recognizing text'){prog(m.progress);$('#ocrStat').textContent='인식 중 '+Math.round(m.progress*100)+'%'}}});
+      out.value=r.data.text.replace(/(\p{Script=Hangul}|\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}) (?=\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Han})/gu,'$1').trim();
+    }
+    prog(1);$('#ocrStat').textContent='인식 완료 — 결과를 확인·수정하세요';makeChips();
+  }catch(e){prog(0);$('#ocrStat').textContent='';toast(e&&e.code==='not_granted'?'Claude AI 사용이 허용되지 않았습니다. 기기 내 인식을 선택하세요':(e&&e.code==='rate_limited'?'잠시 후 다시 시도하세요':'인식하지 못했습니다. 다른 엔진이나 더 밝은 사진으로 시도하세요'))}
+  btn.disabled=false;
+};
+function words(t){return [...new Set(t.split(/[\s、。,.!?！？「」『』()（）\[\]{}·…:;"'“”‘’\/]+/).map(w=>w.trim()).filter(w=>w&&!/^\d+$/.test(w)))].slice(0,150)}
+function makeChips(){$('#vocab').innerHTML='';$('#chips').innerHTML=words($('#ocrText').value).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}
+$('#chipBtn').onclick=()=>{makeChips();if(!$('#chips').children.length)toast('인식된 단어가 없습니다')};
+async function sayRepeat(w,btn){stopSpeech();const run=ttsRun;const n=+$('#wordRep').value;btn&&btn.classList.add('on');
+  try{for(let i=0;i<n&&run===ttsRun;i++){await speakAny(w);if(i<n-1)await sleep(400)}}catch(e){speakErr(e)}btn&&btn.classList.remove('on')}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)sayRepeat(b.dataset.w,b)};
+$('#vocab').onclick=e=>{const b=e.target.closest('button[data-w]');if(b)sayRepeat(b.dataset.w,b)};
+$('#vocabBtn').onclick=async()=>{
+  const t=$('#ocrText').value.trim();if(!t)return toast('먼저 글자를 인식하세요');if(!cap.sample)return;
+  const b=$('#vocabBtn');b.disabled=true;b.textContent='단어장 만드는 중…';
+  try{
+    const r=await cap.sample('다음 텍스트에서 학습할 핵심 단어를 최대 40개 뽑아 JSON 배열로만 답하세요. 형식: [{"word":"원문 단어","reading":"읽는 법","meaning":"한국어 뜻"}]. 일본어는 reading에 히라가나, 영어는 한글 발음, 한국어는 reading을 빈 문자열로 둡니다. 설명 없이 JSON만 출력.\n\n텍스트:\n'+t.slice(0,4000),{modelTier:'quick'});
+    const s=r.text,i=s.indexOf('['),j=s.lastIndexOf(']');const list=JSON.parse(s.slice(i,j+1));
+    $('#chips').innerHTML='';
+    $('#vocab').innerHTML=`<table><thead><tr><th>단어</th><th>읽기</th><th>뜻</th><th></th></tr></thead><tbody>${list.map(v=>`<tr><td><b>${esc(v.word||'')}</b></td><td>${esc(v.reading||'')}</td><td>${esc(v.meaning||'')}</td><td><button data-w="${esc(v.word||'')}">듣기</button></td></tr>`).join('')}</tbody></table>`;
+  }catch(e){toast(e&&e.code==='rate_limited'?'잠시 후 다시 시도하세요':'단어장을 만들지 못했습니다')}
+  b.disabled=false;b.textContent='AI 단어장 (읽기·뜻)';
+};
+$('#sendTts').onclick=()=>{const t=$('#ocrText').value.trim();if(!t)return toast('보낼 텍스트가 없습니다');$('#ttsText').value=t;store.set('text',t);showTab('tts');toast('낭독 탭에 넣었습니다')};
+$('#copyOcr').onclick=()=>{navigator.clipboard.writeText($('#ocrText').value).then(()=>toast('복사했습니다'),()=>toast('복사할 수 없습니다'))};
+
+/* ---------- AI 낭독 ---------- */
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^(ko|ja|en)/i.test(v.lang));
+  const sel=$('#voiceSel'),keep=store.get('voice','auto');const nm={ko:'한국어',ja:'일본어',en:'영어'};
+  sel.innerHTML='<option value="auto">자동 (언어 감지)</option>'+voices.map((v,i)=>`<option value="${i}">${nm[v.lang.slice(0,2).toLowerCase()]} · ${esc(v.name)}</option>`).join('');
+  const k=voices.findIndex(v=>v.name===keep);sel.value=k>=0?String(k):'auto'}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+$('#voiceSel').onchange=()=>{const v=voices[+$('#voiceSel').value];store.set('voice',v?v.name:'auto')};
+const detect=s=>/[぀-ヿ]/.test(s)?'ja-JP':/[가-힣]/.test(s)?'ko-KR':/[一-鿿]/.test(s)?'ja-JP':'en-US';
+function pickVoice(lang){const sv=voices[+$('#voiceSel').value];if($('#voiceSel').value!=='auto'&&sv)return sv;const c=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));return c.find(v=>/google|natural|online/i.test(v.name))||c[0]||null}
+function speakDevice(text){return new Promise((res,rej)=>{if(!synth)return rej({code:'no_tts'});const u=new SpeechSynthesisUtterance(text),lang=detect(text),v=pickVoice(lang);u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=+$('#rate').value;u.pitch=+$('#pitch').value;u.volume=+$('#vol').value;u.onend=()=>res();u.onerror=e=>(e.error==='interrupted'||e.error==='canceled')?res():rej({code:e.error});synth.speak(u)})}
+async function speakAny(text){
+  if($('#ttsEngine').value==='claude'&&cap.tts){const r=Math.min(1.5,Math.max(0.7,+$('#rate').value));return cap.tts.speak(text.slice(0,2000),{voice:$('#cvoice').value,rate:r})}
+  return speakDevice(text);
+}
+function speakErr(e){const c=e&&e.code;if(c==='viewer_stopped'||c==='interrupted')return;toast(c==='no_tts'?'이 기기는 음성 읽기를 지원하지 않습니다':c==='rate_limited'?'잠시 후 다시 시도하세요':c==='not_granted'?'Claude AI 음성이 꺼져 있습니다. 기기 음성을 선택하세요':'음성을 재생하지 못했습니다')}
+let ttsRun=0,ttsPaused=false;
+function stopSpeech(){ttsRun++;ttsPaused=false;if(synth)synth.cancel();if(cap.tts)try{cap.tts.stop()}catch(e){}}
+function units(t,m){t=t.trim();if(!t)return[];if(m==='word')return words(t).length?t.split(/[\s、。,.!?！？「」『』()（）\[\]·…"“”]+/).filter(Boolean):[];return (t.match(/[^.!?。！？\n]+[.!?。！？]*/g)||[t]).map(s=>s.trim()).filter(Boolean)}
+const hl=i=>$$('#readView span').forEach((s,k)=>s.classList.toggle('hl',k===i));
+function ttsUI(on){$('#pauseBtn').disabled=!on;$('#stopRead').disabled=!on;$('#pauseBtn').textContent='일시정지';$('#readBtn').disabled=on}
+$('#readBtn').onclick=async()=>{
+  const m=$('#unitMode').value,list=units($('#ttsText').value,m);if(!list.length)return toast('읽을 텍스트를 입력하세요');
+  stopSpeech();await sleep(60);const run=ttsRun,reps=+$('#ttsRep').value,gap=()=>+$('#ttsGap').value*1000;
+  $('#readView').innerHTML=list.map(s=>`<span>${esc(s)}</span>`).join(' ');ttsUI(true);
+  const one=async i=>{hl(i);const el=$$('#readView span')[i];el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});await speakAny(list[i])};
+  try{
+    if(m==='all'){for(let r=0;r<reps&&run===ttsRun;r++){for(let i=0;i<list.length&&run===ttsRun;i++)await one(i);if(r<reps-1&&run===ttsRun)await sleep(gap())}}
+    else{for(let i=0;i<list.length&&run===ttsRun;i++)for(let r=0;r<reps&&run===ttsRun;r++){await one(i);if(run===ttsRun)await sleep(gap())}}
+  }catch(e){if(run===ttsRun)speakErr(e)}
+  if(run===ttsRun){ttsUI(false);hl(-1)}
+};
+$('#stopRead').onclick=()=>{stopSpeech();ttsUI(false);hl(-1)};
+$('#pauseBtn').onclick=()=>{const cl=$('#ttsEngine').value==='claude'&&cap.tts;ttsPaused=!ttsPaused;
+  if(cl){ttsPaused?cap.tts.pause():cap.tts.resume()}else if(synth){ttsPaused?synth.pause():synth.resume()}
+  $('#pauseBtn').textContent=ttsPaused?'계속':'일시정지'};
+$('#clrText').onclick=()=>{$('#ttsText').value='';store.set('text','');$('#readView').innerHTML=''};
+$('#ttsText').oninput=()=>store.set('text',$('#ttsText').value);
+function engUI(){const cl=$('#ttsEngine').value==='claude';$('#voiceWrap').hidden=cl;$('#cvoiceWrap').hidden=!cl;$('#pitch').disabled=cl;$('#vol').disabled=cl}
+$('#ttsEngine').onchange=engUI;
+[['rate','rateV',v=>(+v).toFixed(2)+'배'],['pitch','pitchV',v=>(+v).toFixed(1)],['vol','volV',v=>Math.round(v*100)+'%'],['ttsGap','ttsGapV',v=>(+v).toFixed(1)+'초']].forEach(([id,o,f])=>{const el=$('#'+id);el.value=store.get(id,el.value);const u=()=>{$('#'+o).textContent=f(el.value);store.set(id,el.value);if(id==='rate'&&cap.tts&&cap.tts.setRate)try{cap.tts.setRate(Math.min(1.5,Math.max(0.7,+el.value)))}catch(e){}};el.oninput=u;u()});
+['unitMode','ttsRep'].forEach(id=>{const el=$('#'+id);el.value=store.get(id,el.value);el.onchange=()=>store.set(id,el.value)});
+
+/* 말해서 입력 */
+let dictOn=false,webRec=null;
+function appendText(t){const ta=$('#ttsText');ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+t;store.set('text',ta.value)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR&&!(window.claude&&claude.use)){$('#dictBtn').hidden=false;$('#dictLang').hidden=false}
+$('#dictBtn').onclick=()=>{
+  if(cap.dictation){const d=cap.dictation;if(dictOn){d.stop().catch(()=>{});return}d.start().catch(e=>toast(e&&e.code==='not_granted'?'음성 입력이 허용되지 않았습니다':'음성 입력을 시작할 수 없습니다'));return}
+  if(!SR)return;if(webRec){webRec.stop();return}
+  webRec=new SR();webRec.lang=$('#dictLang').value;webRec.continuous=true;webRec.interimResults=false;
+  webRec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)appendText(e.results[i][0].transcript)};
+  webRec.onend=()=>{webRec=null;$('#dictBtn').textContent='말해서 입력'};webRec.onerror=()=>toast('마이크를 사용할 수 없습니다');
+  try{webRec.start();$('#dictBtn').textContent='입력 멈추기'}catch(e){webRec=null}
+};
+
+/* ---------- 앱 설치 · 오프라인 · 잠금화면 제어 ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').hidden=false});
+$('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();try{const r=await deferredPrompt.userChoice;if(r.outcome==='accepted')toast('앱을 설치했습니다. 홈 화면에서 실행하세요')}catch(e){}deferredPrompt=null;$('#installBtn').hidden=true};
+window.addEventListener('appinstalled',()=>{$('#installBtn').hidden=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!isApp&&!(window.claude&&claude.use))$('#iosNote').hidden=false;
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('mediaSession' in navigator){const ms=navigator.mediaSession;const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+  h('play',()=>{if(player.paused)togglePlay()});h('pause',()=>{if(!player.paused)togglePlay()});h('stop',stopPlay);
+  h('seekbackward',()=>seek(player.currentTime-3));h('seekforward',()=>seek(player.currentTime+3));h('previoustrack',()=>seek(A??0))}
+
+/* ---------- 시작 ---------- */
+$('#speed').value=store.get('speed','1');$('#amp').value=store.get('amp','100');$('#repCount').value=store.get('rep','3');$('#repMode').value=store.get('mode','cnt');$('#gap').value=store.get('gap','1');
+$('#ttsText').value=store.get('text','');
+applySpeed();applyAmp();$('#repCount').oninput();$('#gap').oninput();engUI();loopInfo();recUI();
+requestAnimationFrame(frame);
+openDB().then(async d=>{db=d;$('#storeInfo').textContent=d?'— 이 기기에 자동 보관':'— 임시 보관(창을 닫으면 사라짐)';
+  if(d){const all=await dbDo('readonly',s=>s.getAll())||[];clips=all.sort((a,b)=>b.created-a.created);renderList();if(clips[0])selectClip(clips[0])}else renderList()});
+}
+</script>
+</body>
+</html>
