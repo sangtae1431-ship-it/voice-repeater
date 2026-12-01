@@ -37,7 +37,7 @@ header{padding:calc(16px + env(safe-area-inset-top)) 4px 6px;display:flex;align-
 h1{font-size:clamp(26px,5vw,36px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
 h1 span{color:var(--rec)}
 .sub{color:var(--mute);font-size:14px;margin:6px 0 0}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,20,24,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px max(10px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(18,20,24,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px max(10px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
 .tab{min-height:56px;border:0;background:none;color:var(--mute);border-radius:12px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;max-width:200px;justify-self:center;width:100%}
 .tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-selected=true]{color:var(--ink);background:var(--panel)}
@@ -108,6 +108,79 @@ td button{min-height:36px;padding:0 10px}
 .read span.hl{background:var(--play);color:#08241d}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
 .hint{color:var(--mute);font-size:13px;margin:8px 0 0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:8px;align-items:end}
+.pair select,.grid2 select{width:100%;margin-top:6px}
+.pair button{padding:0;width:48px}
+.vt td:first-child{color:var(--mute);width:2.4em;font-variant-numeric:tabular-nums}
+.vt td:last-child{width:4.5em;text-align:right}
+.vt tbody tr{cursor:pointer}
+.vt tr.hl td{background:rgba(53,208,168,.16)}
+.vt .w{font-size:18px;font-weight:700}
+.vt .rd{display:block;color:var(--mute);font-size:13px}
+.tab{font-size:12px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--play);flex:none;margin:0}
+.ck{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-variant-numeric:tabular-nums;cursor:pointer;min-height:36px;white-space:nowrap}
+.vt td:first-child{width:1%;white-space:nowrap}
+.selbar{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));background:var(--body);padding:10px 0 4px;border-top:1px solid var(--line);margin-top:8px;z-index:2}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--body);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(480px,100%);max-height:86vh;overflow:auto}
+.mbox.img{width:min(900px,100%)}.mbox.img img{width:100%;max-height:72vh;object-fit:contain;border-radius:10px;background:#0b0d10;display:block}
+.radio{display:flex;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer}
+.radio small{display:block}
+#newGName{width:100%;margin-top:4px}
+.gitem{border-top:1px solid var(--line);padding:6px 0}.gitem:first-child{border-top:0}
+.ghead{display:flex;align-items:center;gap:10px}
+.gname{flex:1;background:none;border:0;text-align:left;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px}
+.gname b{font-size:17px}.gname small{color:var(--mute);font-size:13px}
+.gitem.open .gname b{color:var(--play)}
+.gbody{padding:4px 0 10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.thumb{padding:0;min-height:0;border-radius:10px;overflow:hidden;flex:none}.thumb img{height:76px;display:block}
+.vt td.acts{white-space:nowrap;width:1%}.vt td.acts button{min-height:36px;padding:0 8px;font-size:13px}
+.now{margin-top:12px;padding:14px 16px;border-radius:14px;background:#0b0d10;border:1px solid #2a2f36;display:grid;gap:2px}
+.now small{color:var(--mute);font-size:13px}.now b{font-size:clamp(24px,7vw,34px);line-height:1.2}.now span{color:var(--play);font-size:18px}
+.segs{margin-top:10px;max-height:60vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;padding:0 10px}.segs:empty{display:none}
+.srow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.srow:first-child{border-top:0}
+.srow .ts{min-height:32px;padding:0 8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--play);flex:none}
+.srow>span{flex:1;padding-top:4px}
+.srow .ab{min-height:32px;padding:0 8px;font-size:12px;flex:none}
+.sum{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;line-height:1.7}
+.sum .by{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.stx{flex:1;padding-top:3px;display:flex;flex-direction:column;gap:2px}
+.stx .lg,.stx .lgt{align-self:flex-start;min-height:26px;padding:0 8px;font-size:12px;border-radius:8px;color:var(--mute)}
+.stx .lgt{border:1px solid var(--line);display:inline-flex;align-items:center}
+.stx .src{font-size:16px}.stx .trl{color:var(--play)}
+.recvoc{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.apibox{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.apibox summary{cursor:pointer;font-weight:500;min-height:32px;display:flex;align-items:center;gap:6px}
+.apibox a{color:var(--play)}
+#nowBar{position:fixed;top:0;left:0;right:0;z-index:25;background:rgba(9,11,14,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--play);padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.nb-in{max-width:760px;margin:0 auto;display:grid;gap:2px}
+#nbHead{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+#nbWord{font-size:clamp(36px,11vw,60px);line-height:1.12;font-weight:700;overflow-wrap:anywhere;transition:color .15s}
+#nbRead{color:var(--mute);font-size:clamp(17px,5vw,22px)}
+#nbMean{color:var(--ink);opacity:.75;font-size:clamp(22px,6.5vw,32px);line-height:1.25;overflow-wrap:anywhere;transition:color .15s,opacity .15s}
+#nowBar[data-part=w] #nbWord{color:var(--play)}
+#nbWord.long{font-size:clamp(22px,6.2vw,30px);line-height:1.4}
+#nowBar[data-part=m] #nbMean{color:var(--play);opacity:1}
+.nb-ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.nb-ctl button{min-height:42px;padding:0 12px;font-size:14px}
+.nb-ctl #nbSpd{min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+body.nb-on .wrap{padding-top:var(--nbh,0px)}
+.spd{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.spd h3{font-size:15px;margin:0 0 2px}
+.inf[aria-pressed=true]{background:var(--play);color:#08241d;border-color:var(--play);font-weight:700}
+@media (prefers-reduced-motion:reduce){#nbWord,#nbMean{transition:none}}
+tr.edit td{background:var(--panel);border-radius:12px;padding:12px;text-align:left!important;white-space:normal!important;width:auto!important}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.egrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.egrid input,.egrid select{width:100%;color:var(--ink)}
+.egrid .span2{grid-column:1/-1}
+#dimView{position:fixed;inset:0;z-index:60;background:#000;display:grid;place-items:center;padding:24px;cursor:pointer;touch-action:manipulation}
+.dim-in{display:grid;gap:10px;text-align:center;max-width:90vw}
+#dimWord{color:#3a3a3a;font-size:clamp(26px,8vw,40px);overflow-wrap:anywhere}
+#dimMean{color:#2c2c2c;font-size:20px}
+#dimView small{color:#262626;font-size:13px;margin-top:20px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#121418;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-height:1.7}
@@ -116,6 +189,16 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
 </style>
 </head>
 <body>
+<div id="dimView" hidden role="dialog" aria-label="화면 어둡게 — 두 번 누르면 돌아옵니다"><div class="dim-in"><b id="dimWord"></b><span id="dimMean"></span><small>재생은 계속됩니다 · 화면을 두 번 누르면 돌아옵니다</small></div></div>
+<div id="nowBar" hidden role="status" aria-live="polite">
+  <div class="nb-in">
+    <small id="nbHead"></small>
+    <b id="nbWord"></b>
+    <span id="nbRead"></span>
+    <span id="nbMean"></span>
+    <div class="nb-ctl"><button id="nbSlow" aria-label="느리게">− 느리게</button><span id="nbSpd">1.00배</span><button id="nbFast" aria-label="빠르게">+ 빠르게</button><span class="grow"></span><button id="nbDim">화면 어둡게</button><button id="nbPause">일시정지</button><button id="nbStop">정지</button></div>
+  </div>
+</div>
 <div class="wrap">
 <header>
   <div>
@@ -128,7 +211,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
 
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" data-t="rec"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>녹음 · 재생</button>
-  <button class="tab" role="tab" data-t="ocr"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 글자인식</button>
+  <button class="tab" role="tab" data-t="ocr"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>단어 만들기</button>
+  <button class="tab" role="tab" data-t="grp"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="13" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg>그룹 단어장</button>
   <button class="tab" role="tab" data-t="tts"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>AI 낭독</button>
 </nav>
 
@@ -137,7 +221,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
   <div class="deck">
     <div class="screenbox" id="waveBox" title="누르면 해당 위치로 이동">
       <canvas id="wave"></canvas>
-      <div class="empty" id="waveEmpty">빨간 버튼을 눌러 녹음하거나<br>휴대폰 녹음앱·음성 파일을 불러오세요</div>
+      <div class="empty" id="waveEmpty">빨간 버튼을 눌러 녹음하거나<br>저장된 녹음 파일을 불러오세요</div>
     </div>
     <div class="lcd"><span class="t" id="curTime">00:00.0</span><span class="n" id="clipName">선택된 녹음 없음</span></div>
     <div class="recrow">
@@ -146,8 +230,10 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
         <div class="rec-live" id="recLive"><span class="dot"></span>녹음 중 <span id="recTime">00:00.0</span></div>
         <div class="row" style="margin-top:6px">
           <button id="recPause" hidden>일시정지</button>
-          <label class="btn" for="recFile">휴대폰 녹음앱 · 파일 불러오기</label>
-          <input class="vh" type="file" id="recFile" accept="audio/*,video/*" capture multiple>
+          <label class="btn" for="recFile">저장된 녹음 파일 불러오기</label>
+          <input class="vh" type="file" id="recFile" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.oga,.opus,.flac,.webm,.amr,.3gp" multiple>
+          <label class="btn" for="vidFile">동영상에서 소리 가져오기</label>
+          <input class="vh" type="file" id="vidFile" accept="video/*,.mp4,.mov,.m4v,.webm" multiple>
         </div>
       </div>
     </div>
@@ -189,6 +275,64 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
     <label class="row hint" style="margin-top:10px"><input type="checkbox" id="limit" checked style="width:20px;height:20px"> 찢어짐 방지(리미터) — 크게 증폭할 때 소리가 깨지지 않게 눌러 줍니다</label>
   </div>
 
+  <div class="card" id="sttCard">
+    <h2>받아쓰기 · 번역 · 요약 <small class="hint" id="sttClip"></small></h2>
+    <div class="grid2">
+      <div><label class="lbl" for="sttLang">말하는 언어</label>
+        <select id="sttLang">
+          <optgroup label="두 언어가 섞인 녹음 (문장마다 언어 구분)">
+            <option value="japanese+korean" selected>일본어 + 한국어</option>
+            <option value="english+korean">영어 + 한국어</option>
+            <option value="japanese+english">일본어 + 영어</option>
+          </optgroup>
+          <optgroup label="한 언어만">
+            <option value="korean">한국어</option><option value="japanese">일본어</option><option value="english">영어</option><option value="">자동 감지</option>
+          </optgroup>
+        </select></div>
+      <div><label class="lbl" for="sttTr">번역</label>
+        <select id="sttTr"><option value="other" selected>상대 언어로 번역 (일↔한 등)</option><option value="ko">모두 한국어로</option><option value="ja">모두 일본어로</option><option value="en">모두 영어로</option><option value="none">번역 안 함</option></select></div>
+      <div><label class="lbl" for="sttModel">정확도 (처음 한 번 내려받기)</label>
+        <select id="sttModel"><option value="Xenova/whisper-tiny">빠름 · 약 40MB</option><option value="Xenova/whisper-base" selected>보통 · 약 80MB</option><option value="Xenova/whisper-small">정확 · 약 250MB</option></select></div>
+      <div><span class="lbl">일본어 표기</span><label class="row hint" style="margin:14px 0 0"><input type="checkbox" id="sttFuri" checked> 한자(히라가나) 읽기 표시</label></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="pri" id="sttRun">텍스트로 변환</button><button id="trRun" hidden>번역 · 읽기 다시 하기</button><button id="sttCancel" hidden>취소</button><span class="hint" id="sttStat" style="margin:0"></span></div>
+    <div class="prog"><i id="sttProg"></i></div>
+    <p class="note" id="sttNote" hidden></p>
+    <div class="segs" id="sttSegs"></div>
+    <p class="hint" style="margin-top:6px">문장의 시간을 누르면 그 위치부터 재생되고, 「구간 반복」은 그 문장만 반복합니다. 언어 표시(예: 일본어 ⇄)를 누르면 다른 언어로 그 문장만 다시 받아씁니다.</p>
+    <label class="lbl" for="sttText">전체 텍스트 (고쳐 쓸 수 있음)</label>
+    <textarea id="sttText" style="margin-top:6px" placeholder="녹음을 텍스트로 변환하면 여기에 나타납니다. 회의 메모 등을 직접 붙여 넣어 요약할 수도 있습니다."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="pri" id="sumRun">요약 정리</button>
+      <button id="trCopy">Claude에 번역 요청 복사</button>
+      <button id="sumCopy">Claude에 정리 요청 복사</button>
+      <button id="sttCopy">텍스트 복사</button>
+      <button id="sttSave">TXT 저장</button>
+      <button id="sttToVocab">단어 만들기로 보내기</button>
+    </div>
+    <div class="sum" id="sttSum" hidden></div>
+    <div class="recvoc">
+      <label class="lbl" for="sttVoc">녹음으로 단어장 만들기 (단어 · 읽기 · 뜻)</label>
+      <div class="row" style="margin-top:6px">
+        <select id="sttVoc" class="grow"><option value="ja>ko">일본어 단어 → 한국어 뜻</option><option value="ko>ja">한국어 단어 → 일본어 뜻</option><option value="en>ko">영어 단어 → 한국어 뜻</option><option value="ko>en">한국어 단어 → 영어 뜻</option><option value="ja>en">일본어 단어 → 영어 뜻</option><option value="en>ja">영어 단어 → 일본어 뜻</option></select>
+        <select id="sttVocN" aria-label="단어 수"><option value="20">20개</option><option value="40" selected>40개</option><option value="60">60개</option></select>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="pri" id="sttVocRun">단어장 만들기</button><button id="sttVocCopy">Claude에 단어장 요청 복사</button></div>
+      <p class="hint" style="margin:6px 0 0">받아쓴 문장과 번역에서 학습할 단어를 뽑아 「단어 만들기」 탭 단어장에 넣습니다(전체 선택된 상태). 그대로 「선택 단어 그룹에 저장」을 누르면 녹음 이름으로 그룹이 만들어집니다.</p>
+    </div>
+    <details class="apibox" id="apiBox">
+      <summary>번역 · 요약 엔진 설정 (Claude) <small class="hint" id="apiState"></small></summary>
+      <div id="apiForm">
+        <p class="hint">설치한 앱에서 번역과 AI 요약을 쓰려면 본인의 Claude API 키가 필요합니다. 키는 이 휴대폰 안에만 저장되고 Claude API로만 보내지며, 백업 파일에도 들어가지 않습니다. 사용한 만큼 API 요금이 부과됩니다. 키는 <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>에서 만들 수 있습니다. 키를 넣지 않아도 「Claude에 번역 요청 복사」로 Claude 앱에서 번역할 수 있습니다.</p>
+        <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off" aria-label="Claude API 키" style="width:100%">
+        <label class="lbl" for="apiModel">모델</label>
+        <select id="apiModel" style="width:100%;margin-top:6px"><option value="claude-haiku-5-5">Claude Haiku 5.5 (빠르고 저렴)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (더 정확)</option></select>
+        <div class="row" style="margin-top:10px"><button id="apiSave">저장</button><button id="apiTest">연결 확인</button><button id="apiDel" class="danger">키 삭제</button></div>
+      </div>
+    </details>
+    <p class="hint">받아쓰기는 휴대폰 안에서 처리되어 녹음이 외부로 전송되지 않습니다. 처음 한 번은 음성인식 엔진(약 21MB) · 모델 · 일본어 읽기 사전(약 18MB)을 내려받고, 그 뒤에는 인터넷 없이 동작합니다. 번역 · AI 요약은 문장 글자만 Claude로 보냅니다.</p>
+  </div>
+
   <div class="card">
     <h2>녹음 보관함 <small class="hint" id="storeInfo"></small></h2>
     <ul class="list" id="clipList"></ul>
@@ -196,49 +340,113 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
   </div>
 </section>
 
-<!-- ===== 2. 사진 글자인식 ===== -->
+<!-- ===== 2. 사진·파일 단어장 ===== -->
 <section class="screen" id="ocr" hidden>
   <div class="card">
-    <h2>사진으로 단어 · 문장 인식</h2>
+    <h2>단어장 언어</h2>
+    <div class="pair">
+      <div><label class="lbl" for="srcLang">단어 (시작 언어)</label>
+        <select id="srcLang"><option value="ja">일본어</option><option value="en">영어</option><option value="ko">한국어</option></select></div>
+      <button id="swapLang" aria-label="단어 언어와 뜻 언어 바꾸기" title="바꾸기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></button>
+      <div><label class="lbl" for="tgtLang">뜻 (번역 언어)</label>
+        <select id="tgtLang"><option value="ko">한국어</option><option value="en">영어</option><option value="ja">일본어</option></select></div>
+    </div>
+    <p class="hint">예) 일본어 → 한국어 · 일본어 → 영어 · 영어 → 한국어. 이 두 언어 외의 글자 · 숫자 · 특수문자는 단어장과 읽기에서 빠집니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>사진 · 파일에서 글자 가져오기</h2>
     <div class="row">
       <label class="btn pri" for="camFile">사진 촬영</label>
       <input class="vh" type="file" id="camFile" accept="image/*" capture="environment">
-      <label class="btn" for="imgFile">앨범에서 선택</label>
-      <input class="vh" type="file" id="imgFile" accept="image/*">
+      <label class="btn" for="imgFile">사진 · 파일 첨부</label>
+      <input class="vh" type="file" id="imgFile" accept="image/*,.pdf,.txt,.csv,.tsv,.docx,.xlsx,.xlsm,.xls" multiple>
     </div>
+    <p class="hint">사진 · PDF · 엑셀(xlsx) · 워드(docx) · 텍스트(txt, csv) 파일을 넣을 수 있고, 여러 개를 넣으면 이어 붙입니다.</p>
     <img class="preview" id="preview" alt="인식할 사진" hidden>
     <div class="grid2" style="margin-top:6px">
-      <div><label class="lbl" for="engSel">인식 엔진</label>
-        <select id="engSel" style="width:100%;margin-top:6px">
+      <div><label class="lbl" for="engSel">사진 인식 엔진</label>
+        <select id="engSel">
           <option value="ai" id="engAI" disabled>Claude AI 인식 (고정밀)</option>
-          <option value="tess" selected>기기 내 인식 (Tesseract)</option>
+          <option value="tess" selected>휴대폰 내 인식</option>
         </select></div>
-      <div><label class="lbl" for="ocrLang">언어 (기기 내 인식)</label>
-        <select id="ocrLang" style="width:100%;margin-top:6px">
-          <option value="kor+eng">한국어 + 영어</option><option value="jpn+eng">일본어 + 영어</option><option value="kor+jpn+eng">한·일·영 모두</option><option value="eng">영어</option>
-        </select></div>
+      <div><span class="lbl">인식 언어</span><p id="ocrLangInfo" style="margin:16px 0 0;font-weight:500">일본어 + 한국어</p></div>
     </div>
-    <div class="row" style="margin-top:12px"><button class="pri" id="ocrBtn">글자 인식 시작</button><span class="hint" id="ocrStat" style="margin:0"></span></div>
+    <div class="row" style="margin-top:12px"><button id="ocrBtn">마지막 사진 다시 인식</button><span class="hint" id="ocrStat" style="margin:0"></span></div>
     <div class="prog"><i id="ocrProg"></i></div>
   </div>
 
   <div class="card">
-    <h2>인식 결과</h2>
-    <textarea id="ocrText" placeholder="인식된 글자가 여기에 나타납니다. 직접 고쳐 쓸 수 있습니다."></textarea>
+    <h2>가져온 글자</h2>
+    <textarea id="ocrText" placeholder="사진 · 파일에서 가져온 글자가 여기에 나타납니다. 직접 입력하거나 고쳐 쓴 뒤 「단어장 만들기」를 누르세요.&#10;예) 食べる 먹다&#10;    林檎(りんご) 사과"></textarea>
     <div class="row" style="margin-top:8px">
-      <button id="chipBtn">단어 카드 만들기</button>
-      <button id="vocabBtn" hidden>AI 단어장 (읽기·뜻)</button>
+      <button class="pri" id="mkVocab">단어장 만들기</button>
+      <button id="vocabBtn" hidden>AI 단어장 (뜻 자동 번역)</button>
       <button id="sendTts">낭독 탭으로 보내기</button>
       <button id="copyOcr">복사</button>
+      <button id="clrOcr">지우기</button>
     </div>
-    <div class="row" style="margin-top:8px"><span class="hint" style="margin:0">단어를 누르면</span>
-      <select id="wordRep"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="5">5번</option></select><span class="hint" style="margin:0">읽어 줍니다 (낭독 탭의 목소리·속도 사용)</span></div>
-    <div class="chips" id="chips"></div>
-    <div id="vocab"></div>
+  </div>
+
+  <div class="card">
+    <h2>단어장 <small class="hint" id="vocabCount"></small></h2>
+    <div class="grid2">
+      <div><label class="lbl" for="wRep">단어 읽기</label>
+        <select id="wRep"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="4">4번</option><option value="5">5번</option></select></div>
+      <div><label class="lbl" for="mRep">그다음 뜻 읽기</label>
+        <select id="mRep"><option value="0">읽지 않음</option><option value="1" selected>1번</option><option value="2">2번</option></select></div>
+      <div><label class="lbl" for="wGap">반복 사이 간격 <b id="wGapV">0.8초</b></label><input type="range" id="wGap" min="0.2" max="3" step="0.1" value="0.8"></div>
+      <div><label class="lbl" for="pGap">다음 단어까지 <b id="pGapV">1.5초</b></label><input type="range" id="pGap" min="0" max="6" step="0.5" value="1.5"></div>
+      <div><label class="lbl" for="listRep">단어장 전체 반복</label>
+        <select id="listRep"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option><option value="9999">무한</option></select></div>
+      <div><label class="lbl" for="vOrder">순서</label>
+        <select id="vOrder"><option value="seq">순서대로</option><option value="rand">무작위</option></select></div>
+    </div>
+    <div class="spd" id="spdV"></div>
+    <div class="row" style="margin-top:12px"><button class="pri" id="vPlay">전체 듣기</button><button id="vPause" disabled>일시정지</button><button id="vStop" disabled>정지</button></div>
+    <table class="vt" id="vTable" hidden><thead><tr><th><label class="ck"><input type="checkbox" id="vAll" aria-label="전체 선택"> #</label></th><th>단어</th><th>뜻</th><th></th></tr></thead><tbody id="vBody"></tbody></table>
+    <div class="row selbar" id="vSelBar" hidden><span id="vSelN" class="hint" style="margin:0">0개 선택</span><span class="grow"></span><button class="pri" id="vSave" disabled>선택 단어 그룹에 저장</button></div>
+    <p class="hint" id="vEmpty">단어장이 비어 있습니다. 사진 · 파일을 넣거나 글자를 입력한 뒤 「단어장 만들기」를 누르세요. 줄을 누르면 그 단어만 들을 수 있습니다.</p>
   </div>
 </section>
 
-<!-- ===== 3. AI 낭독 ===== -->
+<!-- ===== 3. 그룹 단어장 ===== -->
+<section class="screen" id="grp" hidden>
+  <div class="card">
+    <h2>그룹 반복 낭독</h2>
+    <p class="hint" style="margin-top:0">듣고 싶은 그룹을 체크하고 「선택 그룹 듣기」를 누르세요. 각 단어는 저장할 때 정한 언어(예: 일본어 → 한국어)의 목소리로 읽습니다.</p>
+    <div class="grid2">
+      <div><label class="lbl" for="gMode">반복 방식</label>
+        <select id="gMode"><option value="each">그룹마다 반복 후 다음 그룹</option><option value="all">선택 그룹 전체를 반복</option></select></div>
+      <div><label class="lbl" for="gRep">반복 횟수</label>
+        <select id="gRep"><option value="1">1회</option><option value="2" selected>2회</option><option value="3">3회</option><option value="5">5회</option><option value="10">10회</option><option value="9999">무한</option></select></div>
+      <div><label class="lbl" for="gwRep">단어 읽기</label>
+        <select id="gwRep"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="4">4번</option><option value="5">5번</option></select></div>
+      <div><label class="lbl" for="gmRep">그다음 뜻 읽기</label>
+        <select id="gmRep"><option value="0">읽지 않음</option><option value="1" selected>1번</option><option value="2">2번</option></select></div>
+      <div><label class="lbl" for="gwGap">반복 사이 간격 <b id="gwGapV">0.8초</b></label><input type="range" id="gwGap" min="0.2" max="3" step="0.1" value="0.8"></div>
+      <div><label class="lbl" for="gpGap">다음 단어까지 <b id="gpGapV">1.5초</b></label><input type="range" id="gpGap" min="0" max="6" step="0.5" value="1.5"></div>
+      <div><label class="lbl" for="gGap">그룹 사이 쉬는 시간 <b id="gGapV">3.0초</b></label><input type="range" id="gGap" min="0" max="10" step="0.5" value="3"></div>
+      <div><label class="lbl" for="gOrder">단어 순서</label>
+        <select id="gOrder"><option value="seq">순서대로</option><option value="rand">무작위</option></select></div>
+    </div>
+    <div class="spd" id="spdG"></div>
+    <label class="row hint" style="margin-top:12px"><input type="checkbox" id="gSayName"> 그룹을 시작할 때 그룹 이름 읽어 주기</label>
+    <div class="row" style="margin-top:12px"><button class="inf" id="gInf" aria-pressed="false">∞ 무한 반복</button><span class="hint" id="gInfHint" style="margin:0">끄면 「반복 횟수」만큼 반복</span></div>
+    <div class="row" style="margin-top:12px"><button class="pri" id="gPlay">선택 그룹 듣기</button><button id="gPause" disabled>일시정지</button><button id="gStop" disabled>정지</button></div>
+    <div class="row" style="margin-top:8px"><button id="gRecFile">● 선택 그룹을 녹음 파일로 만들기</button><span class="rec-live" id="gRecLive"><span class="dot"></span>녹음 중</span></div>
+    <p class="hint">화면이 꺼져도 계속 들으려면: 재생 중 위쪽 패널의 「화면 어둡게」를 쓰거나(전원 버튼 대신), 녹음 파일로 만들어 「녹음 · 재생」 탭에서 들으면 음악처럼 화면이 꺼져도 재생됩니다.</p>
+  </div>
+  <div class="card">
+    <h2>그룹 목록 <small class="hint" id="gCount"></small></h2>
+    <div class="row"><label class="row hint" style="margin:0"><input type="checkbox" id="gAll"> 전체 선택</label><span class="grow"></span>
+      <button id="gBackup">전체 백업 저장</button><label class="btn" for="gImport">백업 불러오기</label><input class="vh" type="file" id="gImport" accept=".json,application/json"></div>
+    <div id="gList"></div>
+    <p class="hint" id="gEmpty">아직 그룹이 없습니다. 「단어 만들기」 탭에서 단어를 체크한 뒤 「선택 단어 그룹에 저장」을 누르세요.</p>
+  </div>
+</section>
+
+<!-- ===== 4. AI 낭독 ===== -->
 <section class="screen" id="tts" hidden>
   <div class="card">
     <h2>텍스트 자동 낭독</h2>
@@ -251,6 +459,13 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
       <select id="dictLang" hidden><option value="ko-KR">한국어</option><option value="ja-JP">日本語</option><option value="en-US">English</option></select>
       <button id="clrText">지우기</button>
     </div>
+    <div class="row" style="margin-top:8px">
+      <button id="saveRead">낭독 저장 (그룹 목록에)</button>
+      <button id="recRead">● 읽으면서 녹음</button>
+      <span class="rec-live" id="recReadLive"><span class="dot"></span>녹음 중</span>
+      <button id="ttsDim">화면 어둡게</button>
+    </div>
+    <p class="hint">「낭독 저장」: 글과 읽기 설정(단위 · 반복 · 속도)을 「그룹 단어장」 목록에 저장합니다. 단어장 그룹과 함께 체크해 이어 듣거나 무한 반복할 수 있고, 매번 깨끗한 음질로 다시 읽습니다.<br>「읽으면서 녹음」: 스피커로 나오는 낭독 소리를 마이크로 녹음해 「녹음 · 재생」 탭 보관함에 파일로 저장합니다(소리 증폭 · 속도 · 구간 반복 · 공유 가능). 조용한 곳에서 미디어 음량을 키우고, 이어폰은 빼 주세요.</p>
     <div class="read" id="readView"></div>
   </div>
   <div class="card">
@@ -263,7 +478,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
       <div id="cvoiceWrap" hidden><label class="lbl" for="cvoice">Claude 목소리</label>
         <select id="cvoice" style="width:100%;margin-top:6px"><option value="buttery">부드러운</option><option value="airy">가벼운</option><option value="glassy">맑은</option><option value="rounded">둥근</option></select></div>
       <div><label class="lbl" for="unitMode">읽기 단위</label>
-        <select id="unitMode" style="width:100%;margin-top:6px"><option value="all">전체를 반복</option><option value="sent" selected>문장마다 반복 (쉐도잉)</option><option value="word">단어마다 반복</option></select></div>
+        <select id="unitMode" style="width:100%;margin-top:6px"><option value="all">전체를 반복</option><option value="sent" selected>문장마다 반복 (쉐도잉)</option><option value="word">단어마다 반복 (단어장 언어만)</option></select></div>
       <div><label class="lbl" for="ttsRep">반복 횟수</label>
         <select id="ttsRep" style="width:100%;margin-top:6px"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="5">5번</option><option value="10">10번</option><option value="9999">무한</option></select></div>
     </div>
@@ -283,8 +498,22 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
   작성자 · 사용자 · 수정자: <b>김도권 (KIM DO GWON · 金道卷)</b><br>
   에스에스엘엠(주) SSLM Co., Ltd. 인사총무파트 · © 2026 김도권. All rights reserved.<br>
   녹음 파일은 이 휴대폰 안에만 보관되며 외부로 전송되지 않습니다.<br>
-  보이스 리피터 앱 v1.0 · 2026-11-26 작성
+  보이스 리피터 앱 v1.8.1 · 2026-11-26 작성 · 2026-11-29 수정(김도권)
 </footer>
+</div>
+<div class="modal" id="saveDlg" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <div class="mbox">
+    <h2 id="saveTitle" style="margin:0 0 4px;font-size:19px">그룹에 저장</h2>
+    <p class="hint" id="saveInfo" style="margin:0 0 8px"></p>
+    <div id="saveGroups"></div>
+    <label class="radio"><input type="radio" name="sg" value="__new" checked> <span>새 그룹 만들기</span></label>
+    <input type="text" id="newGName" placeholder="그룹 이름 (예: 1과 동사)" aria-label="새 그룹 이름">
+    <label class="row hint" id="savePhotoRow" style="margin-top:12px"><input type="checkbox" id="savePhoto" checked> 촬영 · 첨부한 사진도 함께 저장</label>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button id="saveCancel">취소</button><button class="pri" id="saveOk">저장</button></div>
+  </div>
+</div>
+<div class="modal" id="imgView" hidden role="dialog" aria-modal="true" aria-label="저장된 사진">
+  <div class="mbox img"><img id="imgViewImg" alt="저장된 사진"><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="imgClose">닫기</button></div></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -303,7 +532,7 @@ const stamp=()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+' '+
 /* ---------- 탭 ---------- */
 function showTab(n){$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===n)));$$('.screen').forEach(s=>s.hidden=s.id!==n);store.set('tab',n)}
 $$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-const st0=new URLSearchParams(location.search).get('tab')||store.get('tab','rec');showTab(['rec','ocr','tts'].includes(st0)?st0:'rec');
+const st0=new URLSearchParams(location.search).get('tab')||store.get('tab','rec');showTab(['rec','ocr','grp','tts'].includes(st0)?st0:'rec');
 
 /* ---------- Claude 기능 연결 (있을 때만) ---------- */
 const cap={};
@@ -311,7 +540,7 @@ if(window.claude&&typeof claude.use==='function'){
   ['sample','tts','dictation','downloads'].forEach(n=>claude.use(n).then(v=>{if(v){cap[n]=v;onCap(n)}}).catch(()=>{}));
 }
 function onCap(n){
-  if(n==='sample'){$('#engAI').disabled=false;$('#engSel').value='ai';$('#vocabBtn').hidden=false}
+  if(n==='sample'){$('#engAI').disabled=false;$('#engSel').value='ai';$('#vocabBtn').hidden=false;try{apiUI()}catch(e){}}
   if(n==='tts'){$('#ttsEngine option[value=claude]').disabled=false;cap.tts.onState&&cap.tts.onState(({state})=>{if(state==='paused')$('#pauseBtn').textContent='계속'})}
   if(n==='dictation'){$('#dictBtn').hidden=false;$('#dictLang').hidden=true;
     cap.dictation.onFinal(({text})=>appendText(text));
@@ -345,9 +574,9 @@ segs('#ampSeg',[100,150,200,300,400,600],'#amp',v=>v+'%');
 
 /* ---------- 보관함 (IndexedDB) ---------- */
 let db=null,clips=[],cur=null,curURL=null;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('voice-repeater-kdg',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
-const dbDo=(mode,fn)=>new Promise(res=>{if(!db)return res(null);try{const tx=db.transaction('clips',mode),r=fn(tx.objectStore('clips'));tx.oncomplete=()=>res(r?r.result:null);tx.onerror=()=>res(null)}catch(e){res(null)}});
-const saveClip=c=>dbDo('readwrite',s=>s.put({id:c.id,name:c.name,created:c.created,duration:c.duration,peaks:c.peaks,type:c.type,blob:c.blob}));
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('voice-repeater-kdg',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('clips'))d.createObjectStore('clips',{keyPath:'id'});if(!d.objectStoreNames.contains('groups'))d.createObjectStore('groups',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const dbDo=(mode,fn,st='clips')=>new Promise(res=>{if(!db)return res(null);try{const tx=db.transaction(st,mode),r=fn(tx.objectStore(st));tx.oncomplete=()=>res(r?r.result:null);tx.onerror=()=>res(null)}catch(e){res(null)}});
+const saveClip=c=>dbDo('readwrite',s=>s.put({id:c.id,name:c.name,created:c.created,duration:c.duration,peaks:c.peaks,type:c.type,blob:c.blob,stt:c.stt||null}));
 
 async function analyze(c){
   const x=ensureAC();if(!x)return;
@@ -363,7 +592,7 @@ async function addClip(blob,name){
 }
 function selectClip(c){
   cur=c;stopPlay();if(curURL)URL.revokeObjectURL(curURL);curURL=URL.createObjectURL(c.blob);player.src=curURL;applySpeed();
-  A=B=null;updAB();$('#clipName').textContent=c.name;renderList();
+  A=B=null;updAB();$('#clipName').textContent=c.name;renderList();renderStt();
   if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:c.name,artist:'보이스 리피터',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
   if(!c.peaks&&!c.tried){c.tried=1;analyze(c).then(()=>saveClip(c))}
 }
@@ -397,7 +626,7 @@ async function saveBlob(blob,filename){
 /* ---------- 녹음 ---------- */
 let mrec=null,mstream=null,chunks=[],recOn=false,recPaused=false,recT0=0,recAcc=0,recPauseAt=0,recAn=null,recSrc=null,recTimer=null,levels=[];
 const recElapsed=()=>performance.now()-recT0-recAcc-(recPaused?performance.now()-recPauseAt:0);
-function micFail(msg){$('#micNote').hidden=false;$('#micNote').textContent=msg+(isApp||location.protocol==='https:'?' 휴대폰 설정 → 애플리케이션 → (크롬 또는 보이스 리피터) → 권한에서 마이크를 허용한 뒤 다시 눌러 주세요. 「휴대폰 녹음앱 · 파일 불러오기」로 녹음해도 반복·증폭·속도 조절을 똑같이 쓸 수 있습니다.':' 앱을 설치(https 주소)해서 실행하면 실시간 녹음을 쓸 수 있습니다. 지금은 「휴대폰 녹음앱 · 파일 불러오기」로 녹음해 주세요.')}
+function micFail(msg){$('#micNote').hidden=false;$('#micNote').textContent=msg+(window.claude&&claude.use?' Claude 화면에서는 브라우저 보안상 마이크 직접 녹음이 막혀 있습니다. 설치한 앱(sangtae1431-ship-it.github.io/voice-repeater)에서 실시간 녹음을 쓰거나 「저장된 녹음 파일 불러오기」로 휴대폰 녹음앱 등으로 녹음한 파일을 가져와 주세요.':isApp||location.protocol==='https:'?' 휴대폰 설정 → 애플리케이션 → (크롬 또는 보이스 리피터) → 권한에서 마이크를 허용한 뒤 다시 눌러 주세요. 「저장된 녹음 파일 불러오기」로 휴대폰 녹음앱의 파일을 가져와도 반복·증폭·속도 조절을 똑같이 쓸 수 있습니다.':' 앱을 설치(https 주소)해서 실행하면 실시간 녹음을 쓸 수 있습니다. 지금은 「저장된 녹음 파일 불러오기」로 휴대폰 녹음앱 등으로 녹음한 파일을 가져와 주세요.')}
 async function startRec(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return micFail('이 화면에서는 마이크를 직접 사용할 수 없습니다.');
   try{mstream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
@@ -413,13 +642,29 @@ async function startRec(){
 }
 let wake=null;
 async function keepAwake(on){try{if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}else if(!on&&wake){await wake.release();wake=null}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&recOn)keepAwake(true)});
+const anyPlaying=()=>!!document.querySelector('#gPlay:disabled,#vPlay:disabled,#readBtn:disabled');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(recOn||anyPlaying()))keepAwake(true)});
 function killStream(){if(mstream)mstream.getTracks().forEach(t=>t.stop());mstream=null;if(recSrc){recSrc.disconnect();recSrc=null}recAn=null}
 function stopRec(){if(mrec&&mrec.state!=='inactive')mrec.stop();recOn=false;clearInterval(recTimer);recUI();keepAwake(false)}
 function recUI(){$('#recBtn').classList.toggle('on',recOn);$('#recBtn').setAttribute('aria-label',recOn?'녹음 종료':'녹음 시작');$('#recLive').classList.toggle('on',recOn);$('#recPause').hidden=!recOn;$('#recPause').textContent=recPaused?'이어서 녹음':'일시정지';$('#waveEmpty').hidden=recOn||!!cur}
 $('#recBtn').onclick=()=>recOn?stopRec():startRec();
 $('#recPause').onclick=()=>{if(!mrec)return;if(recPaused){mrec.resume();recAcc+=performance.now()-recPauseAt;recPaused=false}else{mrec.pause();recPauseAt=performance.now();recPaused=true}recUI()};
-$('#recFile').onchange=async e=>{for(const f of e.target.files){await addClip(f,f.name.replace(/\.[^.]+$/,''))}e.target.value=''};
+/* 저장된 녹음 · 동영상 파일 불러오기 (촬영 화면이 아닌 파일 선택 화면) */
+const AMIME={m4a:'audio/mp4',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',mp3:'audio/mpeg',wav:'audio/wav',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',flac:'audio/flac',webm:'audio/webm',amr:'audio/amr','3gp':'audio/3gpp'};
+function canPlay(blob){return new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(blob);let done=false;const fin=v=>{if(done)return;done=true;URL.revokeObjectURL(u);a.removeAttribute('src');res(v)};a.preload='metadata';a.onloadedmetadata=()=>fin(true);a.onerror=()=>fin(false);setTimeout(()=>fin(true),5000);a.src=u})}
+async function importAudio(fs){
+  if(recOn)return toast('녹음을 먼저 끝내 주세요');
+  const bad=[];let ok=0;
+  for(const f of fs){
+    const ext=((f.name||'').match(/\.([^.]+)$/)||[])[1]||'',blob=f.type?f:new Blob([f],{type:AMIME[ext.toLowerCase()]||'audio/mp4'});
+    if(!(await canPlay(blob))){bad.push(f.name);continue}
+    await addClip(blob,(f.name||'녹음 '+stamp()).replace(/\.[^.]+$/,''));ok++;
+  }
+  if(bad.length)toast(`${bad.join(', ')}: 이 휴대폰에서 재생할 수 없는 형식입니다 (AMR · 3GP 등). 녹음앱 설정에서 M4A 또는 MP3로 저장해 주세요`);
+  else if(ok>1)toast(`파일 ${ok}개를 불러왔습니다`);
+}
+$('#recFile').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)importAudio(f)};
+$('#vidFile').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)importAudio(f)};
 
 /* ---------- 재생 · 구간 반복 ---------- */
 let A=null,B=null,loops=0,waiting=false;
@@ -433,6 +678,7 @@ async function segEnd(){
   loopInfo();
 }
 player.addEventListener('ended',segEnd);
+player.addEventListener('timeupdate',()=>{if(!player.paused&&B!=null&&player.currentTime>=B)segEnd()});
 player.addEventListener('play',()=>$('#playBtn').textContent='일시정지');
 player.addEventListener('pause',()=>{if(!waiting)$('#playBtn').textContent='재생'});
 player.addEventListener('error',()=>{if(cur)toast('이 형식은 이 브라우저에서 재생할 수 없습니다')});
@@ -483,57 +729,271 @@ function frame(){
   requestAnimationFrame(frame);
 }
 
-/* ---------- 사진 글자인식 ---------- */
-let imgBlob=null;
+/* --- 단어장 언어 처리 (작성: 김도권) --- */
+const LN={ja:'일본어',en:'영어',ko:'한국어'},TESS={ja:'jpn',en:'eng',ko:'kor'},VLANG={ja:'ja-JP',en:'en-US',ko:'ko-KR'};
+const SCRIPT={ja:/[ぁ-ゖゝ-ゟァ-ヺー-ヿㇰ-ㇿ㐀-䶿一-鿿豈-﫿々〆ｦ-ﾟ]/,ko:/[가-힣]/,en:/[A-Za-z]/};
+const KANA=/^[ぁ-ゖァ-ヺー]+$/,KANJI=/[㐀-䶿一-鿿々]/,OPENB=/[(（【〔「『<〈《]/;
+const langOf=(ch,S,T)=>SCRIPT[S].test(ch)?S:SCRIPT[T].test(ch)?T:null;
+const tidy=(t,L)=>{t=t.replace(/\s+/g,' ').trim();return L==='ja'?t.replace(/ /g,''):t};
+function segmentsOf(line,S,T){
+  const segs=[],cs=[...line];let cur=null,sep='';
+  for(let i=0;i<cs.length;i++){
+    const ch=cs[i];let L=langOf(ch,S,T);
+    if(!L&&cur&&cur.lang==='en'&&/['’\-]/.test(ch)&&/[A-Za-z]/.test(cs[i+1]||''))L='en';
+    if(L){if(cur&&cur.lang===L)cur.text+=ch;else{if(cur)segs.push(cur);cur={lang:L,text:ch,sep}}sep=''}
+    else if(/\s/.test(ch)){if(cur)cur.text+=' ';else sep+=' '}
+    else{if(cur){segs.push(cur);cur=null}sep+=ch}
+  }
+  if(cur)segs.push(cur);
+  return segs.map(s=>({lang:s.lang,text:tidy(s.text,s.lang),sep:s.sep}))
+    .filter(s=>s.text&&!(s.lang==='en'&&s.text.replace(/[^A-Za-z]/g,'').length<2));
+}
+const joinGroup=g=>g.segs.map(s=>s.text).join(', ');
+function wordOf(g,S){
+  let word=g.segs[0].text,reading='';
+  for(const s of g.segs.slice(1)){
+    if(S==='ja'&&!reading&&KANA.test(s.text)&&KANJI.test(word)&&(OPENB.test(s.sep)||/[;|\t:：,]/.test(s.sep)))reading=s.text;
+    else word+=', '+s.text;
+  }
+  return {word,reading,meaning:''};
+}
+/* 시작 언어 = 단어, 번역 언어 = 뜻. 두 언어 외 글자·숫자·특수문자는 버림 */
+function parsePairs(text,S,T){
+  if(!text||S===T)return [];
+  text=text.normalize('NFKC').replace(/[\[［][^\]］\n]*[\]］]/g,' ')
+           .replace(/\/[^\/\n]*[ɐ-˿æðθŋ][^\/\n]*\//g,' ');
+  const out=[],seen=new Set();let pend=null;
+  const push=p=>{const k=p.word+'|'+p.meaning;if(!seen.has(k)){seen.add(k);out.push(p)}};
+  const pairs=[];
+  for(const line of text.split(/\r?\n/)){
+    const segs=segmentsOf(line,S,T);if(!segs.length)continue;
+    const gs=[];
+    for(const s of segs){const g=gs[gs.length-1];if(g&&g.lang===s.lang)g.segs.push(s);else gs.push({lang:s.lang,segs:[s]})}
+    if(gs.length===2&&gs[0].lang===T&&gs[1].lang===S&&!(pend&&!pend.meaning)){
+      const p=wordOf(gs[1],S);p.meaning=joinGroup(gs[0]);pairs.push(p);pend=p;continue;
+    }
+    let cur=null;
+    gs.forEach((g,gi)=>{
+      if(g.lang===S&&S==='ja'&&cur&&cur.meaning&&!cur.reading&&gi===gs.length-1&&KANJI.test(cur.word)&&KANA.test(joinGroup(g))){cur.reading=joinGroup(g);return}
+      if(g.lang===S){cur=wordOf(g,S);pairs.push(cur)}
+      else{const t=cur||(pend&&!pend.meaning?pend:null);if(t)t.meaning=t.meaning?t.meaning+', '+joinGroup(g):joinGroup(g)}
+    });
+    if(cur)pend=cur;
+  }
+  pairs.forEach(push);
+  return out.slice(0,500);
+}
+/* 한 언어 글자만 남기기 (AI 결과 정리·낭독용) */
+function keepLang(t,L){
+  let o='';
+  for(const ch of String(t||'')){
+    if(SCRIPT[L].test(ch))o+=ch;
+    else if(L==='en'&&/['’\-]/.test(ch))o+=ch;
+    else if(/[,、，;；\/・]/.test(ch))o+=',';
+    else o+=' ';
+  }
+  o=o.replace(/\s*,[\s,]*/g,', ').replace(/\s+/g,' ').replace(/^[\s,'’\-]+|[\s,'’\-]+$/g,'');
+  return L==='ja'?o.replace(/, /g,'\u0000').replace(/\s/g,'').replace(/\u0000/g,', '):o;
+}
+
+/* ---------- 사진·파일 단어장 ---------- */
+const S_=()=>$('#srcLang').value,T_=()=>$('#tgtLang').value;
+function langUI(){$('#ocrLangInfo').textContent=LN[S_()]+' + '+LN[T_()];store.set('src',S_());store.set('tgt',T_());renderVocab()}
+$('#srcLang').onchange=()=>{if(S_()===T_())$('#tgtLang').value=S_()==='ko'?'ja':'ko';langUI();autoRebuild()};
+$('#tgtLang').onchange=()=>{if(S_()===T_())$('#srcLang').value=T_()==='ja'?'en':'ja';langUI();autoRebuild()};
+$('#swapLang').onclick=()=>{const s=S_();$('#srcLang').value=T_();$('#tgtLang').value=s;langUI();autoRebuild()};
+const stat=t=>$('#ocrStat').textContent=t;
+const prog=v=>$('#ocrProg').style.width=Math.round(Math.max(0,Math.min(1,v))*100)+'%';
+let imgBlob=null,busy=false,vocab=[],vocabFrom='parse',vSel=new Set(),vocabOrigin='';
+
 async function shrink(file){
-  try{const bmp=await createImageBitmap(file);const s=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  try{const bmp=await createImageBitmap(file);const s=Math.min(1,2000/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.9))}catch(e){return file}
 }
-async function onImg(e){const f=e.target.files[0];e.target.value='';if(!f)return;imgBlob=await shrink(f);const pv=$('#preview');if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(imgBlob);pv.hidden=false;$('#ocrStat').textContent='사진 준비 완료'}
-$('#camFile').onchange=onImg;$('#imgFile').onchange=onImg;
-const prog=v=>$('#ocrProg').style.width=Math.round(v*100)+'%';
-let tessP=null;
-const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{tessP=null;rej()};document.head.appendChild(s)}));
-$('#ocrBtn').onclick=async()=>{
-  if(!imgBlob)return toast('먼저 사진을 찍거나 선택하세요');
-  const out=$('#ocrText'),btn=$('#ocrBtn');btn.disabled=true;prog(0.05);
-  try{
-    if($('#engSel').value==='ai'&&cap.sample){
-      $('#ocrStat').textContent='Claude AI가 읽는 중…';
-      const lim=cap.sample.limits?await cap.sample.limits():{images:true};
-      if(lim&&lim.images===false)throw {message:'이미지 인식을 사용할 수 없습니다'};
-      const r=await cap.sample('첨부한 사진 속 글자를 빠짐없이 그대로 옮겨 적어 주세요. 한국어·일본어·영어가 섞여 있으면 원래 언어 그대로 적습니다. 줄바꿈을 유지하고, 설명이나 머리말 없이 인식한 본문만 출력하세요. 글자가 없으면 "(글자 없음)"이라고만 적으세요.',{images:[imgBlob],onText:({text})=>{out.value=text;prog(0.6)}});
-      out.value=r.text.trim();
-    }else{
-      $('#ocrStat').textContent='인식 엔진 불러오는 중…';
-      const T=await loadTess();
-      const r=await T.recognize(imgBlob,$('#ocrLang').value,{logger:m=>{if(m.status==='recognizing text'){prog(m.progress);$('#ocrStat').textContent='인식 중 '+Math.round(m.progress*100)+'%'}}});
-      out.value=r.data.text.replace(/(\p{Script=Hangul}|\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}) (?=\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Han})/gu,'$1').trim();
+function showPrev(b){const pv=$('#preview');if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(b);pv.hidden=false}
+
+/* 외부 도구는 필요할 때만 불러옴 (한 번 받으면 앱이 보관) */
+const LIB={tess:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',zip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',kuro:'https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/build/kuromoji.js'};
+const libP={};
+const loadLib=k=>libP[k]||(libP[k]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=LIB[k];s.onload=()=>res();s.onerror=()=>{delete libP[k];rej({code:'lib'})};document.head.appendChild(s)}));
+
+/* 휴대폰 내 인식: 두 언어를 각각 따로 인식한 뒤, 겹치는 부분마다 신뢰도가 높은 쪽을 고름 */
+const tws={};let twProg=null;
+async function tessWorker(L){
+  await loadLib('tess');if(tws[L])return tws[L];
+  stat('인식 데이터 준비 중 (처음 한 번은 시간이 걸립니다)');
+  tws[L]=await Tesseract.createWorker(L,1,{logger:m=>{if(m.status==='recognizing text'&&twProg)twProg(m.progress);else if(/loading|initializ/.test(m.status||''))stat('인식 데이터 준비 중 '+Math.round((m.progress||0)*100)+'%')}});
+  return tws[L];
+}
+async function tessWords(L,blob,onP){
+  const w=await tessWorker(L);twProg=onP;const r=await w.recognize(blob);twProg=null;const ws=[];
+  for(const bl of r.data.blocks||[])for(const p of bl.paragraphs||[])for(const l of p.lines||[])for(const x of l.words||[])
+    ws.push({t:x.text,c:x.confidence,x0:x.bbox.x0,y0:x.bbox.y0,x1:x.bbox.x1,y1:x.bbox.y1,src:L});
+  return ws;
+}
+function mergeOCR(A,B){
+  const all=[...A,...B],par=all.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));
+  const ov=(a,b)=>{const ix=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),iy=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);return ix>0.3*Math.min(a.x1-a.x0,b.x1-b.x0)&&iy>0.5*Math.min(a.y1-a.y0,b.y1-b.y0)};
+  for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++)if(ov(A[i],B[j]))par[f(i)]=f(A.length+j);
+  const comps=new Map();all.forEach((w,i)=>{const r=f(i);if(!comps.has(r))comps.set(r,[]);comps.get(r).push(w)});
+  const mean=ws=>ws.length?ws.reduce((s,w)=>s+w.c,0)/ws.length:-1,keep=[];
+  for(const ws of comps.values()){const a=ws.filter(w=>A.includes(w)),b=ws.filter(w=>B.includes(w));keep.push(...(mean(a)>=mean(b)?a:b).filter(w=>w.c>=30))}
+  keep.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1));const lines=[];
+  for(const w of keep){const cy=(w.y0+w.y1)/2,h=w.y1-w.y0,L=lines[lines.length-1];
+    if(L&&Math.abs(cy-L.cy)<Math.max(h,L.h)*0.5){L.ws.push(w);L.cy=(L.cy*(L.ws.length-1)+cy)/L.ws.length;L.h=Math.max(L.h,h)}else lines.push({cy,h,ws:[w]})}
+  return lines.map(L=>L.ws.sort((a,b)=>a.x0-b.x0).map(w=>w.t).join(' ')).join('\n');
+}
+const fixJa=t=>t.replace(/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々]) (?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々(（)）])/gu,'$1').replace(/([(（]) /g,'$1').replace(/ ([)）])/g,'$1');
+async function ocrBlob(blob,onProg){
+  const S=S_(),T=T_();
+  if($('#engSel').value==='ai'&&cap.sample){
+    const lim=cap.sample.limits?await cap.sample.limits():null;
+    if(lim&&lim.images===false)throw {code:'no_images'};
+    const r=await cap.sample(`첨부한 사진 속 글자를 빠짐없이 그대로 옮겨 적으세요. 주로 ${LN[S]}와 ${LN[T]}가 섞여 있습니다. 단어장·표는 한 줄에 한 항목씩, 단어와 그 뜻은 같은 줄에 적으세요. 설명이나 머리말 없이 본문만 출력하세요.`,{images:[blob],onText:()=>onProg&&onProg(0.5)});
+    return r.text.normalize('NFKC').trim();
+  }
+  const A=await tessWords(TESS[S],blob,p=>onProg&&onProg(p/2));
+  const B=await tessWords(TESS[T],blob,p=>onProg&&onProg(0.5+p/2));
+  return fixJa(mergeOCR(A,B)).normalize('NFKC').trim();
+}
+async function pdfText(f){
+  await loadLib('pdf');const pj=window.pdfjsLib;
+  pj.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const doc=await pj.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+  const N=Math.min(doc.numPages,30),out=[];let ocrd=0;
+  for(let p=1;p<=N;p++){
+    stat(`PDF ${p} / ${N}쪽 읽는 중`);prog(p/N);
+    const pg=await doc.getPage(p),tc=await pg.getTextContent(),rows=new Map();
+    for(const it of tc.items){if(!it.str||!it.str.trim())continue;const y=Math.round(it.transform[5]/4);if(!rows.has(y))rows.set(y,[]);rows.get(y).push(it)}
+    let txt=[...rows.entries()].sort((a,b)=>b[0]-a[0]).map(([,its])=>its.sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')).join('\n');
+    if(txt.replace(/\s/g,'').length<8&&ocrd<10){
+      ocrd++;const vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));stat(`PDF ${p}쪽 사진 인식 중`);txt=await ocrBlob(b);
     }
-    prog(1);$('#ocrStat').textContent='인식 완료 — 결과를 확인·수정하세요';makeChips();
-  }catch(e){prog(0);$('#ocrStat').textContent='';toast(e&&e.code==='not_granted'?'Claude AI 사용이 허용되지 않았습니다. 기기 내 인식을 선택하세요':(e&&e.code==='rate_limited'?'잠시 후 다시 시도하세요':'인식하지 못했습니다. 다른 엔진이나 더 밝은 사진으로 시도하세요'))}
-  btn.disabled=false;
+    out.push(txt);
+  }
+  if(doc.numPages>N)toast('PDF는 앞 30쪽까지만 가져옵니다');
+  return out.join('\n');
+}
+async function docxText(f){
+  await loadLib('zip');const z=await JSZip.loadAsync(await f.arrayBuffer());const x=z.file('word/document.xml');if(!x)throw {code:'bad_file'};
+  const d=new DOMParser().parseFromString(await x.async('string'),'application/xml'),body=d.getElementsByTagName('w:body')[0],lines=[];
+  const pt=p=>[...p.getElementsByTagName('w:t')].map(t=>t.textContent).join('');
+  for(const el of body?body.children:[]){
+    if(el.nodeName==='w:p')lines.push(pt(el));
+    else if(el.nodeName==='w:tbl')for(const tr of el.getElementsByTagName('w:tr'))lines.push([...tr.getElementsByTagName('w:tc')].map(tc=>[...tc.getElementsByTagName('w:p')].map(pt).join(' ')).join(' ; '));
+  }
+  return lines.join('\n');
+}
+async function xlsxText(f){
+  await loadLib('xlsx');const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:'array'});
+  return wb.SheetNames.map(n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}).map(r=>r.map(c=>String(c).trim()).filter(Boolean).join(' ; ')).filter(Boolean).join('\n')).join('\n');
+}
+async function textFile(f){
+  const buf=await f.arrayBuffer();
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf).replace(/^﻿/,'')}catch(e){}
+  for(const enc of ['euc-kr','shift_jis']){try{const t=new TextDecoder(enc).decode(buf);if(!/\ufffd/.test(t))return t}catch(e){}}
+  return new TextDecoder('utf-8').decode(buf);
+}
+function appendOcr(t){t=t.normalize('NFKC');const ta=$('#ocrText');ta.value=ta.value.trim()?ta.value.replace(/\s*$/,'')+'\n'+t.trim():t.trim();store.set('ocr',ta.value)}
+function ocrErr(e,name){const c=e&&e.code;toast((name?name+': ':'')+(c==='not_granted'?'Claude AI 사용이 허용되지 않았습니다. 휴대폰 내 인식을 선택하세요':c==='rate_limited'?'잠시 후 다시 시도하세요':c==='lib'?'인터넷 연결 후 다시 시도하세요 (처음 한 번 필요)':c==='bad_file'?'파일을 읽을 수 없습니다':'글자를 가져오지 못했습니다'))}
+function setBusy(b){busy=b;['#ocrBtn','#mkVocab'].forEach(s=>$(s).disabled=b);$$('label[for=camFile],label[for=imgFile]').forEach(l=>l.style.opacity=b?.5:1)}
+
+async function importFiles(fs){
+  if(busy)return toast('처리 중입니다. 잠시만 기다려 주세요');
+  setBusy(true);prog(0.03);let added=0;
+  for(const f of fs){
+    const n=(f.name||'').toLowerCase(),t=f.type||'';
+    try{
+      let txt='';
+      if(t.startsWith('image/')||/\.(jpe?g|png|webp|gif|bmp|heic)$/.test(n)){imgBlob=await shrink(f);showPrev(imgBlob);stat('사진 인식 중');txt=await ocrBlob(imgBlob,p=>{prog(p);stat('사진 인식 중 '+Math.round(p*100)+'%')})}
+      else if(/\.pdf$/.test(n)||t==='application/pdf')txt=await pdfText(f);
+      else if(/\.docx$/.test(n))txt=await docxText(f);
+      else if(/\.(xlsx|xlsm|xls)$/.test(n)){stat('엑셀 읽는 중');txt=await xlsxText(f)}
+      else if(/\.(txt|csv|tsv|md)$/.test(n)||t.startsWith('text/'))txt=await textFile(f);
+      else{toast('지원하지 않는 파일입니다: '+f.name);continue}
+      if(txt.trim()){appendOcr(txt);added++}
+    }catch(e){ocrErr(e,f.name)}
+  }
+  setBusy(false);prog(added?1:0);
+  if(added){buildVocab(true);stat(`${added}개 가져옴 · 단어 ${vocab.length}개`)}else stat('');
+}
+$('#camFile').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)importFiles(f)};
+$('#imgFile').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)importFiles(f)};
+$('#ocrBtn').onclick=async()=>{
+  if(!imgBlob)return toast('먼저 사진을 찍거나 첨부하세요');if(busy)return;
+  setBusy(true);
+  try{const t=await ocrBlob(imgBlob,p=>{prog(p);stat('사진 인식 중 '+Math.round(p*100)+'%')});$('#ocrText').value=t;store.set('ocr',t);buildVocab(true);stat('다시 인식 완료 · 단어 '+vocab.length+'개');prog(1)}
+  catch(e){prog(0);stat('');ocrErr(e)}
+  setBusy(false);
 };
-function words(t){return [...new Set(t.split(/[\s、。,.!?！？「」『』()（）\[\]{}·…:;"'“”‘’\/]+/).map(w=>w.trim()).filter(w=>w&&!/^\d+$/.test(w)))].slice(0,150)}
-function makeChips(){$('#vocab').innerHTML='';$('#chips').innerHTML=words($('#ocrText').value).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}
-$('#chipBtn').onclick=()=>{makeChips();if(!$('#chips').children.length)toast('인식된 단어가 없습니다')};
-async function sayRepeat(w,btn){stopSpeech();const run=ttsRun;const n=+$('#wordRep').value;btn&&btn.classList.add('on');
-  try{for(let i=0;i<n&&run===ttsRun;i++){await speakAny(w);if(i<n-1)await sleep(400)}}catch(e){speakErr(e)}btn&&btn.classList.remove('on')}
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)sayRepeat(b.dataset.w,b)};
-$('#vocab').onclick=e=>{const b=e.target.closest('button[data-w]');if(b)sayRepeat(b.dataset.w,b)};
-$('#vocabBtn').onclick=async()=>{
-  const t=$('#ocrText').value.trim();if(!t)return toast('먼저 글자를 인식하세요');if(!cap.sample)return;
-  const b=$('#vocabBtn');b.disabled=true;b.textContent='단어장 만드는 중…';
+
+/* 단어장 */
+function buildVocab(silent){
+  vocabOrigin='';
+  vocab=parsePairs($('#ocrText').value,S_(),T_());vocabFrom='parse';vSel.clear();saveVocab();renderVocab();
+  if(!silent)toast(vocab.length?`단어 ${vocab.length}개를 만들었습니다`:`${LN[S_()]} 단어를 찾지 못했습니다. 단어장 언어를 확인하세요`);
+}
+function autoRebuild(){if(vocabFrom==='parse'&&$('#ocrText').value.trim())buildVocab(true)}
+function saveVocab(){store.set('vocab',JSON.stringify({from:vocabFrom,s:S_(),t:T_(),list:vocab.slice(0,500)}))}
+function renderVocab(){
+  const n=vocab.length;$('#vocabCount').textContent=n?`— ${n}개 · ${LN[S_()]} → ${LN[T_()]}`:'';
+  $('#vEmpty').hidden=!!n;$('#vTable').hidden=!n;
+  $('#vBody').innerHTML=vocab.map((v,i)=>`<tr data-i="${i}"><td><label class="ck"><input type="checkbox" class="vsel" data-i="${i}" ${vSel.has(i)?'checked':''} aria-label="${esc(v.word)} 선택"> ${i+1}</label></td><td><span class="w">${esc(v.word)}</span>${v.reading?`<span class="rd">${esc(v.reading)}</span>`:''}</td><td>${v.meaning?esc(v.meaning):'<span class="hint">—</span>'}</td><td><button data-i="${i}" aria-label="${esc(v.word)} 듣기">듣기</button></td></tr>`).join('');
+  selUI();
+}
+$('#mkVocab').onclick=()=>buildVocab(false);
+$('#ocrText').oninput=()=>store.set('ocr',$('#ocrText').value);
+const hlRow=i=>{$$('#vBody tr').forEach(tr=>tr.classList.toggle('hl',+tr.dataset.i===i));const tr=$(`#vBody tr[data-i="${i}"]`);if(tr)tr.scrollIntoView({block:'nearest',behavior:'smooth'})};
+function vocabUI(on){$('#vPlay').disabled=on;$('#vPause').disabled=!on;$('#vStop').disabled=!on;$('#vPause').textContent='일시정지';nowOn(on)}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function playVocab(idx,loops){
+  if(!vocab.length)return toast('단어장이 비어 있습니다');
+  stopSpeech();await sleep(80);const run=ttsRun,S=S_(),T=T_();
+  const c={wr:+$('#wRep').value,mr:+$('#mRep').value,g1:+$('#wGap').value*1000,g2:+$('#pGap').value*1000};
+  vocabUI(true);keepAwake(true);
   try{
-    const r=await cap.sample('다음 텍스트에서 학습할 핵심 단어를 최대 40개 뽑아 JSON 배열로만 답하세요. 형식: [{"word":"원문 단어","reading":"읽는 법","meaning":"한국어 뜻"}]. 일본어는 reading에 히라가나, 영어는 한글 발음, 한국어는 reading을 빈 문자열로 둡니다. 설명 없이 JSON만 출력.\n\n텍스트:\n'+t.slice(0,4000),{modelTier:'quick'});
-    const s=r.text,i=s.indexOf('['),j=s.lastIndexOf(']');const list=JSON.parse(s.slice(i,j+1));
-    $('#chips').innerHTML='';
-    $('#vocab').innerHTML=`<table><thead><tr><th>단어</th><th>읽기</th><th>뜻</th><th></th></tr></thead><tbody>${list.map(v=>`<tr><td><b>${esc(v.word||'')}</b></td><td>${esc(v.reading||'')}</td><td>${esc(v.meaning||'')}</td><td><button data-w="${esc(v.word||'')}">듣기</button></td></tr>`).join('')}</tbody></table>`;
-  }catch(e){toast(e&&e.code==='rate_limited'?'잠시 후 다시 시도하세요':'단어장을 만들지 못했습니다')}
-  b.disabled=false;b.textContent='AI 단어장 (읽기·뜻)';
+    for(let L=0;L<loops&&run===ttsRun;L++){
+      const ord=$('#vOrder').value==='rand'&&idx.length>1?shuffle([...idx]):idx;
+      for(let k=0;k<ord.length&&run===ttsRun;k++){
+        const i=ord[k],v=vocab[i];if(!v)continue;hlRow(i);
+        nowShow(`단어장 · ${k+1} / ${ord.length}${loops>1?(loops>=9999?` · 무한 반복 ${L+1}회째`:` · ${L+1}/${loops}회`):''}`,v);
+        await speakPair({...v,s:v.s||S,t:v.t||T},c,run);
+        if(run===ttsRun&&(k<ord.length-1||L<loops-1))await sleep(c.g2);
+      }
+    }
+  }catch(e){if(run===ttsRun)speakErr(e)}
+  if(run===ttsRun){vocabUI(false);hlRow(-1);keepAwake(false)}
+}
+$('#vPlay').onclick=()=>playVocab(vocab.map((_,i)=>i),+$('#listRep').value);
+$('#vBody').onclick=e=>{if(e.target.closest('label.ck'))return;const tr=e.target.closest('tr');if(tr)playVocab([+tr.dataset.i],1)};
+$('#vStop').onclick=()=>{stopSpeech();vocabUI(false);hlRow(-1);keepAwake(false)};
+$('#vPause').onclick=()=>{$('#vPause').textContent=togglePause()?'계속':'일시정지'};
+[['wGap','wGapV'],['pGap','pGapV']].forEach(([id,o])=>{const el=$('#'+id);el.value=store.get(id,el.value);const u=()=>{$('#'+o).textContent=(+el.value).toFixed(1)+'초';store.set(id,el.value)};el.oninput=u;u()});
+['wRep','mRep','listRep','vOrder'].forEach(id=>{const el=$('#'+id);el.value=store.get(id,el.value);el.onchange=()=>store.set(id,el.value)});
+
+$('#vocabBtn').onclick=async()=>{
+  const t=$('#ocrText').value.trim();if(!t)return toast('먼저 글자를 가져오세요');if(!hasClaude())return toast('Claude 화면이나 API 키 설정이 필요합니다');
+  const S=S_(),T=T_(),b=$('#vocabBtn');b.disabled=true;b.textContent='AI 단어장 만드는 중…';
+  try{
+    const rt=await askClaude(`다음 텍스트로 단어장을 만드세요. 단어 언어: ${LN[S]}, 뜻 언어: ${LN[T]}.\n규칙: 1) word는 ${LN[S]}로 된 단어·표현만 원문 그대로. 2) 원문에 ${LN[T]} 뜻이 있으면 그 뜻을 쓰고, 없으면 ${LN[T]}로 짧게 번역. 3) reading은 일본어 단어일 때만 히라가나 읽기, 아니면 빈 문자열. 4) 두 언어 외의 글자·숫자·특수문자는 넣지 않음. 5) 원문 순서대로 최대 80개.\nJSON 배열만 출력: [{"word":"","reading":"","meaning":""}]\n\n텍스트:\n`+t.slice(0,6000),{quick:true});
+    const s=rt,i=s.indexOf('['),j=s.lastIndexOf(']');
+    const list=JSON.parse(s.slice(i,j+1)).map(v=>({word:keepLang(v.word,S),reading:S==='ja'?keepLang(v.reading,'ja'):'',meaning:keepLang(v.meaning,T)})).filter(v=>v.word);
+    if(!list.length)throw {};
+    vocab=list;vocabFrom='ai';saveVocab();renderVocab();toast(`AI 단어장 ${list.length}개를 만들었습니다`);
+  }catch(e){toast(e&&e.code==='rate_limited'?'잠시 후 다시 시도하세요':'AI 단어장을 만들지 못했습니다')}
+  b.disabled=false;b.textContent='AI 단어장 (뜻 자동 번역)';
 };
-$('#sendTts').onclick=()=>{const t=$('#ocrText').value.trim();if(!t)return toast('보낼 텍스트가 없습니다');$('#ttsText').value=t;store.set('text',t);showTab('tts');toast('낭독 탭에 넣었습니다')};
+$('#sendTts').onclick=()=>{const t=$('#ocrText').value.trim();if(!t)return toast('보낼 글자가 없습니다');$('#ttsText').value=t;store.set('text',t);showTab('tts');toast('낭독 탭에 넣었습니다')};
 $('#copyOcr').onclick=()=>{navigator.clipboard.writeText($('#ocrText').value).then(()=>toast('복사했습니다'),()=>toast('복사할 수 없습니다'))};
+$('#clrOcr').onclick=()=>{$('#ocrText').value='';store.set('ocr','');stat('');prog(0)};
+
+/* 저장된 설정·단어장 복원 */
+{const s=store.get('src','ja'),t=store.get('tgt','ko');if(LN[s]&&LN[t]&&s!==t){$('#srcLang').value=s;$('#tgtLang').value=t}
+ $('#ocrText').value=store.get('ocr','');
+ try{const v=JSON.parse(store.get('vocab','null'));if(v&&Array.isArray(v.list)&&v.s===S_()&&v.t===T_()){vocab=v.list;vocabFrom=v.from||'parse'}}catch(e){}
+ langUI();}
 
 /* ---------- AI 낭독 ---------- */
 const synth=window.speechSynthesis;let voices=[];
@@ -544,33 +1004,74 @@ function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^(ko|
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
 $('#voiceSel').onchange=()=>{const v=voices[+$('#voiceSel').value];store.set('voice',v?v.name:'auto')};
 const detect=s=>/[぀-ヿ]/.test(s)?'ja-JP':/[가-힣]/.test(s)?'ko-KR':/[一-鿿]/.test(s)?'ja-JP':'en-US';
-function pickVoice(lang){const sv=voices[+$('#voiceSel').value];if($('#voiceSel').value!=='auto'&&sv)return sv;const c=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));return c.find(v=>/google|natural|online/i.test(v.name))||c[0]||null}
-function speakDevice(text){return new Promise((res,rej)=>{if(!synth)return rej({code:'no_tts'});const u=new SpeechSynthesisUtterance(text),lang=detect(text),v=pickVoice(lang);u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=+$('#rate').value;u.pitch=+$('#pitch').value;u.volume=+$('#vol').value;u.onend=()=>res();u.onerror=e=>(e.error==='interrupted'||e.error==='canceled')?res():rej({code:e.error});synth.speak(u)})}
-async function speakAny(text){
-  if($('#ttsEngine').value==='claude'&&cap.tts){const r=Math.min(1.5,Math.max(0.7,+$('#rate').value));return cap.tts.speak(text.slice(0,2000),{voice:$('#cvoice').value,rate:r})}
-  return speakDevice(text);
+function pickVoice(lang){const sv=voices[+$('#voiceSel').value],lp=lang.slice(0,2).toLowerCase();if($('#voiceSel').value!=='auto'&&sv&&sv.lang.slice(0,2).toLowerCase()===lp)return sv;const c=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lp));return c.find(v=>/google|natural|online/i.test(v.name))||c[0]||null}
+function speakDevice(text,lang,o={}){return new Promise((res,rej)=>{
+  if(!synth)return rej({code:'no_tts'});lang=lang||detect(text);
+  const u=new SpeechSynthesisUtterance(text),v=pickVoice(lang);u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=o.rate??+$('#rate').value;u.pitch=+$('#pitch').value;u.volume=o.vol??+$('#vol').value;
+  let started=false,done=false,t1=0;
+  const fin=(f,x)=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);f(x)};
+  const lim=Math.max(9000,text.length*500/(u.rate||1)+5000);
+  const t2=setTimeout(()=>{if(!ttsPaused){try{synth.cancel()}catch(e){}fin(rej,{code:'stall'})}},lim);   // 끝 신호가 오지 않으면 멈춘 것으로 판단
+  if(document.hidden)t1=setTimeout(()=>{if(!started&&!ttsPaused){try{synth.cancel()}catch(e){}fin(rej,{code:'stall'})}},6000);  // 화면이 꺼진 상태에서 시작조차 안 되면
+  u.onstart=()=>{started=true};
+  u.onend=()=>fin(res,started?'ok':'nostart');
+  u.onerror=e=>{const c=e.error;(c==='interrupted'||c==='canceled')?fin(res,started?'cut':'nostart'):fin(rej,{code:c})};
+  synth.speak(u);
+})}
+/* 화면이 다시 켜질 때까지 기다림 (정지하면 바로 끝) */
+let bgStalled=false;
+function waitVisible(run){return new Promise(res=>{const f=()=>{if(document.visibilityState==='visible'||run!==ttsRun){document.removeEventListener('visibilitychange',f);clearInterval(iv);res()}};document.addEventListener('visibilitychange',f);const iv=setInterval(f,1000)})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&bgStalled&&anyPlaying()){bgStalled=false;toast('화면이 꺼진 동안 멈춘 곳부터 이어서 읽습니다')}});
+/* L: 'ja' | 'en' | 'ko' 를 주면 그 언어 목소리로 읽음 */
+async function speakAny(text,L,o={}){
+  while(ttsPaused)await sleep(150);
+  if(!text||!text.trim())return;
+  if($('#ttsEngine').value==='claude'&&cap.tts){const r=Math.min(1.5,Math.max(0.7,o.rate??+$('#rate').value));return cap.tts.speak(text.slice(0,2000),{voice:$('#cvoice').value,rate:r})}
+  const run=ttsRun;let fg=0;
+  for(;;){
+    if(run!==ttsRun)return;
+    if(document.hidden&&bgStalled)await waitVisible(run);
+    if(run!==ttsRun)return;
+    let r;
+    try{r=await speakDevice(text,L?VLANG[L]:null,o)}
+    catch(e){
+      const c=e&&e.code;
+      if(c==='stall'||c==='not-allowed'||c==='audio-busy'||c==='audio-hardware'){
+        if(document.hidden){bgStalled=true;continue}               // 화면이 꺼져 막힘 → 다시 켜지면 이 단어부터
+        if(++fg<3){await sleep(400);continue}                       // 화면이 켜져 있으면 두 번까지 다시 시도
+      }
+      throw e;
+    }
+    if(r==='nostart'&&document.hidden){bgStalled=true;continue}    // 끊긴 채 끝난 경우도 다시
+    return;
+  }
 }
 function speakErr(e){const c=e&&e.code;if(c==='viewer_stopped'||c==='interrupted')return;toast(c==='no_tts'?'이 기기는 음성 읽기를 지원하지 않습니다':c==='rate_limited'?'잠시 후 다시 시도하세요':c==='not_granted'?'Claude AI 음성이 꺼져 있습니다. 기기 음성을 선택하세요':'음성을 재생하지 못했습니다')}
 let ttsRun=0,ttsPaused=false;
-function stopSpeech(){ttsRun++;ttsPaused=false;if(synth)synth.cancel();if(cap.tts)try{cap.tts.stop()}catch(e){}}
-function units(t,m){t=t.trim();if(!t)return[];if(m==='word')return words(t).length?t.split(/[\s、。,.!?！？「」『』()（）\[\]·…"“”]+/).filter(Boolean):[];return (t.match(/[^.!?。！？\n]+[.!?。！？]*/g)||[t]).map(s=>s.trim()).filter(Boolean)}
+const playResets=[];
+function stopSpeech(){ttsRun++;ttsPaused=false;bgStalled=false;if(synth)synth.cancel();if(cap.tts)try{cap.tts.stop()}catch(e){}playResets.forEach(f=>{try{f()}catch(e){}})}
+function units(t,m){t=t.trim();if(!t)return[];
+  if(m==='word'){const S=S_(),T=T_();return t.split(/\s+/).map(w=>[...w].filter(ch=>langOf(ch,S,T)).join('')).filter(w=>w&&!(/^[A-Za-z]$/.test(w)))}
+  return (t.match(/[^.!?。！？\n]+[.!?。！？]*/g)||[t]).map(s=>s.trim()).filter(Boolean)}
 const hl=i=>$$('#readView span').forEach((s,k)=>s.classList.toggle('hl',k===i));
-function ttsUI(on){$('#pauseBtn').disabled=!on;$('#stopRead').disabled=!on;$('#pauseBtn').textContent='일시정지';$('#readBtn').disabled=on}
-$('#readBtn').onclick=async()=>{
+function ttsUI(on){$('#pauseBtn').disabled=!on;$('#stopRead').disabled=!on;$('#pauseBtn').textContent='일시정지';$('#readBtn').disabled=on;if(on){bgKeep(true);keepAwake(true)}else if(!anyPlaying()){bgKeep(false);keepAwake(false);dimOff()}}
+async function runReading(){
   const m=$('#unitMode').value,list=units($('#ttsText').value,m);if(!list.length)return toast('읽을 텍스트를 입력하세요');
   stopSpeech();await sleep(60);const run=ttsRun,reps=+$('#ttsRep').value,gap=()=>+$('#ttsGap').value*1000;
   $('#readView').innerHTML=list.map(s=>`<span>${esc(s)}</span>`).join(' ');ttsUI(true);
-  const one=async i=>{hl(i);const el=$$('#readView span')[i];el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});await speakAny(list[i])};
+  const one=async i=>{hl(i);const el=$$('#readView span')[i];el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});mediaNow(list[i],'AI 낭독');dimShow(list[i],'');await speakAny(list[i])};
   try{
     if(m==='all'){for(let r=0;r<reps&&run===ttsRun;r++){for(let i=0;i<list.length&&run===ttsRun;i++)await one(i);if(r<reps-1&&run===ttsRun)await sleep(gap())}}
     else{for(let i=0;i<list.length&&run===ttsRun;i++)for(let r=0;r<reps&&run===ttsRun;r++){await one(i);if(run===ttsRun)await sleep(gap())}}
   }catch(e){if(run===ttsRun)speakErr(e)}
   if(run===ttsRun){ttsUI(false);hl(-1)}
-};
+}
+$('#readBtn').onclick=()=>runReading();
 $('#stopRead').onclick=()=>{stopSpeech();ttsUI(false);hl(-1)};
-$('#pauseBtn').onclick=()=>{const cl=$('#ttsEngine').value==='claude'&&cap.tts;ttsPaused=!ttsPaused;
-  if(cl){ttsPaused?cap.tts.pause():cap.tts.resume()}else if(synth){ttsPaused?synth.pause():synth.resume()}
-  $('#pauseBtn').textContent=ttsPaused?'계속':'일시정지'};
+function togglePause(){const cl=$('#ttsEngine').value==='claude'&&cap.tts;ttsPaused=!ttsPaused;
+  try{if(cl){ttsPaused?cap.tts.pause():cap.tts.resume()}else if(synth){ttsPaused?synth.pause():synth.resume()}}catch(e){}
+  return ttsPaused}
+$('#pauseBtn').onclick=()=>{$('#pauseBtn').textContent=togglePause()?'계속':'일시정지'};
 $('#clrText').onclick=()=>{$('#ttsText').value='';store.set('text','');$('#readView').innerHTML=''};
 $('#ttsText').oninput=()=>store.set('text',$('#ttsText').value);
 function engUI(){const cl=$('#ttsEngine').value==='claude';$('#voiceWrap').hidden=cl;$('#cvoiceWrap').hidden=!cl;$('#pitch').disabled=cl;$('#vol').disabled=cl}
@@ -592,6 +1093,721 @@ $('#dictBtn').onclick=()=>{
   try{webRec.start();$('#dictBtn').textContent='입력 멈추기'}catch(e){webRec=null}
 };
 
+/* ---------- 공통: 단어 1개(단어 N번 → 뜻 M번)를 그 단어의 언어로 읽기 ---------- */
+async function speakPair(v,c,run){
+  const S=v.s||S_(),T=v.t||T_(),wSay=keepLang(v.word,S),mSay=keepLang(v.meaning,T),doM=mSay&&c.mr>0;
+  for(let r=0;r<c.wr&&run===ttsRun;r++){const p=spdNow();nowPart('w',c.wr>1?`단어 ${r+1}/${c.wr}`:'');await speakAny(wSay,S,{rate:p.w,vol:p.vol});if(run===ttsRun&&(r<c.wr-1||doM))await sleep(c.g1)}
+  if(doM)for(let r=0;r<c.mr&&run===ttsRun;r++){const p=spdNow();nowPart('m',c.mr>1?`뜻 ${r+1}/${c.mr}`:'뜻');await speakAny(mSay,T,{rate:p.m,vol:p.vol});if(run===ttsRun&&r<c.mr-1)await sleep(c.g1)}
+  nowPart('','');
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const dstr=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const defaultGName=()=>{const d=new Date();return `단어장 ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+
+/* ---------- 단어 선택 → 그룹 저장 ---------- */
+function selUI(){$('#vSelN').textContent=`${vSel.size}개 선택`;$('#vSave').disabled=!vSel.size;$('#vAll').checked=!!vocab.length&&vSel.size===vocab.length;$('#vSelBar').hidden=!vocab.length}
+$('#vBody').addEventListener('change',e=>{const x=e.target;if(!x.classList.contains('vsel'))return;const i=+x.dataset.i;x.checked?vSel.add(i):vSel.delete(i);selUI()});
+$('#vAll').onchange=()=>{vSel=$('#vAll').checked?new Set(vocab.map((_,i)=>i)):new Set();$$('#vBody .vsel').forEach(c=>c.checked=vSel.has(+c.dataset.i));selUI()};
+function openSaveDlg(){
+  if(!vSel.size)return toast('저장할 단어를 체크하세요');
+  $('#saveInfo').textContent=`선택한 단어 ${vSel.size}개 · ${LN[S_()]} → ${LN[T_()]}`;
+  $('#saveGroups').innerHTML=groups.filter(g=>g.type!=='tts').map(g=>`<label class="radio"><input type="radio" name="sg" value="${esc(g.id)}"> <span><b>${esc(g.name)}</b><small class="hint">${gPair(g)} · 단어 ${g.words.length}개</small></span></label>`).join('');
+  $('input[name=sg][value=__new]').checked=true;$('#newGName').value=vocabOrigin?vocabOrigin+' 단어장':defaultGName();
+  $('#savePhotoRow').hidden=!imgBlob;$('#savePhoto').checked=!!imgBlob;
+  $('#saveDlg').hidden=false;
+}
+$('#vSave').onclick=openSaveDlg;
+$('#newGName').onfocus=()=>{$('input[name=sg][value=__new]').checked=true};
+$('#saveCancel').onclick=()=>$('#saveDlg').hidden=true;
+$('#saveDlg').onclick=e=>{if(e.target.id==='saveDlg')$('#saveDlg').hidden=true};
+$('#saveOk').onclick=async()=>{
+  const sel=(document.querySelector('input[name=sg]:checked')||{}).value||'__new';let g;
+  if(sel==='__new'){g={id:uid(),name:$('#newGName').value.trim()||defaultGName(),created:Date.now(),updated:Date.now(),words:[],images:[]};groups.unshift(g);gSel.add(g.id);store.set('gsel',JSON.stringify([...gSel]))}
+  else g=groups.find(x=>x.id===sel);
+  if(!g)return;
+  const S=S_(),T=T_(),keys=new Set(g.words.map(w=>w.s+w.t+w.word+'|'+w.meaning));let added=0;
+  [...vSel].sort((a,b)=>a-b).forEach(i=>{const v=vocab[i];if(!v)return;const w={word:v.word,reading:v.reading||'',meaning:v.meaning||'',s:v.s||S,t:v.t||T},k=w.s+w.t+w.word+'|'+w.meaning;if(!keys.has(k)){keys.add(k);g.words.push(w);added++}});
+  let photo=false;
+  if($('#savePhoto').checked&&imgBlob){imgBlob._saved=imgBlob._saved||new Set();if(!imgBlob._saved.has(g.id)){g.images=g.images||[];g.images.push({blob:imgBlob,created:Date.now()});imgBlob._saved.add(g.id);photo=true}}
+  g.updated=Date.now();groups.sort((a,b)=>b.updated-a.updated);await saveGroup(g);
+  $('#saveDlg').hidden=true;vSel.clear();renderVocab();renderGroups();
+  toast(added||photo?`「${g.name}」에 단어 ${added}개${photo?'와 사진을':'를'} 저장했습니다`:`선택한 단어는 「${g.name}」에 이미 있습니다`);
+};
+
+/* ---------- 그룹 저장소 ---------- */
+let groups=[],gSel=new Set(),gOpen=new Set(),gDelArm=null,gDelW=null,imgURLs=[],gEdit=null;
+try{gSel=new Set(JSON.parse(store.get('gsel','[]')))}catch(e){}
+const saveGroup=g=>dbDo('readwrite',s=>s.put(g),'groups');
+const gPair=g=>{const ps=[...new Set((g.words||[]).map(w=>w.s+'>'+w.t))];return ps.length===1?LN[g.words[0].s]+' → '+LN[g.words[0].t]:ps.length?'여러 언어':'단어 없음'};
+function renderGroups(){
+  const nW=groups.reduce((n,g)=>n+(g.words||[]).length,0),nT=groups.filter(g=>g.type==='tts').length;
+  $('#gCount').textContent=groups.length?`— 그룹 ${groups.length-nT}개 · 단어 ${nW}개${nT?` · 낭독 ${nT}개`:''}`:'';$('#gEmpty').hidden=!!groups.length;
+  $('#gAll').checked=!!groups.length&&groups.every(g=>gSel.has(g.id));
+  imgURLs.forEach(u=>URL.revokeObjectURL(u));imgURLs=[];
+  $('#gList').innerHTML=groups.map(g=>{const open=gOpen.has(g.id),ni=(g.images||[]).length;return `<div class="gitem${open?' open':''}" data-id="${esc(g.id)}">
+    <div class="ghead"><input type="checkbox" class="gsel" ${gSel.has(g.id)?'checked':''} aria-label="${esc(g.name)} 선택">
+      <button class="gname" data-a="open" aria-expanded="${open}"><b>${esc(g.name)}</b><small>${g.type==='tts'?ttsInfo(g):`${gPair(g)} · 단어 ${g.words.length}개${ni?` · 사진 ${ni}장`:''}`} · ${dstr(g.updated)}</small></button>
+      <button data-a="play">듣기</button></div>${open?(g.type==='tts'?ttsBody(g):gBody(g)):''}</div>`}).join('');
+}
+function gEditRow(g,i){
+  const v=i>=0?g.words[i]:{word:'',reading:'',meaning:'',s:(g.words[0]||{}).s||S_(),t:(g.words[0]||{}).t||T_()};
+  const opt=sel=>['ja','ko','en'].map(c=>`<option value="${c}"${c===sel?' selected':''}>${LN[c]}</option>`).join('');
+  return `<tr class="edit" data-w="${i>=0?i:'new'}"><td colspan="4"><div class="egrid">
+    <label>단어<input type="text" class="e-word" value="${esc(v.word)}" placeholder="예: 会議"></label>
+    <label>읽는 법<input type="text" class="e-read" value="${esc(v.reading||'')}" placeholder="히라가나 (선택)"></label>
+    <label class="span2">뜻<input type="text" class="e-mean" value="${esc(v.meaning||'')}" placeholder="예: 회의 (여러 뜻은 쉼표로)"></label>
+    <label>단어 언어<select class="e-s">${opt(v.s)}</select></label>
+    <label>뜻 언어<select class="e-t">${opt(v.t)}</select></label></div>
+    <div class="row" style="margin-top:10px"><button class="pri" data-a="esave">${i>=0?'저장':'추가'}</button><button data-a="ecancel">취소</button>${i>=0?`<button data-a="eplay">듣기</button><button data-a="eup" aria-label="위로 옮기기"${i===0?' disabled':''}>↑ 위로</button><button data-a="edown" aria-label="아래로 옮기기"${i===g.words.length-1?' disabled':''}>↓ 아래로</button><button data-a="dw" data-w="${i}" class="danger">${gDelW===g.id+':'+i?'삭제 확인':'삭제'}</button>`:''}</div>
+  </td></tr>`;
+}
+const UNITL={all:'전체',sent:'문장마다',word:'단어마다'};
+function ttsInfo(g){const n=units(g.text||'','sent').length;return `AI 낭독 · 문장 ${n}개 · ${UNITL[g.unit]||'문장마다'} ${g.reps||1}번 · ${(+g.rate||1).toFixed(2)}배`}
+function ttsBody(g){return `<div class="gbody">
+  <label class="lbl" for="tt-${esc(g.id)}">낭독할 글 (고친 뒤 「저장」)</label><textarea id="tt-${esc(g.id)}" class="t-text" style="margin-top:6px;min-height:120px">${esc(g.text||'')}</textarea>
+  <div class="grid2"><div><label class="lbl">읽기 단위</label><select class="t-unit">${Object.entries(UNITL).map(([k,v])=>`<option value="${k}"${(g.unit||'sent')===k?' selected':''}>${v}</option>`).join('')}</select></div>
+  <div><label class="lbl">반복</label><select class="t-reps">${[1,2,3,5].map(n=>`<option value="${n}"${(g.reps||1)===n?' selected':''}>${n}번</option>`).join('')}</select></div></div>
+  <label class="lbl">읽기 속도 <b class="t-rateV">${(+g.rate||1).toFixed(2)}배</b></label><input type="range" class="t-rate" min="0.5" max="2" step="0.05" value="${+g.rate||1}">
+  <div class="row" style="margin-top:10px"><button class="pri" data-a="tsave">저장</button><button data-a="ren">이름 바꾸기</button><button data-a="load">낭독 탭으로 불러오기</button><button data-a="del" class="danger">${gDelArm===g.id?'삭제 확인':'삭제'}</button></div></div>`}
+function gBody(g){
+  const imgs=(g.images||[]).map((im,k)=>{const u=URL.createObjectURL(im.blob);imgURLs.push(u);return `<button class="thumb" data-a="img" data-k="${k}" aria-label="사진 ${k+1} 크게 보기"><img src="${u}" alt=""></button>`}).join('');
+  const ed=gEdit&&gEdit.id===g.id?gEdit.i:null;
+  const rows=g.words.map((v,i)=>ed===i?gEditRow(g,i):`<tr data-w="${i}"><td>${i+1}</td><td><span class="w">${esc(v.word)}</span>${v.reading?`<span class="rd">${esc(v.reading)}</span>`:''}</td><td>${v.meaning?esc(v.meaning):'<span class="hint">—</span>'}</td><td class="acts"><button data-a="pw" data-w="${i}">듣기</button> <button data-a="ew" data-w="${i}">수정</button></td></tr>`).join('')+(ed===-1?gEditRow(g,-1):'');
+  return `<div class="gbody">${imgs?`<div class="thumbs">${imgs}</div>`:''}
+  ${rows?`<table class="vt"><tbody>${rows}</tbody></table>`:'<p class="hint">단어가 없습니다.</p>'}
+  <div class="row" style="margin-top:10px"><button data-a="aw">＋ 단어 추가</button><button data-a="ren">이름 바꾸기</button><button data-a="csv">엑셀(CSV) 저장</button><button data-a="load">단어 만들기로 불러오기</button><button data-a="del" class="danger">${gDelArm===g.id?'그룹 삭제 확인':'그룹 삭제'}</button></div></div>`;
+}
+function focusEdit(){const x=$('#gList tr.edit .e-word');if(x){x.focus();x.closest('tr').scrollIntoView({block:'center',behavior:'smooth'})}}
+$('#gList').addEventListener('change',e=>{const x=e.target;if(!x.classList.contains('gsel'))return;const id=x.closest('.gitem').dataset.id;x.checked?gSel.add(id):gSel.delete(id);store.set('gsel',JSON.stringify([...gSel]));$('#gAll').checked=groups.every(g=>gSel.has(g.id))});
+$('#gList').addEventListener('input',e=>{if(e.target.classList.contains('t-rate'))e.target.closest('.gitem').querySelector('.t-rateV').textContent=(+e.target.value).toFixed(2)+'배'});
+$('#gList').addEventListener('keydown',e=>{const tr=e.target.closest&&e.target.closest('tr.edit');if(!tr)return;if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();tr.querySelector('[data-a=esave]').click()}else if(e.key==='Escape'){tr.querySelector('[data-a=ecancel]').click()}});
+$('#gAll').onchange=()=>{gSel=$('#gAll').checked?new Set(groups.map(g=>g.id)):new Set();store.set('gsel',JSON.stringify([...gSel]));renderGroups()};
+$('#gList').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const it=b.closest('.gitem'),g=groups.find(x=>x.id===it.dataset.id);if(!g)return;const a=b.dataset.a;
+  if(a!=='del')gDelArm=null;if(a!=='dw')gDelW=null;
+  if(a==='open'){gOpen.has(g.id)?gOpen.delete(g.id):gOpen.add(g.id);renderGroups()}
+  if(a==='ew'||a==='aw'){gEdit={id:g.id,i:a==='aw'?-1:+b.dataset.w};gOpen.add(g.id);renderGroups();focusEdit()}
+  if(a==='ecancel'){gEdit=null;renderGroups()}
+  if(a==='esave'){
+    const tr=b.closest('tr.edit'),val=c=>tr.querySelector(c).value.trim(),w={word:val('.e-word'),reading:val('.e-read'),meaning:val('.e-mean'),s:val('.e-s'),t:val('.e-t')};
+    if(!w.word){toast('단어를 입력하세요');tr.querySelector('.e-word').focus();return}
+    if(w.s===w.t){toast('단어 언어와 뜻 언어를 다르게 골라 주세요');return}
+    if(w.s!=='ja')w.reading=w.reading||'';
+    const isNew=gEdit&&gEdit.i===-1;if(isNew)g.words.push(w);else g.words[gEdit.i]=w;
+    g.updated=Date.now();await saveGroup(g);gEdit=null;renderGroups();toast(isNew?`「${w.word}」 추가 완료`:`「${w.word}」 수정 완료`);
+  }
+  if(a==='eplay'){const tr=b.closest('tr.edit'),val=c=>tr.querySelector(c).value.trim(),v={word:val('.e-word'),reading:val('.e-read'),meaning:val('.e-mean'),s:val('.e-s'),t:val('.e-t')};
+    if(v.word){stopSpeech();await sleep(60);const run=ttsRun;gUI(true);nowShow(g.name+' · 수정 중',v);try{await speakPair(v,gcfg(),run)}catch(err){speakErr(err)}if(run===ttsRun)gUI(false)}}
+  if(a==='eup'||a==='edown'){const i=gEdit.i,j=a==='eup'?i-1:i+1;if(j<0||j>=g.words.length)return;[g.words[i],g.words[j]]=[g.words[j],g.words[i]];gEdit.i=j;g.updated=Date.now();await saveGroup(g);renderGroups()}
+  if(a==='play')playGroups([g.id]);
+  if(a==='pw'){const v=g.words[+b.dataset.w];if(v){stopSpeech();await sleep(60);const run=ttsRun;gUI(true);hlG(g.id,+b.dataset.w);setNow(g.name,v);try{await speakPair(v,gcfg(),run)}catch(err){speakErr(err)}if(run===ttsRun)gUI(false)}}
+  if(a==='dw'){const k=g.id+':'+b.dataset.w;if(gDelW!==k){gDelW=k;renderGroups();return}gDelW=null;g.words.splice(+b.dataset.w,1);gEdit=null;g.updated=Date.now();await saveGroup(g);renderGroups();toast('단어를 삭제했습니다')}
+  if(a==='img'){const im=(g.images||[])[+b.dataset.k];if(im){const v=$('#imgViewImg');if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(im.blob);$('#imgView').hidden=false}}
+  if(a==='ren'){const nb=it.querySelector('.gname'),inp=document.createElement('input');inp.type='text';inp.value=g.name;inp.style.flex='1';nb.replaceWith(inp);inp.focus();inp.select();
+    const done=async()=>{const n=inp.value.trim();if(n&&n!==g.name){g.name=n;g.updated=Date.now();await saveGroup(g)}renderGroups()};inp.onblur=done;inp.onkeydown=ev=>{if(ev.key==='Enter')inp.blur()}}
+  if(a==='tsave'&&g.type==='tts'){const it=b.closest('.gitem'),t=it.querySelector('.t-text').value.trim();if(!t)return toast('낭독할 글을 입력하세요');g.text=t;g.unit=it.querySelector('.t-unit').value;g.reps=+it.querySelector('.t-reps').value;g.rate=+it.querySelector('.t-rate').value;g.updated=Date.now();await saveGroup(g);renderGroups();toast(`「${g.name}」 저장 완료`)}
+  if(a==='csv')saveBlob(new Blob([csvOf(g)],{type:'text/csv;charset=utf-8'}),fileSafe(g.name)+'_단어장.csv');
+  if(a==='load'&&g.type==='tts'){$('#ttsText').value=g.text||'';store.set('text',g.text||'');$('#unitMode').value=g.unit||'sent';$('#rate').value=g.rate||1;$('#rate').dispatchEvent(new Event('input'));showTab('tts');toast(`「${g.name}」 낭독 탭으로 불러오기 완료`);return}
+  if(a==='load'){if(!g.words.length)return;vocabOrigin='';$('#srcLang').value=g.words[0].s;$('#tgtLang').value=g.words[0].t;vocab=g.words.map(w=>({...w}));vocabFrom='group';vSel.clear();langUI();saveVocab();showTab('ocr');toast(`「${g.name}」을 불러왔습니다`)}
+  if(a==='del'){if(gDelArm!==g.id){gDelArm=g.id;renderGroups();return}gDelArm=null;groups=groups.filter(x=>x.id!==g.id);gSel.delete(g.id);store.set('gsel',JSON.stringify([...gSel]));await dbDo('readwrite',s=>s.delete(g.id),'groups');renderGroups();toast('그룹을 삭제했습니다')}
+};
+$('#imgClose').onclick=()=>$('#imgView').hidden=true;
+$('#imgView').onclick=e=>{if(e.target.id==='imgView')$('#imgView').hidden=true};
+const fileSafe=s=>String(s).replace(/[\\/:*?"<>|]/g,'_').slice(0,60);
+function csvOf(g){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['보이스 리피터 그룹 단어장: '+g.name,'작성자: 김도권 (金道卷)','작성일: '+new Date().toLocaleDateString('ko-KR')],['단어','읽는 법','뜻','단어 언어','뜻 언어'],...g.words.map(w=>[w.word,w.reading,w.meaning,LN[w.s]||w.s,LN[w.t]||w.t])];
+  return '﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+}
+
+/* ---------- 그룹 반복 낭독 ---------- */
+const gcfg=()=>({wr:+$('#gwRep').value,mr:+$('#gmRep').value,g1:+$('#gwGap').value*1000,g2:+$('#gpGap').value*1000});
+function gUI(on){$('#gPlay').disabled=on;$('#gPause').disabled=!on;$('#gStop').disabled=!on;$('#gPause').textContent='일시정지';nowOn(on);if(!on)hlG(null)}
+function hlG(id,wi){$$('#gList tr.hl').forEach(t=>t.classList.remove('hl'));if(id==null)return;const it=[...$$('#gList .gitem')].find(x=>x.dataset.id===id);const tr=it&&it.querySelector(`tr[data-w="${wi}"]`);if(tr){tr.classList.add('hl');tr.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+const setNow=(head,v)=>nowShow(head,v);
+async function playGroups(ids){
+  const list=ids.map(id=>groups.find(g=>g.id===id)).filter(g=>g&&(g.type==='tts'?(g.text||'').trim():g.words.length));
+  if(!list.length)return toast('들을 그룹을 체크하세요 (단어 · 낭독이 있는 항목)');
+  stopSpeech();await sleep(80);const run=ttsRun,c=gcfg(),R=+$('#gRep').value,inf=R>=9999,rand=$('#gOrder').value==='rand',gGap=()=>+$('#gGap').value*1000;
+  let mode=$('#gMode').value;if(inf&&list.length>1)mode='all';
+  gUI(true);keepAwake(true);
+  const rt=r=>R>1?(inf?` · 무한 반복 ${r+1}회째`:` · ${r+1}/${R}회`):'';
+  const one=async(g,r,gi)=>{
+    const head=(list.length>1?`[${gi+1}/${list.length}] `:'')+g.name+rt(r);
+    if($('#gSayName').checked&&run===ttsRun){nowShow(head,{word:g.name,reading:'',meaning:'그룹 시작'});const p=spdNow();await speakAny(g.name,null,{rate:p.m,vol:p.vol});if(run===ttsRun)await sleep(700)}
+    if(g.type==='tts'){
+      const L=units(g.text,g.unit||'sent'),reps=g.reps||1;
+      const say=async k=>{nowShow(`${head} · AI 낭독 ${k+1} / ${L.length}`,{word:L[k],reading:'',meaning:''});$('#nowBar').dataset.part='w';await speakAny(L[k],null,{rate:+g.rate||1,vol:spdNow().vol})};
+      if(g.unit==='all'){for(let q=0;q<reps&&run===ttsRun;q++){for(let k=0;k<L.length&&run===ttsRun;k++)await say(k);if(run===ttsRun&&q<reps-1)await sleep(c.g2)}}
+      else for(let k=0;k<L.length&&run===ttsRun;k++)for(let q=0;q<reps&&run===ttsRun;q++){await say(k);if(run===ttsRun)await sleep(Math.max(300,c.g2))}
+      return;
+    }
+    const idx=g.words.map((_,i)=>i);if(rand)shuffle(idx);
+    for(let k=0;k<idx.length&&run===ttsRun;k++){const v=g.words[idx[k]];setNow(`${head} · ${k+1} / ${idx.length}`,v);hlG(g.id,idx[k]);await speakPair(v,c,run);if(run===ttsRun&&k<idx.length-1)await sleep(c.g2)}
+  };
+  try{
+    if(mode==='each'){for(let gi=0;gi<list.length&&run===ttsRun;gi++)for(let r=0;r<R&&run===ttsRun;r++){await one(list[gi],r,gi);if(run===ttsRun)await sleep(gGap())}}
+    else for(let r=0;r<R&&run===ttsRun;r++)for(let gi=0;gi<list.length&&run===ttsRun;gi++){await one(list[gi],r,gi);if(run===ttsRun)await sleep(gGap())}
+  }catch(e){if(run===ttsRun)speakErr(e)}
+  if(run===ttsRun){gUI(false);keepAwake(false)}
+}
+$('#gPlay').onclick=()=>playGroups(groups.filter(g=>gSel.has(g.id)).map(g=>g.id));
+$('#gStop').onclick=()=>{stopSpeech();keepAwake(false)};
+$('#gPause').onclick=()=>{$('#gPause').textContent=togglePause()?'계속':'일시정지'};
+[['gwGap','gwGapV'],['gpGap','gpGapV'],['gGap','gGapV']].forEach(([id,o])=>{const el=$('#'+id);el.value=store.get(id,el.value);const u=()=>{$('#'+o).textContent=(+el.value).toFixed(1)+'초';store.set(id,el.value)};el.oninput=u;u()});
+['gMode','gRep','gwRep','gmRep','gOrder'].forEach(id=>{const el=$('#'+id);el.value=store.get(id,el.value);el.onchange=()=>store.set(id,el.value)});
+$('#gSayName').checked=store.get('gSayName2','0')==='1';$('#gSayName').onchange=()=>store.set('gSayName2',$('#gSayName').checked?'1':'0');
+
+/* ---------- 그룹 백업 · 복원 ---------- */
+const blobToData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
+function dataToBlob(d){const [h,b64]=String(d).split(',');const mime=(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg';const bin=atob(b64||''),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime})}
+$('#gBackup').onclick=async()=>{
+  if(!groups.length)return toast('백업할 그룹이 없습니다');
+  const out={app:'보이스 리피터',version:'1.2',author:'김도권 (KIM DO GWON · 金道卷)',copyright:'© 2026 김도권',exported:new Date().toISOString(),groups:[]};
+  for(const g of groups){const images=[];for(const im of g.images||[]){const d=await blobToData(im.blob);if(d)images.push({data:d,created:im.created})}out.groups.push({...g,images})}
+  const d=new Date(),ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  saveBlob(new Blob([JSON.stringify(out)],{type:'application/json'}),`보이스리피터_그룹백업_${ymd}.json`);
+};
+$('#gImport').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.groups))throw 0;let n=0;
+    let skip=0;
+    for(const x of j.groups){const ex=groups.find(y=>y.id===x.id);if(ex&&(x.updated||0)<=ex.updated){skip++;continue}
+      const g={id:x.id||uid(),name:String(x.name||defaultGName()),created:x.created||Date.now(),updated:x.updated||Date.now(),...(x.type==='tts'?{type:'tts',text:String(x.text||''),unit:['all','sent','word'].includes(x.unit)?x.unit:'sent',reps:Math.min(5,Math.max(1,+x.reps||1)),rate:Math.min(2,Math.max(0.5,+x.rate||1))}:{}),
+      words:(x.words||[]).filter(w=>w&&w.word&&LN[w.s]&&LN[w.t]).map(w=>({word:String(w.word),reading:String(w.reading||''),meaning:String(w.meaning||''),s:w.s,t:w.t})),
+      images:(x.images||[]).filter(im=>im&&/^data:image\//.test(im.data||'')).map(im=>({blob:dataToBlob(im.data),created:im.created||Date.now()}))};
+      groups=groups.filter(y=>y.id!==g.id);groups.push(g);await saveGroup(g);n++}
+    groups.sort((a,b)=>b.updated-a.updated);renderGroups();toast(`그룹 ${n}개를 불러왔습니다${skip?` (이미 있는 ${skip}개는 그대로 둠)`:''}`)}
+  catch(err){toast('백업 파일을 읽을 수 없습니다')}
+};
+
+/* ---------- 녹음 받아쓰기 (휴대폰 내 Whisper) · 두 언어 구분 · 번역 · 읽기 표기 · 요약 ---------- */
+const inClaude=!!(window.claude&&claude.use);
+const TF_URL='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js';
+const W2C={japanese:'ja',korean:'ko',english:'en'},C2W={ja:'japanese',ko:'korean',en:'english'};
+const STT_WORKER=`import {pipeline,env,Tensor} from '${TF_URL}';
+env.allowLocalModels=false;
+let asr=null,cur='';
+const clean=t=>String(t||'').replace(/(.{1,15}?)(?:[\\s、。,，.]*\\1){3,}/gu,'$1').trim();
+async function ensure(model){if(asr&&cur===model)return;asr=null;self.postMessage({type:'status',text:'음성인식 모델 준비 중'});
+  asr=await pipeline('automatic-speech-recognition',model,{dtype:'q8',device:'wasm',progress_callback:p=>self.postMessage({type:'load',p:{status:p.status,file:p.file,loaded:p.loaded,total:p.total}})});cur=model}
+async function lid(audio,langs){
+  const tk=asr.tokenizer,id=t=>tk.model.tokens_to_ids.get(t),f=await asr.processor(audio);
+  const r=await asr.model({input_features:f.input_features,decoder_input_ids:new Tensor('int64',BigInt64Array.from([BigInt(id('<|startoftranscript|>'))]),[1,1])});
+  const lg=r.logits.data,V=r.logits.dims[r.logits.dims.length-1],base=lg.length-V;let best=langs[0],bv=-1e30;
+  for(const L of langs){const v=lg[base+id('<|'+L+'|>')];if(v>bv){bv=v;best=L}}return best;
+}
+self.onmessage=async e=>{const m=e.data;
+  try{
+    await ensure(m.model);
+    if(m.type==='segs'){
+      for(let k=0;k<m.segs.length;k++){const g=m.segs[k],audio=m.audio.subarray(g.a,g.b);
+        const code=m.force||(m.langs.length>1?await lid(audio,m.langs):m.langs[0]);
+        const o={task:'transcribe',max_new_tokens:Math.min(440,Math.max(24,Math.round((g.b-g.a)/16000*18)))};
+        o.language={ja:'japanese',ko:'korean',en:'english'}[code];
+        const out=await asr(audio,o);
+        self.postMessage({type:'seg',id:m.id,k,lang:code,text:clean(out.text)});
+      }
+      self.postMessage({type:'done',id:m.id});
+    }else{
+      const o={task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:true};if(m.language)o.language=m.language;
+      const out=await asr(m.audio,o);
+      self.postMessage({type:'done',id:m.id,out:{text:out.text||'',chunks:(out.chunks||[]).map(c=>({t:clean(c.text),s:c.timestamp[0],e:c.timestamp[1]}))}});
+    }
+  }catch(err){self.postMessage({type:'error',id:m.id,message:String(err&&err.message||err)})}
+};`;
+let sttW=null,sttBusy=false,sttJob=0,sttReject=null,sttCancelled=false,sttPCM=null;
+const sttSt=t=>$('#sttStat').textContent=t;
+const sttProg=v=>$('#sttProg').style.width=Math.round(Math.max(0,Math.min(1,v))*100)+'%';
+const fmtS=t=>{t=Math.max(0,t||0);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')};
+function sttWorker(){if(!sttW)sttW=new Worker(URL.createObjectURL(new Blob([STT_WORKER],{type:'text/javascript'})),{type:'module'});return sttW}
+async function to16k(blob){
+  const x=ensureAC();if(!x)throw new Error('audio');
+  const buf=await x.decodeAudioData(await blob.arrayBuffer());
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new O(1,Math.max(1,Math.ceil(buf.duration*16000)),16000);
+  const src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();
+  return (await oc.startRendering()).getChannelData(0);
+}
+async function clipPCM(clip){if(sttPCM&&sttPCM.id===clip.id)return sttPCM.pcm;const pcm=await to16k(clip.blob);sttPCM={id:clip.id,pcm};return pcm}
+/* 말소리 구간 나누기: 조용한 부분(0.45초 이상)을 기준으로 문장 단위로 자름 */
+function splitSpeech(pcm,sr=16000){
+  const F=Math.round(sr*0.03),n=Math.floor(pcm.length/F),rms=new Float32Array(n);
+  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=pcm[j]*pcm[j];rms[i]=Math.sqrt(s/F)}
+  const sorted=Array.from(rms).sort((a,b)=>a-b),floor=sorted[Math.floor(n*0.2)]||0,peak=sorted[Math.floor(n*0.95)]||0;
+  const th=Math.max(0.004,floor*3,peak*0.06),minSil=Math.round(0.45/0.03),segs=[];
+  let st=-1,sil=0;
+  for(let i=0;i<n;i++){
+    if(rms[i]>th){if(st<0)st=i;sil=0}
+    else if(st>=0){if(++sil>=minSil){segs.push([st,i-sil+1]);st=-1;sil=0}}
+  }
+  if(st>=0)segs.push([st,n]);
+  const out=[];
+  for(const [a,b] of segs){
+    if((b-a)*0.03<0.25)continue;
+    let s=Math.max(0,a*F-sr*0.2),e=Math.min(pcm.length,b*F+sr*0.25);
+    const prev=out[out.length-1];
+    if(prev&&(s-prev.e)/sr<0.15&&(e-prev.s)/sr<25){prev.e=e;continue}
+    while((e-s)/sr>25){                       // 25초가 넘으면 가장 조용한 곳에서 나눔
+      const lo=s+sr*12,hi=s+sr*25;let best=lo,bv=1e9;
+      for(let k=Math.floor(lo/F);k<Math.floor(hi/F);k++)if(rms[k]<bv){bv=rms[k];best=k*F}
+      out.push({s,e:best});s=best;
+    }
+    out.push({s,e});
+  }
+  return out.map(x=>({s:x.s/sr,e:x.e/sr,a:Math.floor(x.s),b:Math.floor(x.e)}));
+}
+
+/* 워커에 일을 맡기고 결과를 받음 */
+function runWorker(msg,transfer,onSeg,base){
+  return new Promise((res,rej)=>{
+    const w=sttWorker(),id=++sttJob,files={};sttReject=rej;msg.id=id;
+    w.onmessage=e=>{const m=e.data;
+      if(m.type==='load'){const p=m.p;if(p.status==='progress'&&p.file){files[p.file]=[p.loaded||0,p.total||0];let L=0,T=0;for(const k in files){L+=files[k][0];T+=files[k][1]}
+          if(T){sttSt(`음성인식 모델 내려받는 중 ${Math.round(L/T*100)}% (${Math.round(L/1048576)} / ${Math.round(T/1048576)}MB · 처음 한 번)`);sttProg(L/T*0.25)}}
+        else if(p.status==='ready'){sttSt('받아쓰는 중…');sttProg(base||0.25)}}
+      else if(m.type==='status')sttSt(m.text);
+      else if(m.type==='seg'&&m.id===id){if(onSeg)onSeg(m)}
+      else if(m.type==='done'&&m.id===id){sttReject=null;res(m.out)}
+      else if(m.type==='error'&&m.id===id){sttReject=null;rej(new Error(m.message))}
+    };
+    w.onerror=e=>{sttReject=null;rej(new Error(e.message||'worker'))};
+    w.postMessage(msg,transfer||[]);
+  });
+}
+const langsOf=v=>v?v.split('+').map(x=>W2C[x]):[];
+const scriptLang=t=>/[぀-ヿ]/.test(t)?'ja':/[가-힣]/.test(t)?'ko':/[一-鿿]/.test(t)?'ja':'en';
+function targetOf(lang,pair){
+  const sel=$('#sttTr').value;if(sel==='none')return null;
+  if(sel==='other'){if(pair&&pair.length>1)return pair.find(x=>x!==lang)||null;return lang==='ko'?'ja':'ko'}
+  return sel===lang?null:sel;
+}
+
+/* ---------- Claude (이 Claude 화면 또는 본인 API 키) ---------- */
+const hasClaude=()=>!!cap.sample||!!store.get('apikey','');
+async function askClaudeOnce(prompt,opts){
+  if(cap.sample){const r=await cap.sample(prompt,{...(opts.onText?{onText:opts.onText}:{}),...(opts.quick?{modelTier:'quick'}:{})});return r.text}
+  const key=store.get('apikey','');if(!key)throw {code:'no_engine'};
+  let res;
+  try{res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':key,'anthropic-version':'2026-10-21','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:store.get('apimodel','claude-haiku-5-5'),max_tokens:opts.max||16000,messages:[{role:'user',content:prompt}]})})}
+  catch(e){throw {code:'network'}}
+  const j=await res.json().catch(()=>({})),msg=(j.error&&j.error.message)||'';
+  if(!res.ok)throw {code:res.status===401?'bad_key':/credit|balance|billing/i.test(msg)?'credit':res.status===429?'rate_limited':res.status===529||res.status===503||res.status===500?'overloaded':res.status===403?'forbidden':'api',message:msg||res.status};
+  return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+}
+/* 사용량 한도 초과 · 혼잡이면 자동으로 기다렸다가 다시 시도 (15초 → 30초 → 60초) */
+async function askClaude(prompt,opts={}){
+  const waits=[15,30,60];
+  for(let a=0;;a++){
+    try{return await askClaudeOnce(prompt,opts)}
+    catch(e){
+      if(e&&(e.code==='rate_limited'||e.code==='overloaded')&&a<waits.length&&!opts.noRetry){
+        for(let t=waits[a];t>0;t--){(opts.onWait||((x,n)=>toast(`Claude 사용량 한도 · 혼잡으로 ${x}초 뒤 자동으로 다시 시도합니다 (${n}/3)`)))(t,a+1);await sleep(1000)}
+        continue;
+      }
+      throw e;
+    }
+  }
+}
+function claudeErr(e){const c=e&&e.code;return c==='bad_key'?'Claude API 키가 올바르지 않습니다':c==='credit'?'API 크레딧(사용 가능 금액)이 부족합니다. platform.claude.com에서 충전하세요':c==='rate_limited'?'Claude 사용량 한도에 걸렸습니다. 잠시 후 다시 시도하세요':c==='overloaded'?'Claude가 혼잡합니다. 잠시 후 다시 시도하세요':c==='network'?'인터넷 연결을 확인하세요':c==='no_engine'?'Claude 엔진이 설정되지 않았습니다':c==='not_granted'?'Claude 사용이 허용되지 않았습니다':'Claude 요청에 실패했습니다'+(e&&e.message?` (${e.message})`:'')}
+const parseJSONArr=s=>{const i=s.indexOf('['),j=s.lastIndexOf(']');return JSON.parse(s.slice(i,j+1))};
+
+/* ---------- 번역 · 읽기 표기 ---------- */
+const furiOn=()=>$('#sttFuri').checked;
+async function addFurigana(segs,idx){
+  if(!furiOn())return;
+  const need=idx.filter(i=>(segs[i].lang==='ja'&&!segs[i].furi)||(segs[i].trLang==='ja'&&segs[i].tr&&!segs[i].trFuri));
+  if(!need.length||inClaude)return;
+  try{const tk=await loadKuro(p=>sttSt(`일본어 읽기 사전 준비 중 ${Math.round(p*100)}% (처음 한 번)`));
+    for(const i of need){const s=segs[i];if(s.lang==='ja'&&!s.furi)s.furi=furiOf(tk,s.t);if(s.trLang==='ja'&&s.tr&&!s.trFuri)s.trFuri=furiOf(tk,s.tr)}}
+  catch(e){toast('일본어 읽기 사전을 불러오지 못했습니다 (처음 한 번 인터넷 필요)')}
+}
+async function translateSegs(segs,idx,pair){
+  const wantFuri=furiOn()&&inClaude;
+  const todo=idx.map(i=>({i,from:segs[i].lang,to:targetOf(segs[i].lang,pair),text:segs[i].t})).filter(x=>x.text&&(x.to||(wantFuri&&x.from==='ja')));
+  if(!todo.length)return 0;
+  if(!hasClaude())throw {code:'no_engine'};
+  let n=0;
+  for(let k=0;k<todo.length;k+=40){
+    const batch=todo.slice(k,k+40);sttSt(`번역 중 ${Math.min(k+40,todo.length)} / ${todo.length}`);
+    const prompt='다음은 녹음을 문장 단위로 받아쓴 목록입니다. to가 있는 항목은 text를 to 언어로 자연스러운 비즈니스 문체로 번역하세요. 받아쓰기 오류로 보이는 단어는 문맥에 맞게 바로잡아 번역하되, 내용을 추가하지 마세요.'+
+      (wantFuri?' 일본어 문장(원문이 일본어인 text, 일본어로 번역한 결과)에는 한자 단어 바로 뒤에 괄호로 히라가나 읽기를 붙인 표기도 주세요. 예: 今日(きょう)は会議(かいぎ)です':'')+
+      '\nJSON 배열만 출력: [{"i":번호,"tr":"번역(to가 없으면 빈 문자열)"'+(wantFuri?',"src_furi":"원문이 일본어일 때 읽기 표기","tr_furi":"번역이 일본어일 때 읽기 표기"':'')+'}]\n\n입력:\n'+
+      JSON.stringify(batch.map(x=>({i:x.i,from:LN[x.from],to:x.to?LN[x.to]:'',text:x.text})));
+    const arr=parseJSONArr(await askClaude(prompt,{onWait:(x,n)=>sttSt(`Claude 사용량 한도 · 혼잡 — ${x}초 뒤 자동 재시도 (${n}/3)`)}));
+    for(const r of arr){const s=segs[r.i],x=batch.find(b=>b.i===r.i);if(!s||!x)continue;
+      if(x.to&&r.tr){s.tr=String(r.tr);s.trLang=x.to;s.trFuri=x.to==='ja'&&r.tr_furi?String(r.tr_furi):s.trFuri||'';n++}
+      if(wantFuri&&s.lang==='ja'&&r.src_furi)s.furi=String(r.src_furi)}
+  }
+  return n;
+}
+
+/* ---------- 화면 표시 ---------- */
+function segText(s,withTr=true){const src=(furiOn()&&s.furi)||s.t,tr=s.tr?((furiOn()&&s.trFuri)||s.tr):'';return withTr&&tr?`${src}\n  → ${tr}`:src}
+function composeText(segs){return (segs||[]).map(s=>segText(s)).join('\n')}
+function renderSegs(segs){
+  $('#sttSegs').innerHTML=(segs||[]).map((s,i)=>{
+    const src=(furiOn()&&s.furi)||s.t,tr=s.tr?((furiOn()&&s.trFuri)||s.tr):'';
+    return `<div class="srow"><button class="ts" data-i="${i}" aria-label="${fmtS(s.s)}부터 재생">${fmtS(s.s)}</button>
+      <div class="stx">${s.lang&&cur&&cur.stt&&cur.stt.pair?`<button class="lg" data-i="${i}" title="언어를 바꿔 이 문장만 다시 받아쓰기">${LN[s.lang]} ⇄</button> `:s.lang?`<span class="lgt">${LN[s.lang]}</span> `:''}<span class="src">${esc(src)}</span>${tr?`<span class="trl">→ ${esc(tr)}</span>`:''}</div>
+      <button class="ab" data-i="${i}">구간 반복</button></div>`}).join('');
+}
+function showSum(text,by){const el=$('#sttSum');if(!text){el.hidden=true;el.textContent='';return}el.hidden=false;el.innerHTML=`<span class="by">${by==='claude'?'Claude AI 정리':'휴대폰 간이 요약'}</span>`;el.appendChild(document.createTextNode(text))}
+function renderStt(){
+  const c=cur,s=c&&c.stt;try{vocDefault()}catch(e){}$('#sttClip').textContent=c?'— '+c.name:'';
+  $('#sttText').value=s?s.text||'':'';renderSegs(s?s.segs:[]);showSum(s?s.summary:'',s?s.sumBy:'');
+  $('#trRun').hidden=!(s&&s.segs&&s.segs.length);
+  if(!sttBusy){sttSt(s&&s.segs&&s.segs.length?`저장된 변환 결과 · ${s.segs.length}개 문장`:'');sttProg(s&&s.segs&&s.segs.length?1:0)}
+}
+function sttUI(on){$('#sttRun').disabled=on;$('#trRun').disabled=on;$('#sttCancel').hidden=!on}
+async function finishStt(clip,msg){clip.stt.text=composeText(clip.stt.segs);clip.stt.updated=Date.now();await saveClip(clip);if(cur===clip)renderStt();if(msg)sttSt(msg)}
+
+/* 번역 · 읽기 단계 (받아쓰기 뒤, 또는 「번역 · 읽기 다시」) */
+async function postProcess(clip,idx,{silentNoEngine}={}){
+  const st=clip.stt,segs=st.segs,pair=st.pair?langsOf(st.mode):null;let note='';
+  if($('#sttTr').value!=='none'||(furiOn()&&inClaude)){
+    if(hasClaude()){try{const n=await translateSegs(segs,idx,pair);if(n)note=` · 번역 ${n}개`}catch(e){toast(claudeErr(e))}}
+    else if($('#sttTr').value!=='none'&&!silentNoEngine){$('#sttNote').hidden=false;$('#sttNote').textContent='번역하려면 아래 「번역 · 요약 엔진 설정」에 본인의 Claude API 키를 넣거나, 「Claude에 번역 요청 복사」로 Claude 앱에서 번역하세요.'}
+  }
+  await addFurigana(segs,idx);
+  return note;
+}
+
+$('#sttSegs').onclick=async e=>{
+  const b=e.target.closest('button');if(!b||!cur||!cur.stt)return;const segs=cur.stt.segs,i=+b.dataset.i,s=segs[i];if(!s)return;
+  if(b.classList.contains('lg')){
+    if(sttBusy)return;const pair=langsOf(cur.stt.mode);if(pair.length<2)return;
+    const to=pair.find(x=>x!==s.lang)||pair[0],clip=cur;sttBusy=true;sttUI(true);
+    try{sttSt(`「${fmtS(s.s)}」 문장을 ${LN[to]}로 다시 받아쓰는 중`);const pcm=await clipPCM(clip);
+      const a=Math.floor(s.s*16000),bb=Math.min(pcm.length,Math.ceil((s.e??s.s+5)*16000)),part=pcm.slice(a,bb);
+      await runWorker({type:'segs',model:clip.stt.model,audio:part,segs:[{a:0,b:part.length}],langs:[to],force:to},[part.buffer],m=>{Object.assign(s,{lang:to,t:m.text,furi:'',tr:'',trLang:'',trFuri:''})},0.5);
+      const note=await postProcess(clip,[i]);await finishStt(clip,`다시 받아쓰기 완료${note}`);}
+    catch(err){if(!sttCancelled)toast('다시 받아쓰지 못했습니다')}
+    sttBusy=false;sttUI(false);return;
+  }
+  if(b.classList.contains('ab')){A=s.s;B=s.e!=null?s.e:(segs[i+1]?segs[i+1].s:null);if(B!=null&&B<=A+0.2)B=null;updAB()}
+  ensureAC();stopSpeech();player.currentTime=s.s;player.play().catch(()=>{});$('#waveBox').scrollIntoView({block:'center',behavior:'smooth'});
+};
+
+$('#sttRun').onclick=async()=>{
+  if(inClaude){$('#sttNote').hidden=false;$('#sttNote').textContent='녹음 텍스트 변환은 설치한 앱(sangtae1431-ship-it.github.io/voice-repeater)에서 사용할 수 있습니다. 이 Claude 화면에서는 받아쓴 텍스트를 붙여 넣고 「요약 정리」로 Claude AI 요약을 쓸 수 있습니다.';return}
+  if(!cur)return toast('먼저 녹음을 선택하세요');if(sttBusy||recOn)return;
+  if(typeof Worker==='undefined')return toast('이 브라우저는 텍스트 변환을 지원하지 않습니다');
+  const clip=cur,model=$('#sttModel').value,mode=$('#sttLang').value,pair=mode.includes('+');
+  sttBusy=true;sttCancelled=false;sttUI(true);keepAwake(true);sttProg(0.02);$('#sttNote').hidden=true;
+  try{
+    sttSt('녹음 불러오는 중');const pcm=await clipPCM(clip);let segs=[];
+    if(pair){
+      const parts=splitSpeech(pcm);if(!parts.length)throw {code:'silent'};
+      segs=parts.map(p=>({s:p.s,e:p.e,t:'',lang:''}));const audio=pcm.slice();
+      sttSt(`받아쓰는 중 0 / ${parts.length} 문장`);
+      await runWorker({type:'segs',model,audio,segs:parts.map(p=>({a:p.a,b:p.b})),langs:langsOf(mode)},[audio.buffer],m=>{
+        Object.assign(segs[m.k],{t:m.text,lang:m.lang});sttSt(`받아쓰는 중 ${m.k+1} / ${parts.length} 문장`);sttProg(0.25+0.6*(m.k+1)/parts.length);if(cur===clip)renderSegs(segs.filter(x=>x.t))},0.25);
+      segs=segs.filter(x=>x.t);
+    }else{
+      const SEC=120,BL=16000*SEC,n=Math.max(1,Math.ceil(pcm.length/BL)),fixed=W2C[mode]||'';
+      for(let i=0;i<n;i++){
+        if(n>1)sttSt(`받아쓰는 중 ${i+1} / ${n} 구간 (${fmtS(i*SEC)}~)`);
+        const part=pcm.slice(i*BL,(i+1)*BL),out=await runWorker({type:'block',model,audio:part,language:mode},[part.buffer],null,0.25+0.6*i/n);
+        const off=i*SEC;for(const c of out.chunks){const t=(c.t||'').trim();if(t)segs.push({s:off+(c.s||0),e:c.e!=null?off+c.e:null,t,lang:fixed||scriptLang(t)})}
+        if(!out.chunks.length&&out.text.trim())segs.push({s:off,e:null,t:out.text.trim(),lang:fixed||scriptLang(out.text)});
+        sttProg(0.25+0.6*(i+1)/n);if(cur===clip)renderSegs(segs);
+      }
+    }
+    const prev=clip.stt||{};clip.stt={mode,pair,model,segs,text:'',summary:prev.summary||'',sumBy:prev.sumBy||'',updated:Date.now()};
+    sttProg(0.88);const note=await postProcess(clip,segs.map((_,i)=>i));
+    sttProg(1);await finishStt(clip,`변환 완료 · ${segs.length}개 문장${note}`);
+    if(!segs.length)toast('말소리를 찾지 못했습니다. 언어 설정을 확인하세요');
+  }catch(e){if(!sttCancelled){sttProg(0);sttSt('');toast(e&&e.code==='silent'?'말소리를 찾지 못했습니다':'변환하지 못했습니다. 인터넷 연결(처음 한 번)과 저장 공간을 확인하세요');console.error(e)}}
+  sttBusy=false;sttUI(false);keepAwake(false);
+};
+$('#trRun').onclick=async()=>{
+  const clip=cur;if(!clip||!clip.stt||!clip.stt.segs||!clip.stt.segs.length||sttBusy)return;
+  sttBusy=true;sttUI(true);$('#sttNote').hidden=true;
+  const canTr=hasClaude(),idx=clip.stt.segs.map((_,i)=>i);
+  for(const s of clip.stt.segs){s.furi='';s.trFuri='';if(canTr){s.tr='';s.trLang=''}}
+  let note='';
+  if(canTr)note=await postProcess(clip,idx);
+  else{await addFurigana(clip.stt.segs,idx);if($('#sttTr').value!=='none'){$('#sttNote').hidden=false;$('#sttNote').textContent='번역하려면 아래 「번역 · 요약 엔진 설정」에 본인의 Claude API 키를 넣거나, 「Claude에 번역 요청 복사」로 Claude 앱에서 번역하세요. (기존 번역은 그대로 두었습니다)'}}
+  await finishStt(clip,canTr?`번역 · 읽기 표기 완료${note}`:'읽기 표기 완료');
+  sttBusy=false;sttUI(false);
+};
+$('#sttFuri').onchange=()=>{store.set('sttFuri',$('#sttFuri').checked?'1':'0');if(cur&&cur.stt&&cur.stt.segs){const c=cur;if($('#sttFuri').checked&&!inClaude)addFurigana(c.stt.segs,c.stt.segs.map((_,i)=>i)).then(()=>finishStt(c));else finishStt(c)}};
+$('#sttCancel').onclick=()=>{sttCancelled=true;if(sttW){sttW.terminate();sttW=null}if(sttReject){sttReject(new Error('cancel'));sttReject=null}sttSt('취소했습니다');sttProg(0)};
+$('#sttText').onchange=()=>{if(!cur)return;cur.stt=cur.stt||{segs:[],summary:'',sumBy:''};cur.stt.text=$('#sttText').value;cur.stt.updated=Date.now();saveClip(cur)};
+
+/* ---------- 요약 ---------- */
+const SUM_PROMPT='다음은 녹음을 받아쓴 내용입니다(→ 뒤는 번역). 한국어 비즈니스 문체로 정리하세요.\n형식(일반 텍스트, 마크다운 기호 없이):\n■ 한 줄 요약\n■ 핵심 내용 (3~7개, 「- 」로 시작)\n■ 결정 사항 · 할 일 (있을 때만, 담당 · 기한이 언급되면 함께)\n■ 주요 용어 · 키워드\n받아쓰기 오류로 보이는 단어는 문맥에 맞게 바로잡되, 내용에 없는 사실은 추가하지 마세요.\n\n받아쓰기:\n';
+function localSummary(t){
+  const sents=t.split(/(?<=[.!?。！？])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>=4);if(!sents.length)return '';
+  const STOP=new Set('그리고 그래서 그런데 그러면 하지만 근데 이제 그냥 정말 진짜 이거 저거 그거 이건 그건 저희 우리 제가 내가 너무 아주 조금 많이 이렇게 그렇게 저렇게 있는 있고 있습니다 합니다 했습니다 하는 하고 해서 그게 이게 그럼 그때 어떤 지금 오늘 the and that this with for are was were have has you your our not but they them then there what when which will would could should from into about just like really also very can'.split(' '));
+  const VERB=/(니다|어요|아요|해요|세요|었다|였다|겠다|한다|하다|했다|된다|있다|없다|하고|해서|하면|으면|는데|지만|습니까)$/;
+  const tok=s=>(s.match(/[\uac00-\ud7a3]{2,}|[A-Za-z]{3,}|[\u4e00-\u9fff\u30a0-\u30ff]{2,}|[\u3040-\u309f]{3,}/g)||[]).filter(w=>!VERB.test(w)).map(w=>w.toLowerCase().replace(/(은|는|을|를|에서|에게|으로|한테|까지|부터|이랑|이라고|라고)$/,'')).filter(w=>w.length>=2&&!STOP.has(w));
+  const toks=sents.map(tok),tf=new Map();toks.flat().forEach(w=>tf.set(w,(tf.get(w)||0)+1));
+  const score=toks.map((ws,i)=>{if(!ws.length)return 0;let v=ws.reduce((a,w)=>a+tf.get(w),0)/Math.sqrt(ws.length+1);if(/\d/.test(sents[i]))v*=1.2;if(/^(네|예|아|음|그럼|자|그래서)\s/.test(sents[i]))v*=0.6;return v});
+  const k=Math.min(sents.length,Math.max(3,Math.min(7,Math.round(sents.length*0.25))));
+  const pick=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).map(x=>x[1]).sort((a,b)=>a-b);
+  const kw=[...tf.entries()].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([w])=>w);
+  return '■ 핵심 문장\n'+pick.map(i=>'- '+sents[i]).join('\n')+(kw.length?'\n\n■ 자주 나온 단어\n'+kw.join(', '):'')+'\n\n※ 휴대폰 안에서 중요한 문장을 골라낸 간이 요약입니다. 문장을 다듬은 정리가 필요하면 「Claude에 정리 요청 복사」를 눌러 Claude 앱에 붙여 넣으세요.';
+}
+
+$('#sumRun').onclick=async()=>{
+  const t=$('#sttText').value.trim();if(!t)return toast('요약할 텍스트가 없습니다');
+  const b=$('#sumRun');b.disabled=true;let out='',by='local';
+  if(hasClaude()){b.textContent='Claude AI 정리 중…';try{out=(await askClaude(SUM_PROMPT+t.slice(0,30000),{onText:({text})=>showSum(text,'claude')})).trim();by='claude'}catch(e){toast(claudeErr(e)+' — 휴대폰 간이 요약으로 대신합니다')}}
+  if(!out){out=localSummary(t.split('\n').filter(l=>!/^\s*→/.test(l)).join('\n'));by='local'}
+  showSum(out,by);b.disabled=false;b.textContent='요약 정리';
+  if(cur){cur.stt=cur.stt||{segs:[],text:t};cur.stt.summary=out;cur.stt.sumBy=by;cur.stt.updated=Date.now();saveClip(cur)}
+};
+const TR_PROMPT='다음 받아쓰기의 각 줄을 번역하세요. 일본어 줄은 한국어로, 한국어 줄은 일본어로, 영어 줄은 한국어로 번역합니다. 일본어(원문과 번역 모두)는 한자 뒤에 괄호로 히라가나 읽기를 붙여 주세요. 예: 今日(きょう)は会議(かいぎ)です\n형식: 원문 줄 다음 줄에 「→ 번역」\n\n받아쓰기:\n';
+$('#sumCopy').onclick=()=>{const t=$('#sttText').value.trim();if(!t)return toast('복사할 텍스트가 없습니다');navigator.clipboard.writeText(SUM_PROMPT+t).then(()=>toast('복사했습니다. Claude 앱 새 대화에 붙여 넣으세요'),()=>toast('복사할 수 없습니다'))};
+$('#trCopy').onclick=()=>{const s=cur&&cur.stt&&cur.stt.segs,t=s&&s.length?s.map(x=>x.t).join('\n'):$('#sttText').value.trim();if(!t)return toast('복사할 텍스트가 없습니다');navigator.clipboard.writeText(TR_PROMPT+t).then(()=>toast('번역 요청을 복사했습니다. Claude 앱 새 대화에 붙여 넣으세요'),()=>toast('복사할 수 없습니다'))};
+$('#sttCopy').onclick=()=>{const t=$('#sttText').value;if(!t.trim())return toast('복사할 텍스트가 없습니다');navigator.clipboard.writeText(t).then(()=>toast('복사했습니다'),()=>toast('복사할 수 없습니다'))};
+$('#sttSave').onclick=()=>{
+  const t=$('#sttText').value.trim();if(!t)return toast('저장할 텍스트가 없습니다');
+  const s=cur&&cur.stt,segs=s&&s.segs&&s.segs.length&&s.text===t?s.segs:null,sum=$('#sttSum').hidden?'':(s&&s.summary)||'';
+  const body=['보이스 리피터 · 녹음 받아쓰기'+(segs&&segs.some(x=>x.tr)?' · 번역':'')+(sum?' · 요약':''),cur?`녹음: ${cur.name} (${fmtS(cur.duration)})`:'',`작성자: 김도권 (KIM DO GWON · 金道卷) / 작성일: ${new Date().toLocaleString('ko-KR')}`,'────────────────────────',
+    sum?'[요약]\n'+sum+'\n':'','[전문]',segs?segs.map(x=>`[${fmtS(x.s)}]${x.lang?`[${LN[x.lang]}]`:''} ${segText(x).replace(/\n  → /,'\n         → ')}`).join('\n'):t,'','© 2026 김도권. 보이스 리피터 앱으로 작성'].filter(x=>x!=='').join('\n');
+  saveBlob(new Blob(['﻿'+body],{type:'text/plain;charset=utf-8'}),fileSafe(cur?cur.name:'받아쓰기')+'_받아쓰기.txt');
+};
+$('#sttToVocab').onclick=()=>{
+  const s=cur&&cur.stt&&cur.stt.segs;let t='';
+  if(s&&s.length){const L=s[0].lang;t=s.map(x=>x.tr?`${(furiOn()&&x.furi)||x.t} ${x.tr}`:x.t).join('\n');
+    const src=s.find(x=>x.tr);if(src&&LN[src.lang]&&LN[src.trLang]&&src.lang!==src.trLang){$('#srcLang').value=src.lang;$('#tgtLang').value=src.trLang;langUI()}}
+  else t=$('#sttText').value.trim();
+  if(!t.trim())return toast('보낼 텍스트가 없습니다');appendOcr(t);showTab('ocr');buildVocab(false);
+};
+
+/* ---------- 녹음으로 단어장 만들기 ---------- */
+const VOC_RULES=(S,T,N)=>`여기서 학습할 가치가 있는 ${LN[S]} 단어 · 표현을 최대 ${N}개 뽑아 단어장을 만드세요.
+규칙:
+1) word: ${LN[S]} 단어를 사전형(기본형)으로 씁니다. 받아쓰기와 번역문 중 ${LN[S]}로 된 부분에서만 뽑습니다.
+2) reading: 일본어 단어면 히라가나 읽기, 아니면 빈 문자열.
+3) meaning: 이 녹음의 문맥에 맞는 ${LN[T]} 뜻을 짧게 (여러 뜻은 쉼표로, 읽기 표기 없이).
+4) 조사 · 조동사 · 인사말 같은 아주 기초적인 말과 사람 이름은 빼고, 업무 · 대화에 쓸모 있는 단어 위주로 녹음에 나온 순서대로.
+5) 받아쓰기 오류로 보이는 단어는 문맥에 맞게 바로잡되, 녹음에 없는 단어는 만들지 마세요.`;
+const recSource=()=>{const c=cur,segs=c&&c.stt&&c.stt.segs&&c.stt.segs.length?c.stt.segs:null;return {segs,text:segs?segs.map(x=>x.t+(x.tr?`\n→ ${x.tr}`:'')).join('\n'):$('#sttText').value.trim()}};
+function vocDefault(){const m=(cur&&cur.stt&&cur.stt.mode)||$('#sttLang').value||'';const L=langsOf(m);
+  const v=L.length>1?(L.includes('ko')?L.find(x=>x!=='ko')+'>ko':L[0]+'>'+L[1]):L[0]==='ko'?'ko>ja':L[0]?L[0]+(L[0]==='ko'?'>ja':'>ko'):'ja>ko';
+  if([...$('#sttVoc').options].some(o=>o.value===v))$('#sttVoc').value=v}
+const JA_STOP=new Set('する ある いる なる できる くる 行く 言う 思う こと もの ため よう これ それ あれ ここ そこ どこ 私 僕 方 時 中 前 後 今 さん 様 的'.split(' '));
+const EN_STOP=new Set('the and that this with for are was were have has had you your our not but they them then there what when which will would could should from into about just like really also very can its it\'s been being than more most such only other some any each every here where who whom how why yes okay well'.split(' '));
+async function localVocab(segs,text,S,T,N){
+  const pool=segs?segs.flatMap(x=>[x.lang===S?x.t:'',x.trLang===S?x.tr:'']).filter(Boolean):text.split('\n').filter(l=>scriptLang(l)===S);
+  const out=[],seen=new Set(),add=(w,r)=>{w=w.trim();if(!w||seen.has(w)||out.length>=N)return;seen.add(w);out.push({word:w,reading:r||'',meaning:'',s:S,t:T})};
+  if(S==='ja'){
+    if(inClaude)return [];
+    const tk=await loadKuro(p=>sttSt(`일본어 사전 준비 중 ${Math.round(p*100)}%`));
+    for(const line of pool)for(const t of tk.tokenize(line)){
+      const ok=(t.pos==='名詞'&&['一般','固有名詞','サ変接続','形容動詞語幹'].includes(t.pos_detail_1)&&t.pos_detail_2!=='人名')||(t.pos==='動詞'&&t.pos_detail_1==='自立')||(t.pos==='形容詞'&&t.pos_detail_1==='自立');
+      if(!ok)continue;const base=t.basic_form&&t.basic_form!=='*'?t.basic_form:t.surface_form;
+      if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(base)||JA_STOP.has(base)||/^[\u3041-\u3096]{1,2}$/.test(base)||/^[0-9０-９]+$/.test(base))continue;
+      const rd=/[\u3400-\u9fff\u3005]/.test(base)?tk.tokenize(base).map(x=>x.reading&&x.reading!=='*'?kata2hira(x.reading):x.surface_form).join(''):'';
+      add(base,rd);
+    }
+  }else if(S==='en'){for(const line of pool)for(const m of line.match(/[A-Za-z][A-Za-z'-]{2,}/g)||[]){const w=m.toLowerCase();if(!EN_STOP.has(w))add(w)}}
+  else{for(const line of pool)for(const m of line.match(/[\uac00-\ud7a3]{2,}/g)||[]){if(/(니다|어요|아요|해요|세요|었다|였다|겠다|한다|하다|했다|된다|있다|없다|하고|해서|하면|는데|지만)$/.test(m))continue;const w=m.replace(/(은|는|을|를|이|가|에서|에게|으로|한테|까지|부터|와|과|의|도)$/,'');if(w.length>=2)add(w)}}
+  return out;
+}
+$('#sttVocRun').onclick=async()=>{
+  const [S,T]=$('#sttVoc').value.split('>'),N=+$('#sttVocN').value,clip=cur,{segs,text}=recSource();
+  if(!text)return toast('먼저 녹음을 텍스트로 변환하거나 텍스트를 넣어 주세요');
+  const b=$('#sttVocRun');b.disabled=true;b.textContent='단어 뽑는 중…';let list=[],by='local',why='';
+  if(hasClaude()){
+    try{const rt=await askClaude(`다음은 녹음을 받아쓴 내용입니다(→ 뒤는 번역). ${VOC_RULES(S,T,N)}\nJSON 배열만 출력: [{"word":"","reading":"","meaning":""}]\n\n받아쓰기:\n`+text.slice(0,30000),{onWait:(x,n)=>{b.textContent=`한도 대기 ${x}초 (${n}/3)`;sttSt(`Claude 사용량 한도 · 혼잡 — ${x}초 뒤 자동 재시도 (${n}/3)`)}});
+      const seen=new Set();
+      list=parseJSONArr(rt).map(v=>({word:keepLang(v.word,S),reading:S==='ja'?keepLang(v.reading,'ja'):'',meaning:keepLang(v.meaning,T),s:S,t:T})).filter(v=>v.word&&!seen.has(v.word)&&seen.add(v.word)).slice(0,N);by='claude'}
+    catch(e){why=claudeErr(e)}
+  }
+  if(!list.length){try{list=await localVocab(segs,text,S,T,N)}catch(e){list=[]}by='local'}
+  b.disabled=false;b.textContent='단어장 만들기';sttSt('');
+  if(!list.length)return toast(why||`${LN[S]} 단어를 찾지 못했습니다. 단어 언어를 확인하세요`);
+  $('#srcLang').value=S;$('#tgtLang').value=T;vocab=list;vocabFrom=by==='claude'?'ai':'rec';vSel=new Set(list.map((_,i)=>i));vocabOrigin=clip?clip.name:'녹음';
+  langUI();saveVocab();showTab('ocr');$('#vTable').scrollIntoView({block:'start',behavior:'smooth'});
+  toast(by==='claude'?`녹음에서 단어 ${list.length}개를 만들었습니다 (전체 선택됨)`:`${why?why+' → ':''}휴대폰 안에서 단어 ${list.length}개를 뽑았습니다(뜻 없음). 뜻을 채우려면 「Claude에 단어장 요청 복사」를 이용하세요`);
+};
+$('#sttVocCopy').onclick=()=>{
+  const [S,T]=$('#sttVoc').value.split('>'),N=+$('#sttVocN').value,{text}=recSource();if(!text)return toast('복사할 받아쓰기가 없습니다');
+  const fmt=S==='ja'?'「단어(히라가나 읽기) 뜻」 예: 会議(かいぎ) 회의':'「단어 뜻」';
+  navigator.clipboard.writeText(`다음은 녹음을 받아쓴 내용입니다(→ 뒤는 번역). ${VOC_RULES(S,T,N)}\n출력 형식: 한 줄에 하나씩 ${fmt}. 다른 설명 없이 목록만.\n\n받아쓰기:\n`+text.slice(0,30000))
+    .then(()=>toast('복사했습니다. Claude 앱 결과를 「단어 만들기」 탭 「가져온 글자」에 붙여 넣고 「단어장 만들기」를 누르세요'),()=>toast('복사할 수 없습니다'));
+};
+$('#sttVoc').onchange=()=>store.set('sttVoc',$('#sttVoc').value);$('#sttVocN').value=store.get('sttVocN','40');$('#sttVocN').onchange=()=>store.set('sttVocN',$('#sttVocN').value);
+
+/* ---------- 번역 · 요약 엔진 설정 (본인 Claude API 키) ---------- */
+function apiUI(){const k=store.get('apikey','');$('#apiState').textContent=cap.sample?'— Claude 화면: 바로 사용':k?'— API 키 저장됨':'— 설정 안 됨';$('#apiKey').value='';$('#apiKey').placeholder=k?'저장됨 (sk-ant-…'+k.slice(-4)+')':'sk-ant-…';$('#vocabBtn').hidden=!hasClaude()}
+$('#apiModel').value=store.get('apimodel','claude-haiku-5-5');$('#apiModel').onchange=()=>store.set('apimodel',$('#apiModel').value);
+$('#apiSave').onclick=()=>{const k=$('#apiKey').value.trim();if(!/^sk-ant-/.test(k))return toast('sk-ant- 로 시작하는 Claude API 키를 넣어 주세요');store.set('apikey',k);apiUI();toast('API 키를 이 휴대폰에 저장했습니다')};
+$('#apiDel').onclick=()=>{store.set('apikey','');apiUI();toast('API 키를 지웠습니다')};
+$('#apiTest').onclick=async()=>{const b=$('#apiTest');b.disabled=true;b.textContent='확인 중…';try{const r=await askClaude('「연결 확인」이라고만 답하세요.',{max:2000});toast('연결되었습니다: '+r.trim().slice(0,20))}catch(e){toast(claudeErr(e))}b.disabled=false;b.textContent='연결 확인'};
+['sttLang','sttModel','sttTr'].forEach(id=>{const el=$('#'+id);el.value=store.get(id,el.value);if(el.selectedIndex<0)el.selectedIndex=0;el.onchange=()=>store.set(id,el.value)});
+$('#sttFuri').checked=store.get('sttFuri','1')==='1';
+if(inClaude){$('#sttRun').title='설치한 앱에서 사용할 수 있습니다';$('#apiForm').hidden=true}
+apiUI();
+
+/* 일본어 한자 읽기(히라가나) 표기: 휴대폰 안에서 kuromoji 사전으로 분석 */
+const KDICT=['base.dat.gz','check.dat.gz','tid.dat.gz','tid_pos.dat.gz','tid_map.dat.gz','cc.dat.gz','unk.dat.gz','unk_pos.dat.gz','unk_map.dat.gz','unk_char.dat.gz','unk_compat.dat.gz','unk_invoke.dat.gz'];
+const KBASE='https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/';
+let kuroP=null;
+function loadKuro(onP){
+  if(kuroP)return kuroP;
+  kuroP=(async()=>{
+    await loadLib('kuro');const map={};let n=0;
+    await Promise.all(KDICT.map(async f=>{
+      const r=await fetch(KBASE+f);if(!r.ok)throw {code:'lib'};
+      let u8=new Uint8Array(await r.arrayBuffer());
+      if(!(u8[0]===0x1f&&u8[1]===0x8b))u8=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+      map[f]=URL.createObjectURL(new Blob([u8]));if(onP)onP(++n/KDICT.length);
+    }));
+    const open=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u,...rest){const k=typeof u==='string'&&u.startsWith('kdict/')?map[u.slice(6)]:null;return open.call(this,m,k||u,...rest)};
+    try{return await new Promise((res,rej)=>kuromoji.builder({dicPath:'kdict/'}).build((e,t)=>e?rej(e):res(t)))}
+    finally{XMLHttpRequest.prototype.open=open}
+  })();
+  kuroP.catch(()=>{kuroP=null});
+  return kuroP;
+}
+const kata2hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+function furiOf(tk,text){
+  const KJ=/^[\u3400-\u4dbf\u4e00-\u9fff\u3005]+$/,out=[];let run=null;
+  const flush=()=>{if(run){out.push(`${run.s}(${run.r})`);run=null}};
+  for(const t of tk.tokenize(text)){
+    const s=t.surface_form,has=/[\u3400-\u4dbf\u4e00-\u9fff\u3005]/.test(s),rd=t.reading&&t.reading!=='*'?kata2hira(t.reading):'';
+    if(!has||!rd){flush();out.push(s);continue}
+    if(KJ.test(s)){run?(run.s+=s,run.r+=rd):(run={s,r:rd});continue}
+    flush();let r=rd,core=s,pre='',suf='';
+    while(core.length>1&&r.length&&/[\u3041-\u3096]/.test(core.slice(-1))&&core.slice(-1)===r.slice(-1)){suf=core.slice(-1)+suf;core=core.slice(0,-1);r=r.slice(0,-1)}
+    while(core.length>1&&r.length&&/[\u3041-\u3096]/.test(core[0])&&core[0]===r[0]){pre+=core[0];core=core.slice(1);r=r.slice(1)}
+    out.push(r&&r!==core?`${pre}${core}(${r})${suf}`:s);
+  }
+  flush();return out.join('');
+}
+
+/* ---------- 지금 읽는 단어: 화면 맨 위 크게 표시 ---------- */
+function nowOn(on){const nb=$('#nowBar');if(!on){if(document.querySelector('#gPlay:disabled,#vPlay:disabled'))return;nb.hidden=true;document.body.classList.remove('nb-on');if(!anyPlaying()){bgKeep(false);dimOff()}return}
+  bgKeep(true);nb.hidden=false;document.body.classList.add('nb-on');$('#nbPause').textContent='일시정지';spdUI()}
+function nowShow(head,v){if(v){mediaNow(v.word+(v.reading?` (${v.reading})`:''),v.meaning||head);dimShow(v.word,v.meaning||'')}$('#nbWord').classList.toggle('long',!!v&&(v.word||'').length>18);$('#nbHead').textContent=head||'';$('#nbHead').dataset.base=head||'';$('#nowBar').dataset.part='';$('#nbWord').textContent=v?v.word:'';$('#nbRead').textContent=v&&v.reading?v.reading:'';$('#nbRead').hidden=!(v&&v.reading);$('#nbMean').textContent=v?v.meaning||'':''}
+function nowPart(part,label){$('#nowBar').dataset.part=part;const h=$('#nbHead'),base=h.dataset.base||'';h.textContent=label?`${base} · ${label}`:base}
+new ResizeObserver(()=>document.body.style.setProperty('--nbh',($('#nowBar').hidden?0:$('#nowBar').offsetHeight)+'px')).observe($('#nowBar'));
+$('#nbPause').onclick=()=>{const p=togglePause();$('#nbPause').textContent=p?'계속':'일시정지';['#gPause','#vPause'].forEach(x=>{if(!$(x).disabled)$(x).textContent=p?'계속':'일시정지'})};
+$('#nbStop').onclick=()=>{stopSpeech();keepAwake(false)};
+
+/* ---------- 단어장 읽기 속도 · 음량 (그룹 단어장 · 단어 만들기 공통) ---------- */
+const SPD_PRE=[0.5,0.7,0.85,1,1.25,1.5,2];
+const spdNow=()=>({w:+store.get('spdW','1'),m:+store.get('spdM','1'),vol:+store.get('spdVol','1')});
+const SPD_HTML=k=>`<h3>읽기 속도 · 음량</h3>
+  <label class="lbl" for="${k}W">단어 읽기 속도 <b data-v="w">1.00배</b></label><input type="range" id="${k}W" data-k="spdW" min="0.5" max="2" step="0.05" value="1">
+  <div class="seg" data-seg="spdW">${SPD_PRE.map(v=>`<button data-v="${v}">${v}배</button>`).join('')}</div>
+  <label class="lbl" for="${k}M">뜻 읽기 속도 <b data-v="m">1.00배</b></label><input type="range" id="${k}M" data-k="spdM" min="0.5" max="2" step="0.05" value="1">
+  <div class="seg" data-seg="spdM">${SPD_PRE.map(v=>`<button data-v="${v}">${v}배</button>`).join('')}</div>
+  <label class="lbl" for="${k}V">음량 <b data-v="vol">100%</b></label><input type="range" id="${k}V" data-k="spdVol" min="0.1" max="1" step="0.05" value="1">
+  <p class="hint">읽는 중에 바꿔도 다음 단어부터 바로 적용됩니다. 휴대폰 음성은 앱에서 100%가 최대이므로, 더 크게 들으려면 휴대폰 미디어 음량을 올리세요.</p>`;
+function spdUI(){const p=spdNow();
+  $$('.spd input[data-k]').forEach(el=>{el.value=store.get(el.dataset.k,el.dataset.k==='spdVol'?'1':'1')});
+  $$('.spd b[data-v=w]').forEach(b=>b.textContent=p.w.toFixed(2)+'배');$$('.spd b[data-v=m]').forEach(b=>b.textContent=p.m.toFixed(2)+'배');$$('.spd b[data-v=vol]').forEach(b=>b.textContent=Math.round(p.vol*100)+'%');
+  $$('.spd .seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+store.get(sg.dataset.seg,'1'))));
+  $('#nbSpd').textContent=p.w===p.m?p.w.toFixed(2)+'배':`${p.w.toFixed(2)} / ${p.m.toFixed(2)}`}
+['#spdG','#spdV'].forEach((sel,i)=>{const box=$(sel);box.innerHTML=SPD_HTML(i?'sv':'sg');
+  box.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){store.set(k,e.target.value);spdUI()}});
+  box.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;store.set(b.closest('.seg').dataset.seg,b.dataset.v);spdUI()})});
+const spdStep=d=>{const c=v=>Math.round(Math.min(2,Math.max(0.5,v+d))*100)/100,p=spdNow();store.set('spdW',c(p.w));store.set('spdM',c(p.m));spdUI()};
+$('#nbSlow').onclick=()=>spdStep(-0.1);$('#nbFast').onclick=()=>spdStep(0.1);
+spdUI();
+
+/* ---------- 선택 그룹 무한 반복 ---------- */
+let gRepPrev=store.get('gRepPrev','2');
+function infUI(){const on=$('#gRep').value==='9999';$('#gInf').setAttribute('aria-pressed',String(on));$('#gInfHint').textContent=on?'켜짐 — 「정지」를 누를 때까지 선택 그룹을 계속 반복':'끄면 「반복 횟수」만큼 반복'}
+$('#gInf').onclick=()=>{const on=$('#gRep').value==='9999';if(on){$('#gRep').value=gRepPrev==='9999'?'2':gRepPrev}else{gRepPrev=$('#gRep').value;store.set('gRepPrev',gRepPrev);$('#gRep').value='9999'}store.set('gRep',$('#gRep').value);infUI()};
+$('#gRep').addEventListener('change',infUI);infUI();
+
+/* ---------- AI 낭독: 그룹 목록에 저장 · 읽으면서 녹음 ---------- */
+$('#saveRead').onclick=async()=>{
+  const text=$('#ttsText').value.trim();if(!text)return toast('저장할 글을 입력하세요');
+  const reps=+$('#ttsRep').value,g={id:uid(),type:'tts',name:'AI 낭독 · '+text.replace(/\s+/g,' ').slice(0,16),text,unit:$('#unitMode').value,reps:reps>=9999?1:Math.min(5,reps),rate:+$('#rate').value,created:Date.now(),updated:Date.now(),words:[],images:[]};
+  groups.unshift(g);gSel.add(g.id);store.set('gsel',JSON.stringify([...gSel]));await saveGroup(g);renderGroups();
+  toast(`「${g.name}」 그룹 목록에 저장 완료 (그룹 단어장 탭)`);
+};
+let rrRec=null,rrStream=null,rrChunks=[];
+async function finishRecRead(){
+  const rec=rrRec;if(!rec)return;rrRec=null;
+  const done=new Promise(r=>rec.onstop=r);try{rec.stop()}catch(e){}await done;
+  if(rrStream)rrStream.getTracks().forEach(t=>t.stop());rrStream=null;
+  $('#recRead').textContent='● 읽으면서 녹음';$('#recReadLive').classList.remove('on');keepAwake(false);
+  const blob=new Blob(rrChunks,{type:rec.mimeType||'audio/webm'});if(blob.size<1500)return toast('녹음된 소리가 없습니다');
+  await addClip(blob,'AI 낭독 '+stamp()+' · '+$('#ttsText').value.trim().replace(/\s+/g,' ').slice(0,12));
+  toast('「녹음 · 재생」 탭 보관함에 저장했습니다');
+}
+$('#recRead').onclick=async()=>{
+  if(rrRec){stopSpeech();ttsUI(false);hl(-1);await finishRecRead();return}
+  if(!units($('#ttsText').value,$('#unitMode').value).length)return toast('읽을 텍스트를 입력하세요');
+  if(recOn)return toast('녹음 탭의 녹음을 먼저 끝내 주세요');
+  if(inClaude||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return toast(inClaude?'Claude 화면에서는 마이크를 쓸 수 없습니다. 설치한 앱에서 이용하세요':'이 브라우저는 녹음을 지원하지 않습니다');
+  if($('#ttsEngine').value==='claude')toast('Claude AI 음성도 스피커 소리로 녹음됩니다');
+  try{rrStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){return toast('마이크 사용이 허용되지 않았습니다')}
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  rrChunks=[];try{rrRec=new MediaRecorder(rrStream,mt?{mimeType:mt}:undefined)}catch(e){rrStream.getTracks().forEach(t=>t.stop());rrStream=null;return toast('녹음을 시작할 수 없습니다')}
+  rrRec.ondataavailable=e=>{if(e.data&&e.data.size)rrChunks.push(e.data)};rrRec.start(250);
+  $('#recRead').textContent='■ 녹음 끝내기';$('#recReadLive').classList.add('on');keepAwake(true);
+  await sleep(400);await runReading();
+  if(rrRec){await sleep(700);await finishRecRead()}
+};
+
+/* ---------- 화면이 꺼져도 계속 읽기: 들리지 않는 오디오 + 잠금화면 재생 제어 ---------- */
+let keepEl=null;
+function keepURL(){const sr=8000,n=sr*30,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round(Math.sin(2*Math.PI*30*i/sr)*130),true);
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
+function syncPause(){const p=ttsPaused;['#nbPause','#gPause','#vPause','#pauseBtn'].forEach(x=>{const b=$(x);if(b&&!b.disabled)b.textContent=p?'계속':'일시정지'});if('mediaSession' in navigator)try{navigator.mediaSession.playbackState=p?'paused':'playing'}catch(e){}}
+function ttsMedia(on){if(!('mediaSession' in navigator))return;const ms=navigator.mediaSession,h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+  if(on){h('play',()=>{if(ttsPaused){togglePause();syncPause()}});h('pause',()=>{if(!ttsPaused){togglePause();syncPause()}});h('stop',()=>{stopSpeech();keepAwake(false)});h('seekbackward',null);h('seekforward',null);h('previoustrack',null);try{ms.playbackState='playing'}catch(e){}}
+  else{recMedia();try{ms.playbackState='none'}catch(e){}if(cur)try{ms.metadata=new MediaMetadata({title:cur.name,artist:'보이스 리피터',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}}
+function mediaNow(title,artist){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:String(title||'').slice(0,80),artist:String(artist||'보이스 리피터').slice(0,80),album:'보이스 리피터',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+function bgKeep(on){
+  try{if(on){if(!keepEl){keepEl=new Audio(keepURL());keepEl.loop=true;keepEl.volume=1}if(keepEl.paused)keepEl.play().catch(()=>{});ttsMedia(true)}
+  else if(keepEl&&!keepEl.paused){keepEl.pause();ttsMedia(false)}}catch(e){}
+}
+/* ---------- 화면 어둡게 (화면은 켜 둔 채 검게 — 재생 계속) ---------- */
+let dimTap=0;
+function dimOn(){if(!anyPlaying())return toast('재생 중일 때 쓸 수 있습니다');$('#dimView').hidden=false;keepAwake(true);try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+function dimOff(){if($('#dimView').hidden)return;$('#dimView').hidden=true;try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
+function dimShow(w,m){$('#dimWord').textContent=w||'';$('#dimMean').textContent=m||''}
+$('#dimView').addEventListener('click',()=>{const t=Date.now();if(t-dimTap<450){dimOff();dimTap=0}else dimTap=t});
+$('#nbDim').onclick=dimOn;$('#ttsDim').onclick=dimOn;
+$('#nbPause').onclick=()=>{togglePause();syncPause()};
+/* ---------- 선택 그룹을 녹음 파일로 만들기 (화면이 꺼져도 음악처럼 재생) ---------- */
+let mrRec=null,mrStream=null,mrChunks=[];
+async function micStart(){
+  if(recOn||rrRec||mrRec){toast('다른 녹음을 먼저 끝내 주세요');return false}
+  if(inClaude||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast(inClaude?'Claude 화면에서는 마이크를 쓸 수 없습니다. 설치한 앱에서 이용하세요':'이 브라우저는 녹음을 지원하지 않습니다');return false}
+  try{mrStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){toast('마이크 사용이 허용되지 않았습니다');return false}
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  mrChunks=[];try{mrRec=new MediaRecorder(mrStream,mt?{mimeType:mt}:undefined)}catch(e){mrStream.getTracks().forEach(t=>t.stop());mrStream=null;toast('녹음을 시작할 수 없습니다');return false}
+  mrRec.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};mrRec.start(250);return true;
+}
+async function micStop(name){
+  const rec=mrRec;if(!rec)return;mrRec=null;const done=new Promise(r=>rec.onstop=r);try{rec.stop()}catch(e){}await done;
+  if(mrStream)mrStream.getTracks().forEach(t=>t.stop());mrStream=null;
+  const blob=new Blob(mrChunks,{type:rec.mimeType||'audio/webm'});if(blob.size<1500)return toast('녹음된 소리가 없습니다');
+  await addClip(blob,name);toast('「녹음 · 재생」 탭 보관함에 저장했습니다. 화면이 꺼져도 재생됩니다');
+}
+function gRecUI(on){$('#gRecFile').textContent=on?'■ 녹음 끝내기':'● 선택 그룹을 녹음 파일로 만들기';$('#gRecLive').classList.toggle('on',on)}
+$('#gRecFile').onclick=async()=>{
+  if(mrRec){stopSpeech();keepAwake(false);gRecUI(false);await micStop(gRecName);return}
+  const ids=groups.filter(g=>gSel.has(g.id)).map(g=>g.id);if(!ids.length)return toast('녹음할 그룹을 체크하세요');
+  const inf=$('#gRep').value==='9999';if(inf)toast('무한 반복은 끝이 없어 1회만 녹음합니다');
+  if(!(await micStart()))return;
+  gRecName='그룹 듣기 '+stamp()+' · '+groups.filter(g=>gSel.has(g.id)).map(g=>g.name).join(', ').slice(0,24);
+  gRecUI(true);await sleep(400);
+  const prev=$('#gRep').value;if(inf)$('#gRep').value='1';
+  await playGroups(ids);
+  if(inf){$('#gRep').value=prev;infUI()}
+  if(mrRec){await sleep(700);gRecUI(false);await micStop(gRecName)}
+};
+let gRecName='';
+
+playResets.push(()=>{ttsUI(false);hl(-1)},()=>{vocabUI(false);hlRow(-1)},()=>gUI(false));
+
 /* ---------- 앱 설치 · 오프라인 · 잠금화면 제어 ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -602,9 +1818,10 @@ $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prom
 window.addEventListener('appinstalled',()=>{$('#installBtn').hidden=true});
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!isApp&&!(window.claude&&claude.use))$('#iosNote').hidden=false;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if('mediaSession' in navigator){const ms=navigator.mediaSession;const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+function recMedia(){if(!('mediaSession' in navigator))return;const ms=navigator.mediaSession;const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
   h('play',()=>{if(player.paused)togglePlay()});h('pause',()=>{if(!player.paused)togglePlay()});h('stop',stopPlay);
   h('seekbackward',()=>seek(player.currentTime-3));h('seekforward',()=>seek(player.currentTime+3));h('previoustrack',()=>seek(A??0))}
+recMedia();
 
 /* ---------- 시작 ---------- */
 $('#speed').value=store.get('speed','1');$('#amp').value=store.get('amp','100');$('#repCount').value=store.get('rep','3');$('#repMode').value=store.get('mode','cnt');$('#gap').value=store.get('gap','1');
@@ -612,7 +1829,9 @@ $('#ttsText').value=store.get('text','');
 applySpeed();applyAmp();$('#repCount').oninput();$('#gap').oninput();engUI();loopInfo();recUI();
 requestAnimationFrame(frame);
 openDB().then(async d=>{db=d;$('#storeInfo').textContent=d?'— 이 기기에 자동 보관':'— 임시 보관(창을 닫으면 사라짐)';
-  if(d){const all=await dbDo('readonly',s=>s.getAll())||[];clips=all.sort((a,b)=>b.created-a.created);renderList();if(clips[0])selectClip(clips[0])}else renderList()});
+  if(d){const all=await dbDo('readonly',s=>s.getAll())||[];clips=all.sort((a,b)=>b.created-a.created);renderList();if(clips[0])selectClip(clips[0]);
+    groups=(await dbDo('readonly',s=>s.getAll(),'groups')||[]).sort((a,b)=>b.updated-a.updated);gSel=new Set([...gSel].filter(id=>groups.some(g=>g.id===id)))}else renderList();
+  renderGroups();renderStt()});
 }
 </script>
 </body>
