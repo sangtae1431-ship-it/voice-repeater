@@ -1,0 +1,78 @@
+# 보이스 리피터 안드로이드 설치 파일(APK) 자동 만들기 · 작성: 김도권 (金道卷)
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KS_PW: vr-${{ github.run_id }}-${{ github.run_attempt }}
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: 서명 키 만들기 (빌드마다 새로 만들고 저장소에는 남기지 않음)
+        run: |
+          keytool -genkeypair -keystore android/release.p12 -storetype PKCS12 -alias voicerepeater \
+            -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KS_PW" -keypass "$KS_PW" \
+            -dname "CN=Kim Do Gwon, O=SSLM, C=KR"
+          keytool -list -v -keystore android/release.p12 -storetype PKCS12 -storepass "$KS_PW" \
+            | grep -m1 'SHA256:' | sed 's/.*SHA256: *//' > sha256.txt
+          cat sha256.txt
+
+      - name: APK 만들기
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+
+      - name: 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk VoiceRepeater.apk
+          FP=$(cat sha256.txt)
+          cat > notes.md <<NOTES
+          ## 보이스 리피터 안드로이드 앱 (v1.9 · 빌드 ${{ github.run_number }})
+
+          **휴대폰에서 설치하기**
+          1. 아래 **VoiceRepeater.apk** 를 휴대폰에서 눌러 내려받습니다.
+          2. 내려받은 파일을 열고, 「출처를 알 수 없는 앱 설치」를 허용한 뒤 **설치**를 누릅니다.
+          3. 홈 화면의 **보이스리피터** 아이콘으로 실행합니다.
+
+          앱 기능은 웹(https://sangtae1431-ship-it.github.io/voice-repeater/)에서 자동으로 최신판이 적용되므로, 기능이 바뀌어도 APK를 다시 설치할 필요가 없습니다.
+
+          서명 인증서 SHA-256: \`$FP\`
+
+          작성 · 저작권: 김도권 (金道卷) · © 2026
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create "apk-v1.9-b${{ github.run_number }}" VoiceRepeater.apk \
+            --title "보이스 리피터 안드로이드 앱 v1.9 (빌드 ${{ github.run_number }})" \
+            --notes-file notes.md --latest
+
+      - name: 실패하면 빌드 기록 남기기
+        if: failure()
+        run: |
+          git config user.name "ci-log"; git config user.email "ci-log@users.noreply.github.com"
+          git checkout --orphan ci-log
+          git rm -rf --cached . >/dev/null
+          mkdir -p logs && cp build.log "logs/build-${{ github.run_number }}.log" 2>/dev/null || echo "build.log 없음 (앞 단계에서 실패)" > "logs/build-${{ github.run_number }}.log"
+          git add logs && git commit -m "빌드 ${{ github.run_number }} 실패 기록" && git push -f origin ci-log

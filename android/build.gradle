@@ -1,0 +1,2 @@
+// 보이스 리피터 안드로이드 앱 (작성: 김도권 · 金道卷)
+plugins { id 'com.android.application' version '8.5.2' apply false }

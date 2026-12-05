@@ -1,6 +1,6 @@
 /* 보이스 리피터 서비스워커 — 오프라인 실행용
    작성자·저작권: 김도권 (金道卷) © 2026 */
-const VERSION = 'vr-v1.8.1';
+const VERSION = 'vr-v1.9.0';
 const SHELL = [
   './',
   './index.html',

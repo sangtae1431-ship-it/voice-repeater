@@ -181,6 +181,8 @@ tr.edit td{background:var(--panel);border-radius:12px;padding:12px;text-align:le
 #dimWord{color:#3a3a3a;font-size:clamp(26px,8vw,40px);overflow-wrap:anywhere}
 #dimMean{color:#2c2c2c;font-size:20px}
 #dimView small{color:#262626;font-size:13px;margin-top:20px}
+.gtts{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.gtts h3{font-size:15px;margin:0 0 4px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#121418;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-height:1.7}
@@ -472,7 +474,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
     <h2>목소리 · 반복 설정</h2>
     <div class="grid2">
       <div><label class="lbl" for="ttsEngine">음성 엔진</label>
-        <select id="ttsEngine" style="width:100%;margin-top:6px"><option value="device">기기 음성 (한·일·영 선택)</option><option value="claude" disabled>Claude AI 음성</option></select></div>
+        <select id="ttsEngine" style="width:100%;margin-top:6px"><option value="device">기기 음성 (무료)</option><option value="google">Google 고품질 AI 음성 (사람 같은 목소리)</option><option value="claude" disabled>Claude AI 음성</option></select></div>
       <div id="voiceWrap"><label class="lbl" for="voiceSel">목소리</label>
         <select id="voiceSel" style="width:100%;margin-top:6px"><option value="auto">자동 (언어 감지)</option></select></div>
       <div id="cvoiceWrap" hidden><label class="lbl" for="cvoice">Claude 목소리</label>
@@ -482,6 +484,21 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
       <div><label class="lbl" for="ttsRep">반복 횟수</label>
         <select id="ttsRep" style="width:100%;margin-top:6px"><option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="5">5번</option><option value="10">10번</option><option value="9999">무한</option></select></div>
     </div>
+    <div class="gtts" id="gttsBox" hidden>
+      <h3>Google 고품질 AI 음성 (Chirp 3 HD)</h3>
+      <p class="hint">사람에 가까운 신경망 음성입니다. 본인의 Google Cloud API 키가 필요하며(매달 100만 글자까지 무료, 그 뒤 사용량만큼 과금), 한 번 만든 음성은 이 휴대폰에 저장되어 같은 글은 다시 요금 없이 · 인터넷 없이 재생됩니다. 일반 오디오로 재생되어 화면을 꺼도 끊기지 않습니다. 단어장 · 그룹 낭독에도 같은 엔진이 쓰입니다.</p>
+      <input type="password" id="gttsKey" placeholder="Google Cloud API 키 (AIza…)" autocomplete="off" aria-label="Google Cloud API 키" style="width:100%">
+      <div class="row" style="margin-top:8px"><button id="gttsSave">저장</button><button id="gttsTest">연결 확인 · 미리 듣기</button><button id="gttsDel" class="danger">키 삭제</button><span class="hint" id="gttsState" style="margin:0"></span></div>
+      <div class="grid2">
+        <div><label class="lbl" for="gttsV_ja">일본어 목소리</label><select id="gttsV_ja" data-l="ja"><option value="Aoede" selected>여성 1 · Aoede</option><option value="Kore">여성 2 · Kore</option><option value="Leda">여성 3 · Leda</option><option value="Zephyr">여성 4 · Zephyr</option><option value="Despina">여성 5 · Despina</option><option value="Charon">남성 1 · Charon</option><option value="Puck">남성 2 · Puck</option><option value="Fenrir">남성 3 · Fenrir</option><option value="Orus">남성 4 · Orus</option><option value="Achird">남성 5 · Achird</option></select></div>
+        <div><label class="lbl" for="gttsV_ko">한국어 목소리</label><select id="gttsV_ko" data-l="ko"><option value="Aoede">여성 1 · Aoede</option><option value="Kore" selected>여성 2 · Kore</option><option value="Leda">여성 3 · Leda</option><option value="Zephyr">여성 4 · Zephyr</option><option value="Despina">여성 5 · Despina</option><option value="Charon">남성 1 · Charon</option><option value="Puck">남성 2 · Puck</option><option value="Fenrir">남성 3 · Fenrir</option><option value="Orus">남성 4 · Orus</option><option value="Achird">남성 5 · Achird</option></select></div>
+        <div><label class="lbl" for="gttsV_en">영어 목소리</label><select id="gttsV_en" data-l="en"><option value="Aoede" selected>여성 1 · Aoede</option><option value="Kore">여성 2 · Kore</option><option value="Leda">여성 3 · Leda</option><option value="Zephyr">여성 4 · Zephyr</option><option value="Despina">여성 5 · Despina</option><option value="Charon">남성 1 · Charon</option><option value="Puck">남성 2 · Puck</option><option value="Fenrir">남성 3 · Fenrir</option><option value="Orus">남성 4 · Orus</option><option value="Achird">남성 5 · Achird</option></select></div>
+        <div><span class="lbl">미리 듣기</span><div class="row" style="margin-top:6px"><button data-pv="ja">일본어</button><button data-pv="ko">한국어</button><button data-pv="en">영어</button></div></div>
+      </div>
+      <p class="hint" id="gttsUse"></p>
+      <div class="row"><button id="gttsClear">저장된 음성 비우기</button><span class="hint" id="gttsCache" style="margin:0"></span></div>
+    </div>
+    <p class="hint" id="devTip">기기 음성이 로봇처럼 들리면: 휴대폰 설정에서 「텍스트 음성 변환(TTS)」의 기본 엔진을 「Google 음성 인식 및 합성」으로 바꾸고, 그 설정(톱니바퀴) → 음성 데이터 설치에서 한국어 · 일본어 음성을 내려받아 목소리를 골라 보세요(기종마다 메뉴 이름이 조금 다를 수 있음). 가장 자연스러운 소리는 「Google 고품질 AI 음성」입니다.</p>
     <label class="lbl" for="rate">읽기 속도 <b id="rateV">1.00배</b></label>
     <input type="range" id="rate" min="0.5" max="2" step="0.05" value="1">
     <div class="grid2">
@@ -498,7 +515,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-h
   작성자 · 사용자 · 수정자: <b>김도권 (KIM DO GWON · 金道卷)</b><br>
   에스에스엘엠(주) SSLM Co., Ltd. 인사총무파트 · © 2026 김도권. All rights reserved.<br>
   녹음 파일은 이 휴대폰 안에만 보관되며 외부로 전송되지 않습니다.<br>
-  보이스 리피터 앱 v1.8.1 · 2026-11-26 작성 · 2026-11-29 수정(김도권)
+  보이스 리피터 앱 v1.9 · 2026-11-26 작성 · 2026-12-05 수정(김도권)
 </footer>
 </div>
 <div class="modal" id="saveDlg" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
@@ -530,7 +547,7 @@ let canShare=false;try{canShare=!!(navigator.canShare&&navigator.canShare({files
 const stamp=()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
 /* ---------- 탭 ---------- */
-function showTab(n){$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===n)));$$('.screen').forEach(s=>s.hidden=s.id!==n);store.set('tab',n)}
+function showTab(n){if(n==='tts'&&typeof gttsCacheUI==='function'&&$('#ttsEngine').value==='google')setTimeout(()=>gttsCacheUI().catch(()=>{}),0);$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===n)));$$('.screen').forEach(s=>s.hidden=s.id!==n);store.set('tab',n)}
 $$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 const st0=new URLSearchParams(location.search).get('tab')||store.get('tab','rec');showTab(['rec','ocr','grp','tts'].includes(st0)?st0:'rec');
 
@@ -574,7 +591,7 @@ segs('#ampSeg',[100,150,200,300,400,600],'#amp',v=>v+'%');
 
 /* ---------- 보관함 (IndexedDB) ---------- */
 let db=null,clips=[],cur=null,curURL=null;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('voice-repeater-kdg',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('clips'))d.createObjectStore('clips',{keyPath:'id'});if(!d.objectStoreNames.contains('groups'))d.createObjectStore('groups',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('voice-repeater-kdg',3);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('tts'))d.createObjectStore('tts',{keyPath:'key'});if(!d.objectStoreNames.contains('clips'))d.createObjectStore('clips',{keyPath:'id'});if(!d.objectStoreNames.contains('groups'))d.createObjectStore('groups',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
 const dbDo=(mode,fn,st='clips')=>new Promise(res=>{if(!db)return res(null);try{const tx=db.transaction(st,mode),r=fn(tx.objectStore(st));tx.oncomplete=()=>res(r?r.result:null);tx.onerror=()=>res(null)}catch(e){res(null)}});
 const saveClip=c=>dbDo('readwrite',s=>s.put({id:c.id,name:c.name,created:c.created,duration:c.duration,peaks:c.peaks,type:c.type,blob:c.blob,stt:c.stt||null}));
 
@@ -953,6 +970,7 @@ async function playVocab(idx,loops){
   stopSpeech();await sleep(80);const run=ttsRun,S=S_(),T=T_();
   const c={wr:+$('#wRep').value,mr:+$('#mRep').value,g1:+$('#wGap').value*1000,g2:+$('#pGap').value*1000};
   vocabUI(true);keepAwake(true);
+  await cloudPrefetch(idx.flatMap(i=>{const v=vocab[i];return v?[[keepLang(v.word,v.s||S),VLANG[v.s||S]],[keepLang(v.meaning,v.t||T),VLANG[v.t||T]]]:[]}),run);
   try{
     for(let L=0;L<loops&&run===ttsRun;L++){
       const ord=$('#vOrder').value==='rand'&&idx.length>1?shuffle([...idx]):idx;
@@ -1026,6 +1044,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 async function speakAny(text,L,o={}){
   while(ttsPaused)await sleep(150);
   if(!text||!text.trim())return;
+  if($('#ttsEngine').value==='google'&&store.get('gttsKey','')){const lang=L?VLANG[L]:detect(text);try{return await speakCloud(text,lang,o)}catch(e){if(e&&e.code==='stopped')return;gttsFail(e)}}
   if($('#ttsEngine').value==='claude'&&cap.tts){const r=Math.min(1.5,Math.max(0.7,o.rate??+$('#rate').value));return cap.tts.speak(text.slice(0,2000),{voice:$('#cvoice').value,rate:r})}
   const run=ttsRun;let fg=0;
   for(;;){
@@ -1049,7 +1068,7 @@ async function speakAny(text,L,o={}){
 function speakErr(e){const c=e&&e.code;if(c==='viewer_stopped'||c==='interrupted')return;toast(c==='no_tts'?'이 기기는 음성 읽기를 지원하지 않습니다':c==='rate_limited'?'잠시 후 다시 시도하세요':c==='not_granted'?'Claude AI 음성이 꺼져 있습니다. 기기 음성을 선택하세요':'음성을 재생하지 못했습니다')}
 let ttsRun=0,ttsPaused=false;
 const playResets=[];
-function stopSpeech(){ttsRun++;ttsPaused=false;bgStalled=false;if(synth)synth.cancel();if(cap.tts)try{cap.tts.stop()}catch(e){}playResets.forEach(f=>{try{f()}catch(e){}})}
+function stopSpeech(){ttsRun++;ttsPaused=false;bgStalled=false;if(synth)synth.cancel();cloudStop();if(cap.tts)try{cap.tts.stop()}catch(e){}playResets.forEach(f=>{try{f()}catch(e){}})}
 function units(t,m){t=t.trim();if(!t)return[];
   if(m==='word'){const S=S_(),T=T_();return t.split(/\s+/).map(w=>[...w].filter(ch=>langOf(ch,S,T)).join('')).filter(w=>w&&!(/^[A-Za-z]$/.test(w)))}
   return (t.match(/[^.!?。！？\n]+[.!?。！？]*/g)||[t]).map(s=>s.trim()).filter(Boolean)}
@@ -1059,6 +1078,7 @@ async function runReading(){
   const m=$('#unitMode').value,list=units($('#ttsText').value,m);if(!list.length)return toast('읽을 텍스트를 입력하세요');
   stopSpeech();await sleep(60);const run=ttsRun,reps=+$('#ttsRep').value,gap=()=>+$('#ttsGap').value*1000;
   $('#readView').innerHTML=list.map(s=>`<span>${esc(s)}</span>`).join(' ');ttsUI(true);
+  await cloudPrefetch(list.map(t=>[t,detect(t)]),run);
   const one=async i=>{hl(i);const el=$$('#readView span')[i];el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});mediaNow(list[i],'AI 낭독');dimShow(list[i],'');await speakAny(list[i])};
   try{
     if(m==='all'){for(let r=0;r<reps&&run===ttsRun;r++){for(let i=0;i<list.length&&run===ttsRun;i++)await one(i);if(r<reps-1&&run===ttsRun)await sleep(gap())}}
@@ -1069,13 +1089,13 @@ async function runReading(){
 $('#readBtn').onclick=()=>runReading();
 $('#stopRead').onclick=()=>{stopSpeech();ttsUI(false);hl(-1)};
 function togglePause(){const cl=$('#ttsEngine').value==='claude'&&cap.tts;ttsPaused=!ttsPaused;
-  try{if(cl){ttsPaused?cap.tts.pause():cap.tts.resume()}else if(synth){ttsPaused?synth.pause():synth.resume()}}catch(e){}
+  try{if(cloudBusy()){ttsPaused?cloudEl.pause():cloudEl.play().catch(()=>{})}else if(cl){ttsPaused?cap.tts.pause():cap.tts.resume()}else if(synth){ttsPaused?synth.pause():synth.resume()}}catch(e){}
   return ttsPaused}
 $('#pauseBtn').onclick=()=>{$('#pauseBtn').textContent=togglePause()?'계속':'일시정지'};
 $('#clrText').onclick=()=>{$('#ttsText').value='';store.set('text','');$('#readView').innerHTML=''};
 $('#ttsText').oninput=()=>store.set('text',$('#ttsText').value);
-function engUI(){const cl=$('#ttsEngine').value==='claude';$('#voiceWrap').hidden=cl;$('#cvoiceWrap').hidden=!cl;$('#pitch').disabled=cl;$('#vol').disabled=cl}
-$('#ttsEngine').onchange=engUI;
+function engUI(){const e=$('#ttsEngine').value,cl=e==='claude',gg=e==='google';$('#voiceWrap').hidden=cl||gg;$('#cvoiceWrap').hidden=!cl;$('#gttsBox').hidden=!gg;$('#devTip').hidden=gg||cl;$('#pitch').disabled=cl||gg;$('#vol').disabled=cl;if(gg)gttsUI()}
+$('#ttsEngine').onchange=()=>{store.set('ttsEngine',$('#ttsEngine').value);engUI()};
 [['rate','rateV',v=>(+v).toFixed(2)+'배'],['pitch','pitchV',v=>(+v).toFixed(1)],['vol','volV',v=>Math.round(v*100)+'%'],['ttsGap','ttsGapV',v=>(+v).toFixed(1)+'초']].forEach(([id,o,f])=>{const el=$('#'+id);el.value=store.get(id,el.value);const u=()=>{$('#'+o).textContent=f(el.value);store.set(id,el.value);if(id==='rate'&&cap.tts&&cap.tts.setRate)try{cap.tts.setRate(Math.min(1.5,Math.max(0.7,+el.value)))}catch(e){}};el.oninput=u;u()});
 ['unitMode','ttsRep'].forEach(id=>{const el=$('#'+id);el.value=store.get(id,el.value);el.onchange=()=>store.set(id,el.value)});
 
@@ -1231,6 +1251,7 @@ async function playGroups(ids){
   stopSpeech();await sleep(80);const run=ttsRun,c=gcfg(),R=+$('#gRep').value,inf=R>=9999,rand=$('#gOrder').value==='rand',gGap=()=>+$('#gGap').value*1000;
   let mode=$('#gMode').value;if(inf&&list.length>1)mode='all';
   gUI(true);keepAwake(true);
+  await cloudPrefetch(list.flatMap(g=>g.type==='tts'?units(g.text,g.unit||'sent').map(t=>[t,detect(t)]):g.words.flatMap(v=>[[keepLang(v.word,v.s),VLANG[v.s]],[keepLang(v.meaning,v.t),VLANG[v.t]]])),run);
   const rt=r=>R>1?(inf?` · 무한 반복 ${r+1}회째`:` · ${r+1}/${R}회`):'';
   const one=async(g,r,gi)=>{
     const head=(list.length>1?`[${gi+1}/${list.length}] `:'')+g.name+rt(r);
@@ -1700,8 +1721,8 @@ const SPD_HTML=k=>`<h3>읽기 속도 · 음량</h3>
   <div class="seg" data-seg="spdW">${SPD_PRE.map(v=>`<button data-v="${v}">${v}배</button>`).join('')}</div>
   <label class="lbl" for="${k}M">뜻 읽기 속도 <b data-v="m">1.00배</b></label><input type="range" id="${k}M" data-k="spdM" min="0.5" max="2" step="0.05" value="1">
   <div class="seg" data-seg="spdM">${SPD_PRE.map(v=>`<button data-v="${v}">${v}배</button>`).join('')}</div>
-  <label class="lbl" for="${k}V">음량 <b data-v="vol">100%</b></label><input type="range" id="${k}V" data-k="spdVol" min="0.1" max="1" step="0.05" value="1">
-  <p class="hint">읽는 중에 바꿔도 다음 단어부터 바로 적용됩니다. 휴대폰 음성은 앱에서 100%가 최대이므로, 더 크게 들으려면 휴대폰 미디어 음량을 올리세요.</p>`;
+  <label class="lbl" for="${k}V">음량 <b data-v="vol">100%</b></label><input type="range" id="${k}V" data-k="spdVol" min="0.1" max="3" step="0.05" value="1">
+  <p class="hint">읽는 중에 바꿔도 다음 단어부터 바로 적용됩니다. Google 고품질 음성은 300%까지 키울 수 있고, 기기 음성은 100%가 최대입니다(더 크게는 휴대폰 미디어 음량).</p>`;
 function spdUI(){const p=spdNow();
   $$('.spd input[data-k]').forEach(el=>{el.value=store.get(el.dataset.k,el.dataset.k==='spdVol'?'1':'1')});
   $$('.spd b[data-v=w]').forEach(b=>b.textContent=p.w.toFixed(2)+'배');$$('.spd b[data-v=m]').forEach(b=>b.textContent=p.m.toFixed(2)+'배');$$('.spd b[data-v=vol]').forEach(b=>b.textContent=Math.round(p.vol*100)+'%');
@@ -1806,6 +1827,81 @@ $('#gRecFile').onclick=async()=>{
 };
 let gRecName='';
 
+/* ---------- Google 고품질 AI 음성 (Chirp 3 HD) ---------- */
+const GT_SAMPLE={ja:'こんにちは。今日は三階の会議室で会議があります。',ko:'안녕하세요. 오늘은 삼 층 회의실에서 회의가 있습니다.',en:'Hello. We have a meeting in the third-floor conference room today.'};
+const gVoice=lang=>{const L=String(lang).slice(0,2);return `${{ja:'ja-JP',ko:'ko-KR',en:'en-US'}[L]||lang}-Chirp3-HD-${store.get('gttsV_'+L,{ja:'Aoede',ko:'Kore',en:'Aoede'}[L]||'Aoede')}`};
+const gMem=new Map();let gttsDown=0,gttsWarned='';
+const monthKey=()=>{const d=new Date();return 'gttsUse-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function addUsage(n){store.set(monthKey(),String((+store.get(monthKey(),'0'))+n));gttsUseUI()}
+function gttsUseUI(){const n=+store.get(monthKey(),'0');$('#gttsUse').textContent=`이번 달 이 휴대폰에서 만든 음성: 약 ${n.toLocaleString('ko-KR')}자 (무료 사용량 매달 100만 자 · Google 콘솔 기준이 정확합니다)`}
+async function gttsCacheUI(){const all=await dbDo('readonly',s=>s.getAll(),'tts')||[];const mb=all.reduce((a,x)=>a+(x.blob?x.blob.size:0),0)/1048576;$('#gttsCache').textContent=`저장된 음성 ${all.length}개 · ${mb.toFixed(1)}MB`}
+function gttsUI(){const k=store.get('gttsKey','');$('#gttsKey').value='';$('#gttsKey').placeholder=k?'저장됨 (…'+k.slice(-4)+')':'Google Cloud API 키 (AIza…)';$('#gttsState').textContent=k?'키 저장됨':'키 없음 — 기기 음성으로 읽습니다';gttsUseUI();gttsCacheUI()}
+async function cloudBlob(text,lang){
+  const name=gVoice(lang),key=name+'|'+text;
+  if(gMem.has(key))return gMem.get(key);
+  const hit=await dbDo('readonly',s=>s.get(key),'tts');if(hit&&hit.blob){gMem.set(key,hit.blob);return hit.blob}
+  if(gttsDown&&Date.now()-gttsDown<60000)throw {code:'down'};
+  const apiKey=store.get('gttsKey','');if(!apiKey)throw {code:'nokey'};
+  let res;
+  try{res=await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key='+encodeURIComponent(apiKey),{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({input:{text},voice:{languageCode:name.slice(0,5),name},audioConfig:{audioEncoding:'MP3',speakingRate:1}})})}
+  catch(e){gttsDown=Date.now();throw {code:'network'}}
+  const j=await res.json().catch(()=>({}));
+  if(!res.ok){if(res.status===429||res.status>=500)gttsDown=Date.now();throw {code:'g'+res.status,message:(j.error&&j.error.message)||''}}
+  const bin=atob(j.audioContent||''),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  if(!u.length)throw {code:'empty'};
+  const blob=new Blob([u],{type:'audio/mpeg'});gMem.set(key,blob);
+  dbDo('readwrite',s=>s.put({key,blob,chars:text.length,created:Date.now()}),'tts');addUsage(text.length);
+  return blob;
+}
+function gttsFail(e){const c=(e&&e.code)||'';
+  const m=c==='g403'?'Google 음성: API 키 권한 또는 Text-to-Speech API 사용 설정을 확인하세요':c==='g400'?'Google 음성: 요청이 올바르지 않습니다'+(e.message?` (${e.message.slice(0,60)})`:''):c==='g401'?'Google 음성: API 키가 올바르지 않습니다':c==='g429'?'Google 음성: 사용량 한도에 걸렸습니다':c==='network'||c==='down'?'Google 음성에 연결할 수 없습니다(인터넷 확인)':c==='nokey'?'Google API 키가 없습니다':'Google 음성을 재생하지 못했습니다';
+  if(gttsWarned!==c){gttsWarned=c;toast(m+' — 기기 음성으로 대신 읽습니다')}}
+let cloudEl=null,cloudGain=null,cloudURL=null,cloudEnd=null;
+const cloudBusy=()=>!!(cloudEl&&cloudEnd);
+function cloudStop(){if(cloudEl){try{cloudEl.pause()}catch(e){}}if(cloudEnd)cloudEnd()}
+function playCloud(blob,o){return new Promise((res,rej)=>{
+  if(!cloudEl){cloudEl=new Audio();cloudEl.preload='auto';const x=ensureAC();if(x){try{const src=x.createMediaElementSource(cloudEl);cloudGain=x.createGain();src.connect(cloudGain);cloudGain.connect(x.destination)}catch(e){cloudGain=null}}}
+  ensureAC();if(cloudURL)URL.revokeObjectURL(cloudURL);cloudURL=URL.createObjectURL(blob);cloudEl.src=cloudURL;
+  const rate=o.rate??+$('#rate').value,vol=o.vol??+$('#vol').value;
+  const setRate=()=>{cloudEl.defaultPlaybackRate=rate;cloudEl.playbackRate=rate;cloudEl.preservesPitch=true;cloudEl.webkitPreservesPitch=true};setRate();cloudEl.onloadedmetadata=setRate;
+  if(cloudGain){cloudGain.gain.value=vol;cloudEl.volume=1}else cloudEl.volume=Math.min(1,vol);
+  let done=false;const fin=(f,x)=>{if(done)return;done=true;cloudEnd=null;cloudEl.onended=cloudEl.onerror=null;f(x)};
+  cloudEnd=()=>fin(rej,{code:'stopped'});
+  cloudEl.onended=()=>fin(res);cloudEl.onerror=()=>fin(rej,{code:'audio'});
+  cloudEl.play().catch(()=>fin(rej,{code:document.hidden?'stall':'audio'}));
+})}
+async function speakCloud(text,lang,o){
+  const run=ttsRun;
+  for(;;){
+    if(run!==ttsRun)throw {code:'stopped'};
+    if(document.hidden&&bgStalled)await waitVisible(run);
+    const blob=await cloudBlob(text,lang);if(run!==ttsRun)throw {code:'stopped'};
+    try{await playCloud(blob,o);return}
+    catch(e){if(e&&e.code==='stall'&&document.hidden){bgStalled=true;continue}throw e}
+  }
+}
+/* 읽기 전에 필요한 음성을 미리 만들어 둠 (끊김 없이 · 화면이 꺼져도) */
+async function cloudPrefetch(pairs,run){
+  if($('#ttsEngine').value!=='google'||!store.get('gttsKey',''))return;
+  const map=new Map();for(const [t,l] of pairs)if(t&&t.trim()&&l)map.set(gVoice(l)+'|'+t,[t,l]);
+  const todo=[];for(const [k,v] of map){if(gMem.has(k))continue;const hit=await dbDo('readonly',s=>s.get(k),'tts');if(hit&&hit.blob)gMem.set(k,hit.blob);else todo.push(v)}
+  if(!todo.length)return;
+  let i=0,n=0,stop=false;const head=()=>{$('#nbHead').textContent=`고품질 음성 준비 중 ${n} / ${todo.length}`;$('#nbHead').dataset.base=$('#nbHead').textContent;$('#nbWord').textContent='잠시만 기다려 주세요';$('#nbMean').textContent='';if(!$('#readBtn').disabled)return;$('#ttsNote').textContent=`고품질 음성 준비 중 ${n} / ${todo.length}`};
+  head();
+  const worker=async()=>{while(i<todo.length&&!stop&&run===ttsRun){const [t,l]=todo[i++];try{await cloudBlob(t,l)}catch(e){stop=true;gttsFail(e)}n++;head()}};
+  await Promise.all([worker(),worker(),worker()]);
+}
+$('#gttsSave').onclick=()=>{const k=$('#gttsKey').value.trim();if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(k))return toast('AIza로 시작하는 Google Cloud API 키를 넣어 주세요');store.set('gttsKey',k);gttsDown=0;gttsWarned='';gttsUI();toast('Google API 키를 이 휴대폰에 저장했습니다')};
+$('#gttsDel').onclick=()=>{store.set('gttsKey','');gttsUI();toast('Google API 키를 지웠습니다')};
+async function gttsPreview(L){if(!store.get('gttsKey',''))return toast('먼저 Google API 키를 저장하세요');stopSpeech();await sleep(60);gttsDown=0;gttsWarned='';const run=ttsRun;
+  try{$('#gttsState').textContent='음성 만드는 중…';await speakCloud(GT_SAMPLE[L],VLANG[L],{rate:+$('#rate').value,vol:1});$('#gttsState').textContent='연결 정상 · '+gVoice(VLANG[L])}catch(e){if(!(e&&e.code==='stopped')){gttsFail(e);$('#gttsState').textContent='연결 실패'}}}
+$('#gttsTest').onclick=()=>gttsPreview('ko');
+$$('#gttsBox [data-pv]').forEach(b=>b.onclick=()=>gttsPreview(b.dataset.pv));
+$$('#gttsBox select[data-l]').forEach(sel=>{sel.value=store.get('gttsV_'+sel.dataset.l,sel.value);sel.onchange=()=>store.set('gttsV_'+sel.dataset.l,sel.value)});
+$('#gttsClear').onclick=async()=>{await dbDo('readwrite',s=>s.clear(),'tts');gMem.clear();gttsCacheUI();toast('저장된 음성을 비웠습니다')};
+{const e=store.get('ttsEngine','device');if(e==='google'||e==='device')$('#ttsEngine').value=e;engUI()}
+
 playResets.push(()=>{ttsUI(false);hl(-1)},()=>{vocabUI(false);hlRow(-1)},()=>gUI(false));
 
 /* ---------- 앱 설치 · 오프라인 · 잠금화면 제어 ---------- */
@@ -1831,7 +1927,7 @@ requestAnimationFrame(frame);
 openDB().then(async d=>{db=d;$('#storeInfo').textContent=d?'— 이 기기에 자동 보관':'— 임시 보관(창을 닫으면 사라짐)';
   if(d){const all=await dbDo('readonly',s=>s.getAll())||[];clips=all.sort((a,b)=>b.created-a.created);renderList();if(clips[0])selectClip(clips[0]);
     groups=(await dbDo('readonly',s=>s.getAll(),'groups')||[]).sort((a,b)=>b.updated-a.updated);gSel=new Set([...gSel].filter(id=>groups.some(g=>g.id===id)))}else renderList();
-  renderGroups();renderStt()});
+  renderGroups();renderStt();if($('#ttsEngine').value==='google')gttsCacheUI()});
 }
 </script>
 </body>
