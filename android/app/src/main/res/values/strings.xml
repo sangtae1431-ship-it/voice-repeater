@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">보이스리피터</string>
+  <string name="launch_url">https://sangtae1431-ship-it.github.io/voice-repeater/?source=apk</string>
+  <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://sangtae1431-ship-it.github.io\"}}]</string>
+</resources>
